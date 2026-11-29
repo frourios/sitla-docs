@@ -2,10 +2,12 @@
 
 *Core: Portable Identity, Credentials, Authentication and Evidence*
 
-**Version:** 0.17 — Design Draft\
+**Version:** 0.18 — Design Draft\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026\
 **Author:** SITLA / Frourio, Inc.
+
+Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/3, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
 
 ## Abstract
 
@@ -20,7 +22,7 @@ SITLA Protocol defines a DID/VC circulation service on standard MCP and OAuth. T
 
 *Start with the evidence you need. Add a profile only when the use case needs it.*
 
-This document is the core. All technical documents are **v0.17 design drafts**; draft status describes maturity, not access restrictions. Publication does not implement them. The document revision (**0.17**) is distinct from the stable **`sitla-wire/1`** profile and its cryptographic contexts. Editorial revisions do not invalidate signed records. Legacy `sitla/0.1` and `sitla/0.2` artifacts remain verifiable under their explicitly selected legacy profiles, never by relabeling them.
+This document is the core. All technical documents are **v0.18 design drafts**; draft status describes maturity, not access restrictions. Publication does not implement them. The document revision (**0.18**) is distinct from the stable **`sitla-wire/1`** profile and its cryptographic contexts. Editorial revisions do not invalidate signed records. Legacy `sitla/0.1` and `sitla/0.2` artifacts remain verifiable under their explicitly selected legacy profiles, never by relabeling them.
 
 | Document | Responsibility |
 | --- | --- |
@@ -43,7 +45,7 @@ The current [online profile](protocol-online.md) is the normative runtime bindin
 
 A buyer's agent can search using service JSON, ask for an issuer credential or a named proof, validate it independently, negotiate work, obtain any agreed signatures, and authorize payment. For an informal question, the buyer may accept an unverified description. A consequential task may require evidence from specific authorities. The marketplace profile expands these examples; it does not prescribe a work lifecycle.
 
-AMT is the architectural ideal: locally resolvable identity and a separation between evidence and service operation. SITLA makes independent choices about custody, authentication and recovery and claims no AMT conformance. The cited edition is Frourio, Inc., *AMATELUS Protocol Spec*, September 22, 2026, 81 PDF pages, retrieved November 14, 2026, SHA-256 `c4cce877f1cc01306a732f4655a010c90a3d19df731ef3590c86c3e3b2dc6e82` ([blueprint](https://amatelus.com/blueprint.pdf)). The URL may change; the digest identifies the edition consulted.
+AMT is the architectural ideal: locally resolvable identity and a separation between evidence and service operation. SITLA makes independent choices about custody, authentication and recovery and claims no AMT conformance. The cited edition is Frourio, Inc., *AMATELUS Protocol Spec*, September 22, 2026, 81 PDF pages, retrieved November 14, 2026, SHA3-512 `c4cce877f1cc01306a732f4655a010c90a3d19df731ef3590c86c3e3b2dc6e82` ([blueprint](https://amatelus.com/blueprint.pdf)). The URL may change; the digest identifies the edition consulted.
 
 ## 2. Responsibility, Threats and Limits
 
@@ -70,51 +72,47 @@ An account may buy and sell. Sellers need not be Japanese or hold official crede
 
 *Keep the identity root stable. Rotate a communication key without changing the identity root.*
 
-**ID-1.** The experimental `did:sitla:v2:<digest>` root is derived only from this fixed descriptor:
+**ID-1.** The experimental `did:sitla:v3:<digest>` root is derived only from this fixed descriptor:
 
 ```json
 {
-  "version": 2,
-  "identitySuite": "ML-DSA-44",
+  "version": 3,
+  "identitySuite": "ML-DSA-65",
   "identityPublicKey": "<unpadded-base64url-public-key>"
 }
 ```
 
-Serialize with [JCS, RFC 8785](https://www.rfc-editor.org/rfc/rfc8785), UTF-8 encode, hash with SHA3-512, and encode the digest as unpadded base64url. The DID is not its own hash input. Reconstruct the immutable signing-root projection locally using the fixed AKP JWK representation in [Wire Artifacts](protocol-wire.md). The current public DID document additionally requires the CC0 license and signed-record history defined by [Portable DID Document History](protocol-did-history.md); reject duplicate/extra fields, unknown versions, invalid key lengths, noncanonical encodings and altered relationships. A descriptor alone authenticates the root projection, not the supplied mutable history or its latest state. The [wire artifacts](protocol-wire.md) provide derivation schemas and fixed byte vectors; independent wallet interoperation remains a deployment prerequisite. The optional `nextRootCommitment` binds the complete next descriptor under [HIST-PRECOMMIT-1](protocol-did-history.md); when absent, no pre-rotation protection is claimed. This experimental method is not registered or an AMT identifier.
+Serialize with [JCS, RFC 8785](https://www.rfc-editor.org/rfc/rfc8785), UTF-8 encode, hash with SHA3-512, and encode the digest as unpadded base64url. The DID is not its own hash input. Reconstruct the immutable signing-root projection locally using the fixed AKP JWK representation in [the current history schemas](../artifacts/did-history-v3/schemas/did-document.schema.json). The current public DID document additionally requires the CC0 license and signed-record history defined by [Portable DID Document History](protocol-did-history.md); reject duplicate/extra fields, unknown versions, invalid key lengths, noncanonical encodings and altered relationships. A descriptor alone authenticates the root projection, not the supplied mutable history or its latest state. The [current history artifacts](../artifacts/did-history-v3/vectors.json) provide derivation schemas and fixed byte vectors; independent wallet interoperation remains a deployment prerequisite. The optional `nextRootCommitment` binds the complete next descriptor under [HIST-PRECOMMIT-1](protocol-did-history.md); when absent, no pre-rotation protection is claimed. This experimental method is not registered or an AMT identifier.
 
-**KEY-1.** A wallet MUST retain the root secret under user control and support encrypted backup/export. An operator receives scoped presentation authority, not implicit access to a root secret. Hardware-wrapped software storage is not native ML-DSA hardware signing; synced passkeys have separate provider/recovery assumptions. A future ML-DSA passkey profile may declare actual authenticator/browser/server support; v0.17 does not assume it. Hosted-only root custody is outside the portable-holder profile.
+**KEY-1.** A wallet MUST retain the root secret under user control and support encrypted backup/export. An operator receives scoped presentation authority, not implicit access to a root secret. Hardware-wrapped software storage is not native ML-DSA hardware signing; synced passkeys have separate provider/recovery assumptions. A future ML-DSA passkey profile may declare actual authenticator/browser/server support; v0.18 does not assume it. Hosted-only root custody is outside the portable-holder profile.
 
-**KEY-2.** Current root-signed `sitla-key-history/2` authorizations use deterministic ML-DSA with native context `SITLA/root/2`; root transitions use `SITLA/continuity/2`. These named profiles replace the current identity/history contract without rewriting the frozen wire/1 fixtures. Root-signed `OperationalKeyAuthorization` records carry replaceable communication or application keys outside the immutable root descriptor. Each `replace-operational-keys` record replaces the entire key set for its fixed authorization series; omitted keys lose that authority. A `revoke-operational-keys` record has an empty set and terminates the series. Reauthorization requires a new root-approved series, never resurrection of an older record. A record binds the root, operational/pairwise DID, exact public keys and roles, audience/purpose, authorization-series ID, sequence, predecessor-record digest, issue/expiry times and status reference. Signing and agreement keys are independent. An agreement-key rotation creates a new record or pairwise DID, not a new root or credential-continuity event. Receivers retain the highest authenticated sequence per root and authorization series they know, without conflating unrelated scopes; offline evidence may omit later changes. Static-key replacement alone does not establish forward secrecy for past ciphertext.
+**KEY-2.** Current root-signed `sitla-key-history/3` authorizations use deterministic ML-DSA with native context `SITLA/root/3`; root transitions use `SITLA/continuity/3`. These named profiles replace the current identity/history contract without rewriting the frozen wire/1 fixtures. Root-signed `OperationalKeyAuthorization` records carry replaceable communication or application keys outside the immutable root descriptor. Each `replace-operational-keys` record replaces the entire key set for its fixed authorization series; omitted keys lose that authority. A `revoke-operational-keys` record has an empty set and terminates the series. Reauthorization requires a new root-approved series, never resurrection of an older record. A record binds the root, operational/pairwise DID, exact public keys and roles, audience/purpose, authorization-series ID, sequence, predecessor-record digest, issue/expiry times and status reference. The current online profile admits ML-DSA-65 authentication/assertion keys and enrolled P-256 passkeys; external peer encryption/key agreement is independently selected by parties. An agreement-key rotation creates a new record or pairwise DID, not a new root or credential-continuity event. Receivers retain the highest authenticated sequence per root and authorization series they know, without conflating unrelated scopes; offline evidence may omit later changes. Static-key replacement alone does not establish forward secrecy for past ciphertext.
 
-**ID-HISTORY-1.** DID documents carry the `sitla-did-history/2` container for complete scoped KEY-2 chains and dual-root transitions between distinct DIDs. Verify presented chains, retain authenticated heads and conflicts, and report root validity, history validity and verifier acceptance separately. No domain or external resolver service is required; no claim of globally latest or exhaustive history follows. Third-party continuity VCs remain separate evidence under REC-7/8. A new deployment requires this document contract without an old-document fallback. See [the normative history profile and method comparison](protocol-did-history.md).
+**ID-HISTORY-1.** DID documents carry the `sitla-did-history/3` container for complete scoped KEY-2 chains and dual-root transitions between distinct DIDs. Verify presented chains, retain authenticated heads and conflicts, and report root validity, history validity and verifier acceptance separately. No domain or external resolver service is required; no claim of globally latest or exhaustive history follows. Third-party continuity VCs remain separate evidence under REC-7/8. A new deployment requires this document contract without an old-document fallback. See [the normative history profile and method comparison](protocol-did-history.md).
 
-**KEY-3.** Sensitive local interactions default to fresh **pairwise communication DIDs for transport only** with independent conventional signing and X25519 keys. The baseline uses [Peer DID method 2](https://identity.foundation/peer-did-method-spec/#method-2-multiple-inception-key-without-doc) (`did:peer:2`) with its clarified encoding and independently generated Ed25519 verification and X25519 encryption keys. No persistent service endpoint is required; local invitations negotiate delivery. Resolver vectors and independent-wallet tests must pin the method revision. A root DID is not automatically a DIDComm endpoint. A wallet may hold a root-signed delegation privately, but sending that delegation to every peer would disclose a common root and defeat the intended privacy.
+**KEY-3.** Peer communication, E2EE, ZKP and DIDComm suites are selected by the parties, not by SITLA. No peer-DID method, signing/agreement algorithm, KEM or transport is mandatory. The operator does not implement or attest opaque peer encryption/proof contents. See [the cryptographic boundary](protocol-pqc.md).
 
-Pairwise transport does not promise unlinkable qualification presentation. v0.17 defines no general ZKP that hides a root-bound subject while transferring its binding to an arbitrary pairwise key. Deployments MUST advertise only a supported presentation route, not infer privacy from a new DID.
+Pairwise transport does not promise unlinkable qualification presentation. v0.18 defines no general ZKP that hides a root-bound subject while transferring its binding to an arbitrary pairwise key. Deployments MUST advertise only a supported presentation route, not infer privacy from a new DID.
 
 | Presentation route | Qualification/presenter binding | Linkability and availability |
 | --- | --- | --- |
 | Root-bound VC plus disclosed root delegation | Root and exact peer key are checked | Linkable to the root; requires explicit disclosure consent |
 | Issuer-preissued single-use peer-key VC | Issuer signs the exact disposable key; peer proves possession with a fresh challenge | Can avoid a common root in verifier-visible fields if issuer format/payload/status identifiers also avoid stable correlators; issuer can still correlate issuance |
 | Issuer-preissued bearer VC | Issuer signature only; no fresh holder-key binding | No holder assurance; copying/sharing/repeated serials remain possible; not interchangeable with key-bound evidence |
-| Root-hiding ZKP / anonymous credential | Must prove accepted subject-to-peer-key relation | Not specified by v0.17; unavailable unless a separately identified, reviewed package actually implements it |
+| Root-hiding ZKP / anonymous credential | Must prove accepted subject-to-peer-key relation | Not specified by v0.18; unavailable unless a separately identified, reviewed package actually implements it |
 | Anonymous assistance | No qualification-to-person binding | Only explicitly permitted low-assurance decisions; never label as verified qualification |
 
 A practical issuer route pre-enrolls independently generated one-time signing keys while connected, authenticates the subject under its own process, and issues separate minimal credentials for those keys. Each credential binds its own key, issuer, narrow claims, expiry and status policy without repeating the root, account handle, batch ID or other unnecessary common subject fields. The holder caches original signed credentials and proves possession of the selected key over the audience, request/challenge, purpose and credential digest. This is a format-specific issuer capability, not a new universal VC format. Verifiers must inspect remaining identifiers, claim combinations, issuance timestamps and status-access metadata; batch issuance does not guarantee anonymity from the issuer or colluding parties. Reuse is linkable and an offline verifier cannot guarantee global single use. If no accepted route exists, explicitly consent to a linkable presentation, use permitted anonymous assistance, or refuse. No silent privacy downgrade or invented holder assurance is allowed. Public professional DIDs remain optional; their use is not the default for patients or evacuees.
 
 ## 4. Cryptographic and DIDComm Boundaries
 
-*PQC protects selected root and archival operations. Conventional transport and proofs retain their own declared assumptions.*
+*ML-DSA-65 and SHA3-512 protect current native identities and evidence. External authentication and transport retain their declared assumptions.*
 
-**CRYPTO-1.** Current native key/history records use pure ML-DSA-44 via the [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) external interface in its deterministic mode (`rnd` is 32 zero bytes). This is an explicit requirement of the named `sitla-key-history/2` and `sitla-did-history/2` profiles, not a fallback after RNG failure. Native contexts are `SITLA/root/2` and `SITLA/continuity/2`. Persist exact payload/signature bytes before sending; do not recreate timestamps/nonces on retry. Key generation, challenges and request nonces still require cryptographically secure randomness. HashML-DSA and undocumented prehashes are excluded. Frozen wire/1 records retain their original hedged signatures, contexts and verification rules; they are not relabeled as current history. Sign the complete canonical domain-bound record and apply the signature-only mismatch rule in HIST-SIGN-1.
+**CRYPTO-1.** Current native key/history records use pure ML-DSA-65 via the [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) external interface in its deterministic mode (`rnd` is 32 zero bytes). This is an explicit requirement of the named `sitla-key-history/3` and `sitla-did-history/3` profiles, not a fallback after RNG failure. Native contexts are `SITLA/root/3` and `SITLA/continuity/3`. Persist exact payload/signature bytes before sending; do not recreate timestamps/nonces on retry. Key generation, challenges and request nonces still require cryptographically secure randomness. HashML-DSA and undocumented prehashes are excluded. Frozen wire/1 records retain their original hedged signatures, contexts and verification rules; they are not relabeled as current history. Sign the complete canonical domain-bound record and apply the signature-only mismatch rule in HIST-SIGN-1.
 
 **CRYPTO-2.** Long-lived authority/continuity records can use a declared hybrid profile requiring independently checked conventional and PQC signatures over the same payload. Attaching a PQC signature is not verification. A circuit checking only the conventional component reports a classical proof. Issuer formats, native signatures, in-circuit verification and device storage require separate measurements. A supported signed Boolean credential may suffice without general-purpose proving. End-to-end quantum resistance and quantum-resistant encryption are not claimed. Any public quantum-resistance statement, including product marketing and AI-facing descriptions, MUST name the exact artifact/signature path: ML-DSA root authorization does not upgrade classical passkeys, operational approvals, operator Ed25519 payment VCs or conventional ZKP circuits. An operator MUST disclose its actual signing-key protection and archival assumptions; server storage must not be described as HSM protection.
 
-**COMM-1.** The [DIDComm v2.1 signed-envelope section](https://identity.foundation/didcomm-messaging/spec/v2.1/) lists EdDSA, ES256 and ES256K. The baseline DIDComm adapter uses the conventional algorithms of the pinned [DIDComm v2.1](https://identity.foundation/didcomm-messaging/spec/v2.1/) profile: EdDSA/Ed25519 for signed messages and independently generated X25519 keys under its selected encryption mode. `kid` values resolve to the exact permitted methods. No ML-DSA key is substituted for an agreement or ordinary DIDComm signing key.
-
-PQC authorizations and continuity records travel as **application-layer attachments**, with their record type, canonical payload, signature bytes and native context profile. The receiving application verifies them separately and binds the relevant attachment digest, intended recipient and operation into the protected exchange. The native signature above is not relabeled as an interoperable JWS signature.
-
-As checked November 14, 2026, [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964) and the [IANA JOSE](https://www.iana.org/assignments/jose/) / [COSE](https://www.iana.org/assignments/cose/) registries define ML-DSA-44/65/87; the COSE values are -48/-49/-50. RFC 9964 uses an empty ML-DSA context. A future JOSE/COSE adapter must follow that encoding and sign its prescribed structure; it cannot reuse a native nonempty-context signature. Algorithm registration does not itself add ML-DSA support to DIDComm. Independent-wallet tests must cover both layers.
+**COMM-1.** DIDComm, E2EE and ZKP are optional methods agreed between parties. SITLA neither chooses their algorithms nor claims interoperability or quantum resistance for them. The current online outer VC/authorization requirements remain enforced regardless of opaque peer contents.
 
 ## 5. Authentication and Accountable Clients
 
@@ -163,9 +161,9 @@ Withdrawal of a mandate stops future authority and its dependent grants under [A
 | `issuer-credential` | An issuer secured a disclosed claim | Issuer scope/truthfulness, holder binding and status |
 | `zkp` | An approved circuit's predicates/bindings verified | Accepted circuit, proof assumptions and issuers |
 
-**EVID-2.** The [ApprovedAction wire record](protocol-wire.md) under `SITLA/approval/1` binds operation, actor, external event/contract reference, terms or payload digest, amount/currency if applicable, audience, challenge, expiry and session/recovery epoch. The baseline supports an Ed25519 artifact and the `SITLA/webauthn-approval/1` browser artifact, whose challenge is SHA-256 of the same canonical approval payload. Verify RP enrollment, actor/grant binding, origin, UP/UV and current authority; a login assertion is not automatically transaction approval. A custody key cannot replace a required user key. A signature does not prove human authorship or reasoning; see Section 2.
+**EVID-2.** The [ApprovedAction wire record](protocol-wire.md) under `SITLA/approval/2` binds operation, actor, external event/contract reference, terms or payload digest, amount/currency if applicable, audience, challenge, expiry and session/recovery epoch. The current profile supports an ML-DSA-65 artifact and the `SITLA/webauthn-approval/1` browser artifact, whose challenge is SHA3-512 of the same canonical approval payload. Verify RP enrollment, actor/grant binding, origin, UP/UV and current authority; a login assertion is not automatically transaction approval. A custody key cannot replace a required user key. A signature does not prove human authorship or reasoning; see Section 2.
 
-The minimum request schema and bound response are fixed in [Wire Artifacts](protocol-wire.md). This fixture requests `service-json`; a ZKP request instead names package/circuit digests and parameters. These are wire artifacts, not deployed MCP tool names. `policy_digest` hashes the exact published policy-resource bytes, including its final newline; the fixture resource and byte identity are provided with the vectors.
+The minimum request schema and bound response are fixed in [the current history schemas](../artifacts/did-history-v3/schemas/did-document.schema.json). This fixture requests `service-json`; a ZKP request instead names package/circuit digests and parameters. These are wire artifacts, not deployed MCP tool names. `policy_digest` hashes the exact published policy-resource bytes, including its final newline; the fixture resource and byte identity are provided with the vectors.
 
 ```json
 {
@@ -173,7 +171,7 @@ The minimum request schema and bound response are fixed in [Wire Artifacts](prot
   "operation": "request-evidence",
   "request_id": "evidence-request-1",
   "operator_id": "https://operator.example",
-  "subject_reference": "did:sitla:v2:MXEvdrCXg_SR8h1mF1U8MUtwyaTF8cqatgV0n6rVuPZpi5--IquMBNmp_xySiNC86dr8PeRCXj19ZsLBWezTSA",
+  "subject_reference": "did:sitla:v3:MXEvdrCXg_SR8h1mF1U8MUtwyaTF8cqatgV0n6rVuPZpi5--IquMBNmp_xySiNC86dr8PeRCXj19ZsLBWezTSA",
   "evidence_level": "service-json",
   "audience": "https://requester.example",
   "purpose": "work-transaction",
@@ -185,7 +183,7 @@ The minimum request schema and bound response are fixed in [Wire Artifacts](prot
 }
 ```
 
-Its matching response includes SHA-256 of the canonical request. It reports service trust without inventing independent issuer verification:
+Its matching response includes SHA3-512 of the canonical request. It reports service trust without inventing independent issuer verification:
 
 ```json
 {
@@ -273,7 +271,7 @@ The [Online MCP Adapter](protocol-online.md) declares the implemented online sub
 
 **INTEROP-1.** Conformance is to an exact version and declared profiles, not membership in a central registry. Independent operators MUST apply the [Operator Profile](protocol-operators.md), preserve portable signed artifacts, and test compatible producers/consumers from independently maintained implementations. No operator’s origin, accounts, fees, trust list, signatures, package registry or payment provider is a global prerequisite. Any separate account-recovery extension is local to its operator; accepting external continuity requires an explicit verifier/issuer policy and never follows from Core conformance.
 
-The `did:sitla:v2` method name, `sitla-wire/1`, evidence labels and the defined `SITLA/{purpose}/1` contexts cryptographic contexts are shared protocol identifiers. For a claim of compatibility with this exact byte-level profile, these identifiers MUST remain unchanged. This is a conformance/terminology rule, not a CC0 license restriction: anyone may rename or fork the text, but changed identifiers describe a different profile. Origins, RP IDs, OAuth issuers, endpoints, service keys, policy values and local identifiers are deployment parameters. The [Wire Artifacts](protocol-wire.md) fix schemas, canonical bytes and positive/negative vectors for ID-1, KEY-2, request/evidence binding and EVID-2 approvals/service assertions. They are a minimum interoperability subset; complete securing-format adapters, discovery schemas, independent implementations and production reviews remain outstanding.
+The `did:sitla:v3` method name, `sitla-wire/1`, evidence labels and the defined `SITLA/{purpose}/1` contexts cryptographic contexts are shared protocol identifiers. For a claim of compatibility with this exact byte-level profile, these identifiers MUST remain unchanged. This is a conformance/terminology rule, not a CC0 license restriction: anyone may rename or fork the text, but changed identifiers describe a different profile. Origins, RP IDs, OAuth issuers, endpoints, service keys, policy values and local identifiers are deployment parameters. The [Wire Artifacts](protocol-wire.md) fix schemas, canonical bytes and positive/negative vectors for ID-1, KEY-2, request/evidence binding and EVID-2 approvals/service assertions. They are a minimum interoperability subset; complete securing-format adapters, discovery schemas, independent implementations and production reviews remain outstanding.
 
 ## References and Publication Notes
 

@@ -1,16 +1,16 @@
-# Proof Package Profile
+# External Proof Package Notes
 
-*SITLA Protocol v0.17 — Experimental Optional Design Profile*\
+*SITLA Protocol v0.18 — Non-normative external implementation notes*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026
 
 ## 1. Roles and Distribution
 
-*Authors publish; operators execute; buyers decide what to accept. Those are separate authorities.*
+*Parties choose external authors, implementations and acceptance policies. SITLA does not select or execute their proof systems.*
 
-This profile extends [Core](protocol.md). A specification author defines fields, meaning and securing formats; an issuer adopts a version or publishes its own; an implementation author provides a compatible circuit/adapter. These roles may share an organization but do not imply one another's authority. Ordinary credential circulation needs no ZKP package.
+These optional engineering notes do not extend SITLA conformance or define an operator API. Parties may use any mutually agreed E2EE, ZKP, DIDComm or other method; following these notes is not required for SITLA use. SITLA does not maintain a proof-package catalog, select a suite, execute circuits, decrypt ciphertext or verify opaque proofs. Required outer VC fields and signatures follow [the current PQC boundary](protocol-pqc.md). A specification author defines fields, meaning and securing formats; an issuer adopts a version or publishes its own; an implementation author provides a compatible circuit/adapter. These roles may share an organization but do not imply one another's authority. Ordinary credential circulation needs no ZKP package.
 
-**PKG-1.** Authors publish on GitHub, organizational sites or other identified origins. Operators and independent mirrors may cache licensed public artifacts, but are not exclusive authors, registries or approval authorities. The analogy is [Go modules and replaceable proxies](https://go.dev/ref/mod), not inheritance of Go's runtime/protocol or dependence on Google. Integrity identifies selected bytes; it does not establish safe execution, correct predicates or issuer honesty. Core Section 2 defines the shared trust limits.
+**PKG-1.** Authors publish on GitHub, organizational sites or other identified origins. Independently chosen external verifiers and mirrors may cache licensed public artifacts, but are not exclusive authors, registries or approval authorities. The analogy is [Go modules and replaceable proxies](https://go.dev/ref/mod), not inheritance of Go's runtime/protocol or dependence on Google. Integrity identifies selected bytes; it does not establish safe execution, correct predicates or issuer honesty. Core Section 2 defines the shared trust limits.
 
 ## 2. Immutable Releases and Compatibility
 
@@ -65,4 +65,4 @@ No automatic package-controlled builds/plugins/witness generators get vault, hos
 | PKG-4–5 | Submit a listed but unapproved network/file-reading generator with private witness | No automatic execution or secret access; explicit unsupported policy |
 | ZK-1–2 | Mix subjects/context, swap keys or weaken a predicate | Required relation fails; acceptance does not relabel invalid proof |
 
-The catalog, resolver/proxy, independent verifier, circuit audits and device prover are proposed work. Record download sizes, compile/prove/verify percentiles, memory, failures and cold starts with hardware/versions. [Disaster deployment](protocol-portability.md) additionally needs cached prover assets when device proving is required.
+Any catalog, resolver/proxy, verifier, circuit audit or device prover discussed here belongs to an independent external implementation; none is a SITLA roadmap commitment or service capability. Record download sizes, compile/prove/verify percentiles, memory, failures and cold starts with hardware/versions. [Disaster deployment](protocol-portability.md) additionally needs cached prover assets when device proving is required.

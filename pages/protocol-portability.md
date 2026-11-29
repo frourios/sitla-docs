@@ -1,6 +1,6 @@
 # Portability and Disaster Profile
 
-*SITLA Protocol v0.17 — Optional Design Profile*\
+*SITLA Protocol v0.18 — Optional Design Profile*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026
 
@@ -32,11 +32,11 @@ A new local anchor can be introduced only through an explicit recorded out-of-ba
 
 *Use a new communication identity for the relationship. Check what the credential payload reveals as well as the message keys.*
 
-**OFF-4.** Use Core's `did:peer:2` transport profile for sensitive local exchanges, with independent Ed25519/X25519 keys and the actual selected DIDComm v2.1 algorithms. Root-signed operational records can authorize local keys, but sending a root delegation in clear links the root. Keep it private unless the user explicitly selects that disclosure. Core KEY-3 lists the actual presentation routes and their linkability. A separately supported holder-binding proof or accepted peer-key issuer credential must establish any claimed qualification-to-presenter relationship without exposing a root when the selected profile promises that privacy.
+**OFF-4.** Parties independently choose local transport, DIDComm, E2EE, ZKP and peer identities by mutual agreement; SITLA selects no mandatory method or algorithm and does not implement/verify opaque peer protocols. Keep a root delegation private unless the user selects its disclosure. A separate holder-binding proof or accepted peer-key issuer credential must establish any claimed qualification-to-presenter relationship. An external method does not change the current complete-VC admission requirements in [SITLA-pqc/1](protocol-pqc.md).
 
 Pairwise envelopes do not hide stable credential IDs, reusable holder keys or roots inside a presentation. If the wallet lacks a compatible privacy-preserving presentation, offer a named linkable mode with specific consent, or a policy-permitted anonymous/low-assurance operation. Do not silently fall back. A new key or two cooperative signatures do not establish the same physical person; original issuer binding conditions still apply.
 
-**OFF-5.** Supported presentation routes are direct/selective issuer disclosure, a device-generated ZKP, or a deliberately reusable precomputed proof followed by fresh holder-key approval. The precomputed relation binds the authorized presentation key, subject, predicate parameters, purpose/recipient class and lifetime. That key then signs the verifier challenge, audience, event and exact proof digest. Verify both parts and their association. Signing next to an unrelated cached proof is invalid. Reuse may be linkable; a fresh signature does not refresh status or prove a new arbitrary predicate.
+**OFF-5.** Independently implemented external presentation routes may include direct/selective issuer disclosure, a device-generated ZKP, or a deliberately reusable precomputed proof followed by fresh holder-key approval. The precomputed relation binds the authorized presentation key, subject, predicate parameters, purpose/recipient class and lifetime. That key then signs the verifier challenge, audience, event and exact proof digest. Verify both parts and their association. Signing next to an unrelated cached proof is invalid. Reuse may be linkable; a fresh signature does not refresh status or prove a new arbitrary predicate.
 
 A WebAuthn RP-bound passkey is not a general offline peer signing API. Use the separately authorized wallet key and actual supported presentation profile. These external/offline presentation routes do not change current MCP admission: SITLA accepts only complete signed VCs and does not verify party-agreed E2EE or ZKP contents. Outside that MCP boundary, partial credential disclosure follows its separately supported securing format; [RFC 9901 SD-JWT](https://www.rfc-editor.org/rfc/rfc9901) does not automatically provide arbitrary predicates or unlinkability.
 
@@ -44,7 +44,7 @@ A WebAuthn RP-bound passkey is not a general offline peer signing API. Use the s
 
 *Agree on byte and resource limits before exchange. A paper claim is a different evidence profile from live holder authentication.*
 
-**OFF-6.** BLE and local Wi-Fi are baseline adapter candidates; NFC/QR can bootstrap or carry bounded/segmented records. Store-and-forward media need their own profile. Authenticated invitations supply delivery information; a root DID has no implicit address. Pin the [DIDComm v2.1](https://identity.foundation/didcomm-messaging/spec/v2.1/) encoding, resolver revision, permitted algorithms, attachment handling and method IDs. Core Section 4 defines PQC application attachments; ML-DSA is not an assumed native DIDComm signature.
+**OFF-6.** BLE and local Wi-Fi may be selected by independently implemented external adapters; NFC/QR can bootstrap or carry bounded/segmented records. Store-and-forward media need their own profile. Authenticated invitations supply delivery information; a root DID has no implicit address. Pin the [DIDComm v2.1](https://identity.foundation/didcomm-messaging/spec/v2.1/) encoding, resolver revision, permitted algorithms, attachment handling and method IDs. Core Section 4 defines PQC application attachments; ML-DSA is not an assumed native DIDComm signature.
 
 The local verifier issues an unpredictable single-use challenge bound to peer, operation, event, purpose and requested evidence, and persists its consumption. Pairing/proximity alone does not authenticate an institution. Adapters bound wire/decompressed bytes, assembly count, deadline, CPU/memory and retries before allocation. Altered, incomplete and replayed assemblies fail. Full proving assets or PQC descriptors may not fit a single QR; no LoRa or QR capacity is assumed without measurement.
 

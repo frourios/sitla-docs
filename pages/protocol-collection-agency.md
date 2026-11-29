@@ -1,6 +1,6 @@
 # Collection Agency
 
-**SITLA Protocol v0.17 — service profile `sitla-collection-agency/1`**
+**SITLA Protocol v0.18 — service profile `sitla-collection-agency/1`**
 
 ## 1. Common rule
 
@@ -52,7 +52,7 @@ The current Stripe adapter admits no new pre-connection collections through any 
 
 [Public schemas, signed vectors and independent verifiers](protocol-payment-wire.md), with [TypeScript record definitions](../reference/collection-agency.ts), describe the consent, authorization, withdrawal and VC subject fields.
 
-**AGENCY-VC-1.** The online adapter issues `CollectionAuthorization` VCs with subject profile `sitla-collection-authorization/1`. Fields include `authorizationId`, `agent`, `processor`, seller reference, processor account/mode, currency, fee basis points, refund policy, scope, issue observation and `approval` references. The operator secures the wrapper; the seller's original signed `ApprovedAction`, key authorization and digest-pinned reviewed context remain the holder evidence. Work grants are delivered to both work parties.
+**AGENCY-VC-1.** The online adapter issues `CollectionAuthorization` VCs with subject profile `sitla-collection-authorization/3`. Fields include `authorizationId`, `agent`, `processor`, seller reference, processor account/mode, currency, fee basis points, refund policy, scope, issue observation and `approval` references. The operator secures the wrapper; the seller's original signed `ApprovedAction`, key authorization and digest-pinned reviewed context remain the holder evidence. Work grants are delivered to both work parties.
 
 **AGENCY-VC-2.** Each capture/payment-event VC identifies the relevant seller authorization, allocation gross amount and `buyerPriceDebt: discharged-on-valid-stripe-capture`, `noSecondCollectionFromBuyer: true`, plus the separate seller-remittance obligation. For multi-seller Checkout, the receipt for one seller covers that allocation only; it never claims another seller's price debt or leaks unrelated grants/fields. Aggregate and allocation values must not be counted twice.
 

@@ -52,3 +52,5 @@ All **43 checks** passed on 2026-11-27 with the locked JAR and Temurin Java 21: 
 Counts describe only these finite configurations. Re-run after any model/config change; fresh reports and their source hashes are authoritative. Real DM counters, atomic D1 guards and payment failure recovery require separate application tests.
 
 Models/configurations/checker are Apache-2.0 under [reference/LICENSE](../reference/LICENSE); this README/specification prose is CC0-1.0 under [LICENSING.md](../LICENSING.md). TLC retains its upstream license.
+
+The current `SITLA-pqc/1` cutover changes concrete signatures/digest widths (ML-DSA-65, SHA3-512), not these abstract state transitions. Cryptographic unforgeability and binding remain model assumptions. TLC does not validate algorithm performance, constant-time implementations, browser capabilities or quantum security. Current concrete history vectors are under `artifacts/did-history-v3`; frozen v2 traces remain historical.

@@ -344,3 +344,8 @@ from verify_circulation_v4 import verify_vectors as verify_circulation_v4_vector
 verify_circulation_v4_vectors()
 from verify_work_results import verify_vectors as verify_work_result_vectors
 verify_work_result_vectors()
+
+from verify_did_history_v3 import verify_vectors as verify_history_v3
+verify_history_v3()
+from verify_complete_vc_pqc import verify_vectors as verify_complete_vc_pqc
+verify_complete_vc_pqc()

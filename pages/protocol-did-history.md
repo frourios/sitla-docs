@@ -1,8 +1,10 @@
 # Portable DID Document History
 
-*SITLA Protocol v0.17 — `sitla-did-history/2`*\
+*SITLA Protocol v0.18 — `sitla-did-history/3`*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026
+
+Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/3, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
 
 ## 1. Purpose and Method Choice
 
@@ -24,7 +26,7 @@ The cost is maintaining a complete method specification, cryptographic adapters,
 
 ## 2. Current Document Representation
 
-**HIST-1.** The current DID document MUST contain `history`, including when all history arrays are empty. Its representation is `application/did+json`, with profile `sitla-did-history/2` identified inside `history`. JSON-LD processing and remote context retrieval remain unsupported. The exact top-level members are the fixed root-document members in [Wire Artifacts](protocol-wire.md), plus `licenses` and `history`. The root verification method and all three root relationships remain exactly derived from the descriptor; historical operational methods MUST NOT be promoted into those relationships.
+**HIST-1.** The current DID document MUST contain `history`, including when all history arrays are empty. Its representation is `application/did+json`, with profile `sitla-did-history/3` identified inside `history`. JSON-LD processing and remote context retrieval remain unsupported. The exact top-level members are the fixed root-document members in [Wire Artifacts](protocol-wire.md), plus `licenses` and `history`. The root verification method and all three root relationships remain exactly derived from the descriptor; historical operational methods MUST NOT be promoted into those relationships.
 
 ```json
 {
@@ -34,18 +36,18 @@ The cost is maintaining a complete method specification, cryptographic adapters,
     "id": "D#root",
     "type": "urn:sitla:verification-method:akp-jwk-v1",
     "controller": "D",
-    "publicKeyJwk": {"kty":"AKP","alg":"ML-DSA-44","pub":"P"}
+    "publicKeyJwk": {"kty":"AKP","alg":"ML-DSA-65","pub":"P"}
   }],
   "authentication": ["D#root"],
   "assertionMethod": ["D#root"],
   "capabilityDelegation": ["D#root"],
   "licenses": ["CC0-1.0"],
   "history": {
-    "profile": "sitla-did-history/2",
+    "profile": "sitla-did-history/3",
     "coverage": "subset",
     "rootDescriptor": {
-      "version": 2,
-      "identitySuite": "ML-DSA-44",
+      "version": 3,
+      "identitySuite": "ML-DSA-65",
       "identityPublicKey": "P"
     },
     "keyHistories": [],
@@ -56,7 +58,7 @@ The cost is maintaining a complete method specification, cryptographic adapters,
 
 `D` and `P` are explanatory substitutions, not literal identifiers or keys. This is a structural example, not a signed positive fixture. `history` has exactly the five members shown. No `didAllowList` member is allowed, even with an empty array.
 
-**HIST-2.** Derive `D` only from canonical `rootDescriptor` using ID-1. Neither `history`, its heads, timestamps, license metadata nor document serialization enters the root hash. This version intentionally changes the descriptor version and DID prefix; a v1 descriptor is not silently upgraded or accepted as a v2 identity. The optional `nextRootCommitment` is included in the root hash when present. No deployed-user migration is required for this empty-service cutover. The root descriptor's version and `did:sitla:v2` identify that derivation algorithm; `sitla-did-history/2` identifies this new document contract.
+**HIST-2.** Derive `D` only from canonical `rootDescriptor` using ID-1. Neither `history`, its heads, timestamps, license metadata nor document serialization enters the root hash. This version intentionally changes the descriptor version and DID prefix; a v1 descriptor is not silently upgraded or accepted as a v3 identity. The optional `nextRootCommitment` is included in the root hash when present. No deployed-user migration is required for this empty-service cutover. The root descriptor's version and `did:sitla:v3` identify that derivation algorithm; `sitla-did-history/3` identifies this new document contract.
 
 The outer document is a container, not an aggregate root signature. Authenticate each embedded record and its binding separately. The root fields are reconstructed and compared exactly. A root-document signature or TLS connection alone cannot establish the history's integrity, completeness or freshness. An empty history proves only the descriptor-to-DID relationship; it proves neither that operational keys never existed nor that the root has no predecessor or successor.
 
@@ -69,9 +71,9 @@ The outer document is a container, not an aggregate root signature. Authenticate
 | `rootDescriptor` | Descriptor of the root signing this series |
 | `series` | Exact `authorization_series_id` of every included KEY-2 payload |
 | `records` | Nonempty array of complete signed KEY-2 records, from sequence zero through the presented head, in ascending sequence order |
-| `headDigest` | Lowercase hexadecimal SHA-256 of the canonical complete final signed record |
+| `headDigest` | Lowercase hexadecimal SHA3-512 of the canonical complete final signed record |
 
-Use the [current key-history authorization schema](../artifacts/did-history-v2/schemas/operational-key-authorization.schema.json), pure ML-DSA-44 verification and native context `SITLA/root/2`. Apply KEY-2 and WIRE-3 to every record, not merely to the last one. Require sequence zero with null predecessor, increments of exactly one, exact predecessor digests, invariant root/operational DID/audience/purpose/series and nondecreasing issue times. Verify all signatures and enforce schema/key/role rules. **HIST-SIGN-1.** Signers MUST use FIPS 204 deterministic ML-DSA (`rnd` is 32 zero bytes; the native context is still applied) for `sitla-key-history/2` authorizations and `sitla-did-history/2` root transitions. Persist the exact reviewed payload and complete signed record before transmission. Retry those bytes; do not regenerate timestamps, request IDs, keys or other payload fields. A conforming re-signature of the same payload is byte-identical and is an idempotent retry, including after restoring the same key and payload from backup. Different payloads at the same position remain genuine conflicts.
+Use the [current key-history authorization schema](../artifacts/did-history-v3/schemas/operational-key-authorization.schema.json), pure ML-DSA-65 verification and native context `SITLA/root/3`. Apply KEY-2 and WIRE-3 to every record, not merely to the last one. Require sequence zero with null predecessor, increments of exactly one, exact predecessor digests, invariant root/operational DID/audience/purpose/series and nondecreasing issue times. Verify all signatures and enforce schema/key/role rules. **HIST-SIGN-1.** Signers MUST use FIPS 204 deterministic ML-DSA (`rnd` is 32 zero bytes; the native context is still applied) for `sitla-key-history/3` authorizations and `sitla-did-history/3` root transitions. Persist the exact reviewed payload and complete signed record before transmission. Retry those bytes; do not regenerate timestamps, request IDs, keys or other payload fields. A conforming re-signature of the same payload is byte-identical and is an idempotent retry, including after restoring the same key and payload from backup. Different payloads at the same position remain genuine conflicts.
 
 The signature mode cannot be inferred from a single public signature. If two verified records have identical canonical payloads but different signatures, report `history_signature_profile_mismatch` and refuse that presentation without creating a sticky authority conflict or changing accepted heads. Keep the prior accepted record. This refusal does not endorse randomized issuance; it prevents a nonconforming retry from permanently freezing authority. Original wire/1 hedged records retain their historical context and schema; they are not relabeled as current records.
 
@@ -89,22 +91,22 @@ Each transition has exactly `payload`, `predecessorSignature` and `successorSign
 
 ```json
 {
-  "protocol": "sitla-did-history/2",
+  "protocol": "sitla-did-history/3",
   "type": "DIDRootTransition",
   "predecessor": "<predecessor did:sitla>",
   "successor": "<different successor did:sitla>",
-  "predecessorDescriptor": {"version":2,"identitySuite":"ML-DSA-44","identityPublicKey":"<old key>"},
-  "successorDescriptor": {"version":2,"identitySuite":"ML-DSA-44","identityPublicKey":"<new key>"},
+  "predecessorDescriptor": {"version":3,"identitySuite":"ML-DSA-65","identityPublicKey":"<old key>"},
+  "successorDescriptor": {"version":3,"identitySuite":"ML-DSA-65","identityPublicKey":"<new key>"},
   "previousTransitionDigest": null,
-  "successorAuthorizationDigest": "<SHA-256 of complete successor KEY-2 record>",
+  "successorAuthorizationDigest": "<SHA3-512 of complete successor KEY-2 record>",
   "issuedAt": "2026-11-27T00:00:00Z",
   "purpose": "root-continuity"
 }
 ```
 
-Both roots sign the same canonical payload UTF-8 bytes using pure ML-DSA-44 and native context `SITLA/continuity/2`; both signatures are canonical unpadded base64url encoding of exactly 2,420 bytes. Root descriptors have exactly the ID-1 fields. Validate distinct endpoints, both DID derivations, both proofs and the timestamp. A valid signature from the new root alone cannot claim somebody else's DID as its predecessor.
+Both roots sign the same canonical payload UTF-8 bytes using pure ML-DSA-65 and native context `SITLA/continuity/3`; both signatures are canonical unpadded base64url encoding of exactly 3,309 bytes. Root descriptors have exactly the ID-1 fields. Validate distinct endpoints, both DID derivations, both proofs and the timestamp. A valid signature from the new root alone cannot claim somebody else's DID as its predecessor.
 
-The first transition has `previousTransitionDigest: null`; each next transition names SHA-256 of the complete canonical preceding record, including both signatures. Chains presented in this profile start at their transition genesis; no prefix omission is permitted within the presented path. A previously unknown incoming transition can still exist outside the path: genesis here means the start declared by this signed chain, not a proof that the first root has no other history.
+The first transition has `previousTransitionDigest: null`; each next transition names SHA3-512 of the complete canonical preceding record, including both signatures. Chains presented in this profile start at their transition genesis; no prefix omission is permitted within the presented path. A previously unknown incoming transition can still exist outside the path: genesis here means the start declared by this signed chain, not a proof that the first root has no other history.
 
 `successorAuthorizationDigest` MUST identify a complete record present in `keyHistories` for that exact successor root. Verify its series from genesis. It MUST be a nonempty replacement grant issued no later than the transition time and unexpired at that time, covering `root-continuity` for audience equal to the predecessor DID. This proves the exact initial successor authorization both roots approved. It conveys no account, issuance or payment scope; those require their own grants. Any different successor grant, audience, purpose or digest invalidates the transition. A later terminal revocation remains effective and cannot be undone by replaying this transition.
 
@@ -114,7 +116,7 @@ The operator-specific `OperatorRootTransition`/`OperatorContinuity` records rema
 
 ### Optional next-root commitment
 
-**HIST-PRECOMMIT-1.** A version-2 descriptor MAY contain `nextRootCommitment`, exactly the lowercase hexadecimal SHA-256 of the canonical **complete successor descriptor**, including any successor commitment. Absent means no pre-rotation protection; an empty value is invalid. The field is part of the immutable descriptor and therefore the DID. It cannot be added, removed or replaced while keeping that DID.
+**HIST-PRECOMMIT-1.** A version-3 descriptor MAY contain `nextRootCommitment`, exactly the lowercase hexadecimal SHA3-512 of the canonical **complete successor descriptor**, including any successor commitment. Absent means no pre-rotation protection; an empty value is invalid. The field is part of the immutable descriptor and therefore the DID. It cannot be added, removed or replaced while keeping that DID.
 
 Before accepting a dual-root transition, the verifier MUST compare the committed digest with the supplied successor descriptor. A transition signed by the stolen old key and an attacker's own new key is rejected when it violates the pinned commitment. Both root signatures and the exact successor grant are still required. Neither a new signature by the old root nor a third-party VC overrides the commitment. This protection assumes an independently accepted predecessor DID/descriptor; first-use discovery does not supply identity trust or reveal unseen forks.
 
@@ -126,7 +128,7 @@ This is protection against active-key compromise, not lost-key recovery. If eith
 
 **HIST-5.** A verifier performs the following before using history:
 
-1. Require the declared profile and exact fields. Reject duplicate JSON keys, noncanonical encodings, unknown suites/versions and malformed calendar times. Apply WIRE-1 canonicalization to signed objects and digests. Bound bytes, depth, records and signature work before verification. The default canonical document limit is **192 KiB**, depth 32, 100,000 JSON nodes, 128 total key-authorization records and 16 transitions. All bounds apply together; the count ceiling does not promise that 128 signatures fit the byte budget. The reference operator has a separate **256 KiB total HTTP request ceiling**, reserving room for the request envelope. Advertise smaller receiving limits explicitly. Exceeding a limit returns `history_resource_limit`; never accept a silently truncated prefix. Each signed KEY-2 payload/record still obeys its own wire limits.
+1. Require the declared profile and exact fields. Reject duplicate JSON keys, noncanonical encodings, unknown suites/versions and malformed calendar times. Apply WIRE-1 canonicalization to signed objects and digests. Bound bytes, depth, records and signature work before verification. The default canonical document limit is **192 KiB**, depth 32, 100,000 JSON nodes, 128 total key-authorization records and 16 transitions. All bounds apply together; the count ceiling does not promise that 128 signatures fit the byte budget. The reference operator has a separate **512 KiB total HTTP request ceiling**, reserving room for the request envelope. Advertise smaller receiving limits explicitly. Exceeding a limit returns `history_resource_limit`; never accept a silently truncated prefix. Each signed KEY-2 payload/record still obeys its own wire limits.
 2. Derive and compare the requested root DID and reconstruct the immutable root fields. Verify all presented root transitions and their connected path, then each key series and head. References are local to the document; do not fetch proof-provided URLs or substitute proof-provided conventional verification keys.
 3. Compare authenticated evidence with independently retained state. Index key heads by exact `(root, authorization_series_id)` and retain complete-record digest plus sequence, scope and terminal revocation. Store root-transition digests and endpoints, including known conflicting successors. Compare intermediate records too: an extension must include the known head at its original position, not merely claim a higher sequence.
 4. An identical complete record is an idempotent repeat. Reject a lower presented head as `history_rollback`. Different complete records at the same sequence or incompatible predecessors/transition successors are `history_conflict`. Do not choose the latest received or greatest self-declared timestamp. Retain conflict evidence and block authority affected by that conflict pending an explicit external resolution policy; unrelated series remain separately scoped. A terminal series never reopens.
@@ -155,6 +157,6 @@ A presentation MAY include only the relevant independent series and transition p
 
 **HIST-9.** This is the new current document contract. Deployments adopting it MUST require `history`, the declared profile and the public license; they MUST NOT silently accept a document without history as the current representation. No old-document migration, dual-format acceptance or old-client interoperability is required. Keeping the immutable descriptor algorithm does not create an exception to those rules.
 
-The frozen `wire-v1` artifacts remain historical/component material. The current [four public schemas](../artifacts/did-history-v2/schemas/did-document.schema.json), [signed vectors and observation sequences](../artifacts/did-history-v2/vectors.json), [standalone Node verifier](../reference/did-history.ts), independent Python verifier and [bounded TLA+ model](../formal/README.md) cover the new contract. Node verifies ML-DSA with its native crypto backend; Python uses its own JSON/schema and ML-DSA implementation. Neither imports the application repository. The reference operator runs the same signed vectors through its implementation as an additional interoperability check. Those are repository-maintained implementations, not a third-party audit, production deployment proof or a global freshness guarantee.
+The frozen `wire-v1` artifacts remain historical/component material. The current [four public schemas](../artifacts/did-history-v3/schemas/did-document.schema.json), [signed vectors and observation sequences](../artifacts/did-history-v3/vectors.json), [standalone Node verifier](../reference/did-history.ts), independent Python verifier and [bounded TLA+ model](../formal/README.md) cover the new contract. Node verifies ML-DSA with its native crypto backend; Python uses its own JSON/schema and ML-DSA implementation. Neither imports the application repository. The reference operator runs the same signed vectors through its implementation as an additional interoperability check. Those are repository-maintained implementations, not a third-party audit, production deployment proof or a global freshness guarantee.
 
 Required conformance cases for that implementation include valid empty root-only presentation; complete replacement and terminal revocation; dual-root transition; tampered descriptor, signature and predecessor; a missing intermediate record; swapped successor grant; wrong scope; expired intermediate versus expired current grant; post-revocation extension; same-sequence fork; higher-sequence fork diverging before a pinned head; concurrent head updates; rollback; omitted relevant series; truncated tail with no prior observation; transition loop/conflicting successor; root-loss attestation accepted only as a separate trust decision; public-license violation; private-VC injection; and resource-limit rejection. Test cryptographic failures and policy refusals separately.

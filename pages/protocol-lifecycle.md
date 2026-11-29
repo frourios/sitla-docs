@@ -1,6 +1,6 @@
 # Account Lifecycle Profile
 
-*SITLA Protocol v0.17 — Core Lifecycle Semantics and Optional Exchange Profile*\
+*SITLA Protocol v0.18 — Core Lifecycle Semantics and Optional Exchange Profile*\
 **Exchange profile:** `sitla-account-lifecycle/1`\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
@@ -65,7 +65,7 @@ List retained categories, purposes, retention basis and a deadline or bounded de
 
 *Record the authority change before reporting success. Retrying a request must not widen its scope.*
 
-**LIFE-2.** The [request schema](../artifacts/lifecycle-v1/request.schema.json) fixes `protocol: sitla-wire/1`, exchange profile, operation, operator/account, request ID, client audience, purpose, fresh challenge, issue/expiry, accepted policy digest, expected session/recovery epochs, idempotency key and nullable mandate ID. Only `revoke-mandate` carries a non-null exact mandate target. Hash the canonical request bytes. Authorization comes from the caller’s accepted session/approval and current server state, not the repeated account/epoch fields in the JSON.
+**LIFE-2.** The [request schema](../artifacts/lifecycle-v2/request.schema.json) fixes `protocol: sitla-wire/2`, exchange profile, operation, operator/account, request ID, client audience, purpose, fresh challenge, issue/expiry, accepted policy digest, expected session/recovery epochs, idempotency key and nullable mandate ID. Only `revoke-mandate` carries a non-null exact mandate target. Hash the canonical request bytes. Authorization comes from the caller’s accepted session/approval and current server state, not the repeated account/epoch fields in the JSON.
 
 Bind idempotency to operator/account/actor, operation, target and canonical request. Changed content under an existing key is `idempotency_conflict`. Recheck current authorization on retries; no revoked token or idempotency key becomes a bearer account-access credential. A normal unauthenticated repeat logout may return a generic acknowledgement with no account/session-existence disclosure; it is not a private receipt proving a particular account's state.
 
@@ -81,7 +81,7 @@ After logout/deletion, do not require the revoked session to query completion. I
 
 `session_epoch` in a receipt is the committed snapshot at the cutoff, not an instruction to roll back later state. All-session logout/deletion strictly advance it; other successful operations preserve the authenticated request epoch. A status reference is a canonical same-origin HTTPS resource without credentials, query or fragment; authorization is supplied separately. `retained_records` describes deletion exceptions only: an empty array on logout does not assert that normal audit logs were erased.
 
-The [receipt schema](../artifacts/lifecycle-v1/receipt.schema.json) binds the request digest and actual committed session/mandate/account/credential scopes. The optional [signed receipt](../artifacts/lifecycle-v1/signed-receipt.schema.json) wraps that receipt as `payload`, signed over canonical payload bytes with an accepted operator Ed25519 key and domain `SITLA/lifecycle-receipt/1`. This is a separately named lifecycle receipt contract, not a modification of existing wire/1 evidence-request/service-assertion schemas. The [public fixtures](../artifacts/lifecycle-v1/examples.json) use disposable signing keys and synthetic state only; a fixture key is not a live operator authority.
+The [receipt schema](../artifacts/lifecycle-v2/receipt.schema.json) binds the request digest and actual committed session/mandate/account/credential scopes. The optional [signed receipt](../artifacts/lifecycle-v2/signed-receipt.schema.json) wraps that receipt as `payload`, signed over canonical payload bytes with an accepted operator ML-DSA-65 key and domain `SITLA/lifecycle-receipt/2`. This is a separately named lifecycle receipt contract, not a modification of existing wire/1 evidence-request/service-assertion schemas. The [public fixtures](../artifacts/lifecycle-v1/examples.json) use disposable signing keys and synthetic state only; a fixture key is not a live operator authority.
 
 **LIFE-4.** Deletion revokes this operator’s account-binding credentials and its own operating delegations; it does not revoke a university's qualification VC, rewrite historical contract signatures, destroy the user's DID/root key, log them out of other operators or cancel an external operator’s grants. External verifiers must apply their accepted status/continuity policy. Retain a minimal authenticated account/credential tombstone or status observation as permitted by operator policy; an HTTP 404 alone is not proof of revocation. Never reassign the deleted account URI or retired handle to a different holder.
 
@@ -100,3 +100,5 @@ The [receipt schema](../artifacts/lifecycle-v1/receipt.schema.json) binds the re
 These are specification and static receipt-validation artifacts. The reference does not implement sessions, revocation storage, job interruption, account purge, settlement, proof-of-erasure or distributed atomicity. Existing runtime tool contracts remain authoritative until those capabilities are implemented and advertised. The common trust limits in Core apply.
 
 **DELETE-PUBLIC-1.** Previously published CC0 job originals under JOB-4 remain publicly retrievable by immutable ID after account closure. Stop active listing/search; preserve the independently authorized public archive and issuer evidence. This is not new issuance or renewed normal account access and does not expose never-published/private credentials. Financial WorkResult originals are retained for the authorized parties under RESULT-3–4, separately from ordinary vault copies and normal private-data deletion. Legal/privacy requests follow the operator's separate published process.
+
+The examples under lifecycle-v1 are frozen historical fixtures. Current receipt signatures and policy/request digests follow [SITLA-pqc/1](protocol-pqc.md), with ML-DSA-65 and SHA3-512.

@@ -1,6 +1,6 @@
 # Portable Payment Records
 
-*SITLA Protocol v0.17 — Required for Operator-Mediated Marketplace Payments*\
+*SITLA Protocol v0.18 — Required for Operator-Mediated Marketplace Payments*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 The [Collection Agency](protocol-collection-agency.md) profile covers seller-authorized receipt, capture-time price debt discharge and prospective withdrawal across supported payment paths.
@@ -31,7 +31,7 @@ Record provider-confirmed results only after authenticating the provider notific
 
 *Enough context travels with each fact to understand who asserted what, for which transaction and on which basis.*
 
-**PAY-3.** The semantic credential type is `urn:sitla:credential:OperatorPaymentEventCredential:1`. Use an explicitly supported VC securing/serialization adapter with issuer authentication, signed validity/status policy and a declared extension context where JSON-LD is used. This document defines minimum claim semantics, not a new `sitla-wire/1` schema, signature context or universal securing suite. Implementers must publish the exact schema/adapter and test interoperability before advertising machine-level compatibility; a ServiceAssertion or ApprovedAction is not silently relabeled as a VC.
+**PAY-3.** The semantic credential type is `urn:sitla:credential:OperatorPaymentEventCredential:2`. Use an explicitly supported VC securing/serialization adapter with issuer authentication, signed validity/status policy and a declared extension context where JSON-LD is used. This document defines minimum claim semantics, not a new `sitla-wire/1` schema, signature context or universal securing suite. Implementers must publish the exact schema/adapter and test interoperability before advertising machine-level compatibility; a ServiceAssertion or ApprovedAction is not silently relabeled as a VC.
 
 The signed VC binds at least:
 
