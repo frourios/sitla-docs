@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Credential Direct Messages
 
-**Specification revision: 0.18. Profile: `sitla-credential-dm/1`. Draft.**
+**Specification revision: 0.19. Profile: `sitla-credential-dm/1`. Draft.**
 
 *A DM delivers a signed credential. It does not create a job, charge money or approve its claims.*
 
@@ -65,3 +65,12 @@ Account quiescence stops new delivery and normal inbox access. A completed accou
 Current SITLA MCP admission, publication and delivery use the signed whole-VC [license and DID recipient policy](protocol-online.md#41-signed-license-and-recipient-metadata). Optional E2EE/ZKP payloads are opaque to the operator. This does not change frozen historical fixtures or imply content-proof verification.
 
 **DM-PUBLIC-1.** Seller-profile and current public-request publication requires enabled reception and explicit `enableDm:true` in the reviewed publication. The enabling/publication commit is atomic and preserves email preferences. Disabling reception requires unpublishing all effective listings first. Ordinary accounts remain opt-in; individual sender blocks, optional email notifications and technical quotas still apply. Receiving a message is no obligation to reply and cannot authorize payment or close a listing. Parties decide negotiation/content and may use agreed E2EE/external channels under the existing policy.
+
+
+## Receiver-declared admission requirements
+
+A receiver MAY set `requiredIssuers` (zero to ten distinct exact did:sitla issuers) through holder-approved `set_dm_preferences`. Empty means no additional issuer condition; omission preserves an existing condition. These reception conditions remain available while seller/request publication makes DM reception mandatory. They are not hiring limits or work-contract rules.
+
+`get_dm_reception_policy({recipientDid})` publicly returns the declared issuer list, enabled state and `match: any`. Senders attach up to three `admissionCredentials` to `send_credential_dm`, within the same overall HTTP budget. At least one must have a designated issuer and the exact authenticated sender DID as subject. SITLA verifies issuer authority, complete-VC signature, time claims, locally known revocation and recipient license; invalid, expired, mismatched or unauthorized proofs are refused before quota use. Unknown external status is reported as a limitation and is not silently claimed current. SITLA does not fetch an external status service or infer institutional authority. Designating an issuer is the receiver's trust decision, not SITLA certification; self-designation offers no independent anti-Sybil guarantee.
+
+The message original is still required. Evidence must itself authorize the recipient under CC0 or SITLA policy. Admitted evidence is delivered alongside the original; it is not automatically imported into the recipient vault. Admission uses an atomic snapshot of reception policy, enabled state, block list and technical quotas. A policy change before commit causes rejection and no quota use; retry the same idempotency key after checking the current policy. Already delivered messages are unaffected. Notification content never includes proof claims or sender-controlled instructions. No reception policy guarantees a response or makes account creation costly enough to prevent all spam.

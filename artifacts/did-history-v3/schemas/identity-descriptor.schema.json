@@ -17,6 +17,16 @@
     "nextRootCommitment": {
       "type": "string",
       "pattern": "^[a-f0-9]{128}$"
+    },
+    "nextRootCommitments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{128}$"
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
     }
   },
   "required": [
@@ -24,5 +34,15 @@
     "identitySuite",
     "identityPublicKey"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "not": {
+    "required": [
+      "nextRootCommitment",
+      "nextRootCommitments"
+    ],
+    "properties": {
+      "nextRootCommitment": {},
+      "nextRootCommitments": {}
+    }
+  }
 }

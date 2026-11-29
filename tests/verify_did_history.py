@@ -6,7 +6,7 @@ from dilithium_py.ml_dsa import ML_DSA_44
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 from cryptography.hazmat.primitives.asymmetric import ec
-BASE=Path(__file__).resolve().parents[1]/'artifacts/did-history-v2'
+BASE=Path(__file__).resolve().parents[1]/'artifacts/historical/did-history-v2'
 def check(value,error):
     if not value: raise ValueError(error)
 def canonical(x):

@@ -22,8 +22,9 @@ def b64(s,n=None):
 def time(s):
     check(isinstance(s,str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',s),'time');d=datetime.datetime.fromisoformat(s.replace('Z','+00:00'));check(d.isoformat(timespec='seconds').replace('+00:00','Z')==s,'time');return d
 def did(d):
-    check(set(d) in ({'version','identitySuite','identityPublicKey'},{'version','identitySuite','identityPublicKey','nextRootCommitment'}) and d['version']==3 and d['identitySuite']=='ML-DSA-65','descriptor');b64(d['identityPublicKey'],1952)
+    check(set(d) in ({'version','identitySuite','identityPublicKey'},{'version','identitySuite','identityPublicKey','nextRootCommitment'},{'version','identitySuite','identityPublicKey','nextRootCommitments'}) and d['version']==3 and d['identitySuite']=='ML-DSA-65','descriptor');b64(d['identityPublicKey'],1952)
     if 'nextRootCommitment' in d:check(re.fullmatch('[a-f0-9]{128}',d['nextRootCommitment']),'commitment')
+    if 'nextRootCommitments' in d:check(isinstance(d['nextRootCommitments'],list) and 1<=len(d['nextRootCommitments'])<=3 and len(set(d['nextRootCommitments']))==len(d['nextRootCommitments']) and all(re.fullmatch('[a-f0-9]{128}',v) for v in d['nextRootCommitments']),'commitment')
     return 'did:sitla:v3:'+base64.urlsafe_b64encode(hashlib.sha3_512(encoded(d)).digest()).decode().rstrip('=')
 def root(d):
     identity=did(d);method=identity+'#root';return {'@context':['https://www.w3.org/ns/did/v1'],'id':identity,'verificationMethod':[{'id':method,'type':'urn:sitla:verification-method:akp-jwk-v1','controller':identity,'publicKeyJwk':{'kty':'AKP','alg':'ML-DSA-65','pub':d['identityPublicKey']}}],'authentication':[method],'assertionMethod':[method],'capabilityDelegation':[method]}
@@ -38,7 +39,8 @@ def verify(document,expected):
     check(sum(len(s['records']) for s in h['keyHistories'])<=128,'resource');roots={expected};path=set();prior=None
     for t in h['rootTransitions']:
         p=t['payload'];time(p['issuedAt']);check(did(p['predecessorDescriptor'])==p['predecessor'] and did(p['successorDescriptor'])==p['successor'] and p['predecessor']!=p['successor'],'transition')
-        if p['predecessorDescriptor'].get('nextRootCommitment'):check(p['predecessorDescriptor']['nextRootCommitment']==digest(p['successorDescriptor']),'precommitment')
+        commitments=p['predecessorDescriptor'].get('nextRootCommitments', [p['predecessorDescriptor']['nextRootCommitment']] if p['predecessorDescriptor'].get('nextRootCommitment') else [])
+        if commitments:check(digest(p['successorDescriptor']) in commitments,'precommitment')
         check(prior['payload']['successor']==p['predecessor'] and p['previousTransitionDigest']==digest(prior) and time(p['issuedAt'])>=time(prior['payload']['issuedAt']) if prior else p['previousTransitionDigest'] is None,'transition')
         if not prior:path.add(p['predecessor'])
         check(p['successor'] not in path,'cycle');path.add(p['successor']);roots.update([p['predecessor'],p['successor']]);signature(p['predecessorDescriptor'],p,t['predecessorSignature'],'SITLA/continuity/3');signature(p['successorDescriptor'],p,t['successorSignature'],'SITLA/continuity/3');prior=t
@@ -92,4 +94,16 @@ def verify_vectors():
             x=by_id[step];state,actual=observe(state,x['document'],x['expectedDid']);check(actual==error,'observation '+v['id'])
     pk,sk=ML_DSA_65.keygen();a=ML_DSA_65.sign(sk,b'deterministic-profile-check',ctx=b'SITLA/root/3',deterministic=True);check(a==ML_DSA_65.sign(sk,b'deterministic-profile-check',ctx=b'SITLA/root/3',deterministic=True),'determinism')
     print(f"Independent DID history: {len(vectors['positive'])} positive, {len(vectors['negative'])} negative, {len(vectors['observations'])} retained-state sequences; deterministic signing checked.")
+    options=json.loads((BASE/'precommit-options.json').read_text())
+    for v in options['positive']:verify(v['document'],v['expectedDid'])
+    for v in options['negative']:
+        try:verify(v['document'],v['expectedDid'])
+        except Exception:pass
+        else:raise AssertionError(v['id'])
+    state={'series':{},'transitions':{}}
+    for index,v in enumerate(options['positive']):
+        state,error=observe(state,v['document'],v['expectedDid'])
+        check(error==('history_conflict' if index else None),'alternative fork')
+    print(f"Alternative precommitments: {len(options['positive'])} positive, {len(options['negative'])} negative; competing successors remain a fork.")
+
 if __name__=='__main__':verify_vectors()

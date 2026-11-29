@@ -1,6 +1,6 @@
 # Conditional Payment Instructions
 
-**SITLA Protocol v0.18 — optional profile `sitla-conditional-payment/3`**
+**SITLA Protocol v0.19 — optional profile `sitla-conditional-payment/3`**
 
 ## 1. Purpose and scope
 

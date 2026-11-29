@@ -5,8 +5,9 @@
 EXTENDS Integers, FiniteSets
 CONSTANT MaxCommits
 Workers == {"a", "b"}
-Candidates == {"g0", "retry", "g1a", "g1b", "revoke", "reopen", "invalid", "good", "rogue", "single"}
-Roots == {"none", "good", "rogue", "single"}
+Candidates == {"g0", "retry", "g1a", "g1b", "revoke", "reopen", "invalid", "good", "good2", "rogue", "single"}
+Roots == {"none", "good", "good2", "rogue", "single"}
+AllowedSuccessors == {"good", "good2"}
 VARIABLES store, revision, maxSeq, terminalSeen, conflictSeen, genuineSeen,
           pending, seenRevision, plans, crashes, protected
 vars == <<store, revision, maxSeq, terminalSeen, conflictSeen, genuineSeen,
@@ -29,9 +30,9 @@ Previous(c) == CASE c \in {"g0", "retry", "invalid"} -> "none"
 Plan(c, s) ==
     IF c = "invalid" THEN s \* MUTATION: whole artifact verification
     ELSE IF s.conflict THEN s
-    ELSE IF c \in {"good", "rogue", "single"} THEN
+    ELSE IF c \in {"good", "good2", "rogue", "single"} THEN
         IF c = "single" THEN s \* MUTATION: both root proofs
-        ELSE IF protected /\ c = "rogue" THEN s \* MUTATION: committed successor
+        ELSE IF protected /\ c \notin AllowedSuccessors THEN s \* MUTATION: committed successor
         ELSE IF s.root = "none" THEN [s EXCEPT !.root = c]
         ELSE IF s.root = c THEN s ELSE [s EXCEPT !.conflict = TRUE]
     ELSE IF s.revoked THEN s \* MUTATION: terminal revocation
@@ -81,6 +82,6 @@ TerminalRevocation == terminalSeen => store.revoked
 ConflictSticky == conflictSeen => store.conflict
 WholeArtifactAtomic == ~store.bad
 DualRootProofs == store.root # "single"
-Precommitment == protected => store.root # "rogue"
+Precommitment == protected => store.root \in (AllowedSuccessors \cup {"none"})
 NoSpuriousConflict == store.conflict => genuineSeen
 =============================================================================

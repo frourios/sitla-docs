@@ -1,9 +1,9 @@
 # Public Payment Wire Artifacts
 
-**SITLA Protocol v0.18 — optional online binding `sitla-payments-online/1`**\
+**SITLA Protocol v0.19 — optional online binding `sitla-payments-online/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-**Compatibility boundary:** the `payments-v1` securing vectors below are a frozen legacy direct-JWS fixture profile. Current online issuance uses [SITLA-vc-jwt/1](protocol-online.md), operator DID issuers and complete payment subject claims. Business subject fields/meaning remain applicable, but the legacy securing wrapper and export-envelope assertions are not the runtime complete-VC encoding. Do not relabel or regenerate historical signatures. See the whole-VC circulation profile for the current securing layer; frozen payment fixtures independently test legacy semantics.
+**Compatibility boundary:** the `payments-v1` securing vectors below are a frozen legacy direct-JWS fixture profile. Current online issuance uses [SITLA-vc-jwt/2](protocol-online.md), operator DID issuers and complete payment subject claims. Business subject fields/meaning remain applicable, but the legacy securing wrapper and export-envelope assertions are not the runtime complete-VC encoding. Do not relabel or regenerate historical signatures. See the whole-VC circulation profile for the current securing layer; frozen payment fixtures independently test legacy semantics.
 
 Current online cryptographic admission follows [SITLA-pqc/1](protocol-pqc.md). Historical signed corpora below preserve their original bytes and profiles; they are not the new admission formats. The current SHA3-512 subject schemas are in [`payments-pqc-v1`](../artifacts/payments-pqc-v1/schemas/).
 
@@ -47,7 +47,7 @@ For historical profile grants, check the reviewed offer against profile revision
 
 **PAY-WIRE-5.** Sign restricted-canonical manifest bytes in compact JWS with `typ: sitla-export+jws`, `alg: EdDSA` and the independently accepted operator key. Manifest record digests hash each entire secured record object, not only its VC; attachment digests hash `{kind, reference, document}`. `schemaDigest` and `keyMaterialDigest` hash the exact canonical metadata objects. Verify every listed member, duplicates, scope, expected operator and signed page/cursor indicators. `complete` means the operator asserts this query has no further page at export time; it is not cryptographic proof that no event was omitted or later event exists. Follow all cursors and retain conflicts/status history. Missing original terms/approvals must be reported, never reconstructed from a summary.
 
-The bundle verifier checks manifest signature and listed byte integrity. It does not automatically trust status observations, approve attachment schemas, verify every attachment's holder signature, establish cross-page completeness, contact Stripe or prove that funds moved. Call the credential/holder/history helpers and the verifier's own policy as appropriate. Operator time is not an independent trusted timestamp. Ed25519 operator/payment evidence is classical and currently server-stored in the founding deployment; PQC roots do not make it quantum-resistant or HSM-backed.
+The bundle verifier checks manifest signature and listed byte integrity. It does not automatically trust status observations, approve attachment schemas, verify every attachment's holder signature, establish cross-page completeness, contact Stripe or prove that funds moved. Call the credential/holder/history helpers and the verifier's own policy as appropriate. Operator time is not an independent trusted timestamp. Ed25519 evidence in these historical fixtures is classical; it is not the current operator signing profile. Current signatures and explicit external/classical exceptions follow SITLA-pqc/1. No HSM protection is claimed.
 
 ## 4. Public conformance and remaining work
 
@@ -65,15 +65,15 @@ The [historical SD-JWT WebAuthn export vectors](../artifacts/payments-v2/sd-jwt-
 
 ## Current indivisible VC policy
 
-The SD-JWT fixtures above are frozen historical fixtures. They do not establish current MCP acceptance. Current exports advertise `SITLA-vc-jwt/1` and `application/vc+jwt`; original credentials include signed `licenses` and `didAllowList`. Policy, audience, whole-object handling and mutually agreed opaque payloads follow [Online MCP §4](protocol-online.md#4-complete-signed-credentials-and-policy). Verify current full-VC signatures and export digests; never rewrite a legacy record to claim a new license.
+The SD-JWT fixtures above are frozen historical fixtures. They do not establish current MCP acceptance. Current exports advertise `SITLA-vc-jwt/2` and `application/vc+jwt`; original credentials include signed `licenses` and `didAllowList`. Policy, audience, whole-object handling and mutually agreed opaque payloads follow [Online MCP §4](protocol-online.md#4-complete-signed-credentials-and-policy). Verify current full-VC signatures and export digests; never rewrite a legacy record to claim a new license.
 
 
-Current [whole-VC WebAuthn export vectors](../artifacts/circulation-v2/passkey-export.json) cover one positive and six negatives: manifest signature, missing approval, changed license copy, changed JWS recipient list, substituted record and signed payment-amount mismatch. Node and independent Python verify these bytes and the supplied trusted RP enrollment. [Whole-VC policy vectors](../artifacts/circulation-v2/credentials.json) separately cover accepted policies and rejected disclosure/license combinations. They are synthetic verification fixtures, not evidence of live deployment or provider execution.
+Historical [whole-VC WebAuthn export vectors](../artifacts/circulation-v2/passkey-export.json) cover one positive and six negatives: manifest signature, missing approval, changed license copy, changed JWS recipient list, substituted record and signed payment-amount mismatch. Node and independent Python verify these bytes and the supplied trusted RP enrollment. [Whole-VC policy vectors](../artifacts/circulation-v2/credentials.json) separately cover accepted policies and rejected disclosure/license combinations. They are synthetic verification fixtures, not evidence of live deployment or provider execution.
 
 
 ## New work-currency admission boundary
 
-[MONEY-1–3](protocol-payments.md) requires units inside each newly supported work-flow VC and currently admits JPY/0 only. Frozen `payments-v1`, `payments-v2` and prior circulation fixtures keep their original bytes and may not contain the new explicitly signed exponent fields. They are not certification of this new admission contract. Before claiming reference operator support, publish the versioned monetary subject/adapter schema changes and corresponding issuance/verification updates; do not retrofit metadata into old signatures. The new [job-request schema](../artifacts/job-requests-v1/schemas/job-request.schema.json) already defines explicit units for its expense/reward groups. Its unsigned shape/projection tests do not add a new cryptographic-interoperability claim.
+[MONEY-1–3](protocol-payments.md) requires units inside each newly supported work-flow VC and currently admits JPY/0 only. Frozen `payments-v1`, `payments-v2` and prior circulation fixtures keep their original bytes and may not contain the new explicitly signed exponent fields. They are not certification of this new admission contract. Current SHA3-512 schemas are published in payments-pqc-v1; circulation-v3/v4 and work-results-v1 retain semantic-only coverage, not current securing-layer certification. Do not retrofit metadata into old signatures. The new [job-request schema](../artifacts/job-requests-v1/schemas/job-request.schema.json) already defines explicit units for its expense/reward groups. Its unsigned shape/projection tests do not add a new cryptographic-interoperability claim.
 
 ## Current capture-based holding profile
 

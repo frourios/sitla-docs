@@ -54,3 +54,8 @@ Counts describe only these finite configurations. Re-run after any model/config 
 Models/configurations/checker are Apache-2.0 under [reference/LICENSE](../reference/LICENSE); this README/specification prose is CC0-1.0 under [LICENSING.md](../LICENSING.md). TLC retains its upstream license.
 
 The current `SITLA-pqc/1` cutover changes concrete signatures/digest widths (ML-DSA-65, SHA3-512), not these abstract state transitions. Cryptographic unforgeability and binding remain model assumptions. TLC does not validate algorithm performance, constant-time implementations, browser capabilities or quantum security. Current concrete history vectors are under `artifacts/did-history-v3`; frozen v2 traces remain historical.
+
+
+Archive permanence means ordinary expiry/unlisting/revocation/account closure, subject to explicit administrative legal/safety removal. `PublicJobRequests.RemoveArchive` retains publication occurrence while disabling archive serving and indexing; `RemovedArchiveUnavailable` forbids reopening it. Already downloaded copies are not erased. `MarketplaceDM.credentialGate` abstracts receiver-designated issuer/subject/signature/license acceptance separately from technical quotas/blocks; `NoBusinessContactLimit` is conditional on both. These abstractions do not cryptographically verify a VC or establish legal grounds.
+
+DIDHistory abstracts precommitment verification as membership in an allowed successor set; the two allowed successor choices remain subject to the same fork/conflict rule. Public cryptographic vectors separately test the maximum-three descriptor encoding and supported-suite admission.

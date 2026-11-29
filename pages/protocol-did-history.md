@@ -1,6 +1,6 @@
 # Portable DID Document History
 
-*SITLA Protocol v0.18 — `sitla-did-history/3`*\
+*SITLA Protocol v0.19 — `sitla-did-history/3`*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026
 
@@ -160,3 +160,21 @@ A presentation MAY include only the relevant independent series and transition p
 The frozen `wire-v1` artifacts remain historical/component material. The current [four public schemas](../artifacts/did-history-v3/schemas/did-document.schema.json), [signed vectors and observation sequences](../artifacts/did-history-v3/vectors.json), [standalone Node verifier](../reference/did-history.ts), independent Python verifier and [bounded TLA+ model](../formal/README.md) cover the new contract. Node verifies ML-DSA with its native crypto backend; Python uses its own JSON/schema and ML-DSA implementation. Neither imports the application repository. The reference operator runs the same signed vectors through its implementation as an additional interoperability check. Those are repository-maintained implementations, not a third-party audit, production deployment proof or a global freshness guarantee.
 
 Required conformance cases for that implementation include valid empty root-only presentation; complete replacement and terminal revocation; dual-root transition; tampered descriptor, signature and predecessor; a missing intermediate record; swapped successor grant; wrong scope; expired intermediate versus expired current grant; post-revocation extension; same-sequence fork; higher-sequence fork diverging before a pinned head; concurrent head updates; rollback; omitted relevant series; truncated tail with no prior observation; transition loop/conflicting successor; root-loss attestation accepted only as a separate trust decision; public-license violation; private-VC injection; and resource-limit rejection. Test cryptographic failures and policy refusals separately.
+
+
+### Bounded alternative successor commitments
+
+A descriptor MAY use `nextRootCommitments`, an array of **one to three distinct** lowercase SHA3-512 complete-successor-descriptor digests, instead of the single `nextRootCommitment` shorthand. The two fields MUST NOT coexist; neither an empty array nor duplicate digests is valid. Array order is part of canonical descriptor identity. A transition must match **one** listed digest and pass all ordinary successor-suite, dual-signature, scope and history checks. A commitment does not authorize an unsupported suite: current admission remains ML-DSA-65/version 3 only. Reserving a hash of a future descriptor does not make that future descriptor acceptable today.
+
+Alternatives let a holder precommit to separately prepared successor profiles without trusting a newly supplied, uncommitted root. They do not permit editing an existing descriptor, silently changing a committed successor's suite, using several successors simultaneously, or accepting a fork. Observing competing transitions from the same predecessor remains `history_conflict`. The old single commitment still has its fixed-suite limitation. Both forms bind finite complete descriptors; secure offline generation/storage of every successor key remains the holder's responsibility. Loss of required old-root signing material is still not recovery.
+
+### Measured resource examples
+
+The [size measurements](../artifacts/did-history-v3/size-measurements.json) were produced on 2026-11-29 by the reference operator's `vpx scripts/measure-history.ts`, using disposable ML-DSA-65 keys and fully signed, validated chains. These are examples, not additional protocol limits. Canonical UTF-8 bytes are counted; JSON indentation is excluded.
+
+| Synthetic document | Largest tested within 192 KiB | First tested above 192 KiB |
+| --- | --- | --- |
+| One scoped series; two ML-DSA keys per authorization | 22 records: 188,913 bytes | 23 records: 197,088 bytes |
+| Root transitions, retaining the initial authorization and each successor continuity authorization | 6 transitions: 172,826 bytes | 7 transitions: 198,777 bytes |
+
+The initial document is 17,247 bytes. Replacement records add roughly 8,174–8,175 bytes; a subsequent root transition plus its complete successor series adds roughly 25,951 bytes. Longer strings, additional keys/series, commitments and JSON serialization increase size; the 128-record/16-transition count ceilings do not override the byte bound. The 256 KiB issuer-authority envelope and 512 KiB HTTP budget do not expand the 192 KiB document budget. No checkpoint/truncation scheme is implied. Present only the valid scoped subset needed for the verifier; a required chain cannot be dropped to meet the limit.

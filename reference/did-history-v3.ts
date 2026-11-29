@@ -21,7 +21,7 @@ export function verifyHistory(document:any,expectedDid:string){
  const roots=new Set([expectedDid]),path=new Set<string>();let previous:any=null;
  for(const transition of h.rootTransitions){const p=transition.payload;parseTime(p.issuedAt);
   check(historyDid(p.predecessorDescriptor)===p.predecessor&&historyDid(p.successorDescriptor)===p.successor&&p.predecessor!==p.successor,"history_transition");
-  if(p.predecessorDescriptor.nextRootCommitment)check(p.predecessorDescriptor.nextRootCommitment===historyDigest(p.successorDescriptor),"history_precommitment_mismatch");
+  const commitments=p.predecessorDescriptor.nextRootCommitments??(p.predecessorDescriptor.nextRootCommitment?[p.predecessorDescriptor.nextRootCommitment]:[]);if(commitments.length)check(commitments.includes(historyDigest(p.successorDescriptor)),"history_precommitment_mismatch");
   check(previous?previous.payload.successor===p.predecessor&&p.previousTransitionDigest===historyDigest(previous)&&parseTime(p.issuedAt)>=parseTime(previous.payload.issuedAt):p.previousTransitionDigest===null,"history_transition");
   if(!previous)path.add(p.predecessor);check(!path.has(p.successor),"history_cycle");path.add(p.successor);roots.add(p.predecessor);roots.add(p.successor);
   rootSignature(p.predecessorDescriptor,p,transition.predecessorSignature,"SITLA/continuity/3");rootSignature(p.successorDescriptor,p,transition.successorSignature,"SITLA/continuity/3");previous=transition;

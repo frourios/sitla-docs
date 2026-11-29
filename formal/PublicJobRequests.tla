@@ -36,16 +36,17 @@ Projection(r) ==
     \* MUTATION: projection ends here
 ProjectionKeys == {"credentialId", "credentialDigest", "requester", "summary", "reward",
                    "estimatedExpenses", "completionLicenses", "validUntil", "desiredDueAt"}
-VARIABLES published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached, displayed,
+VARIABLES archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached, displayed,
           fetched, verified, trust, trustProof, contacted, contactAt,
           proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
           workStage, workMoney, delivery
-vars == <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached, displayed,
+vars == <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached, displayed,
           fetched, verified, trust, trustProof, contacted, contactAt,
           proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
           workStage, workMoney, delivery>>
 EmptyMoney == Money(0, "JPY")
-Init == /\ published = FALSE /\ publicationOccurred = FALSE /\ selected \in Cases /\ now = 0 /\ archived = FALSE /\ indexed = FALSE
+Init == /\ archiveRemoved = FALSE
+        /\ published = FALSE /\ publicationOccurred = FALSE /\ selected \in Cases /\ now = 0 /\ archived = FALSE /\ indexed = FALSE
         /\ row = [credentialId |-> "none"] /\ closed = FALSE /\ revoked = FALSE
         /\ cached = FALSE /\ displayed = FALSE /\ fetched = "none"
         /\ verified = FALSE /\ trust = "undecided" /\ trustProof = FALSE
@@ -54,9 +55,10 @@ Init == /\ published = FALSE /\ publicationOccurred = FALSE /\ selected \in Case
         /\ contract = FALSE /\ agreed = EmptyMoney /\ agreedPolicy = "public"
         /\ workStage = "none" /\ workMoney = EmptyMoney /\ delivery = "none"
 Archive ==
+    /\ ~archiveRemoved \* MUTATION: removed archive cannot reopen
     /\ ~archived /\ Admissible(Request(selected)) /\ now < ExpiresAt
     /\ archived' = TRUE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, indexed, row, closed, revoked, cached, displayed,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, indexed, row, closed, revoked, cached, displayed,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
@@ -64,31 +66,31 @@ Index ==
     /\ archived /\ ~indexed /\ ~closed /\ ~revoked /\ now < ExpiresAt
     /\ published' = TRUE /\ publicationOccurred' = TRUE
     /\ indexed' = TRUE /\ row' = Projection(Request(selected))
-    /\ UNCHANGED <<selected, now, archived, closed, revoked, cached, displayed,
+    /\ UNCHANGED <<archiveRemoved, selected, now, archived, closed, revoked, cached, displayed,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 RefreshCache ==
     /\ cached' = (indexed /\ ~closed /\ ~revoked /\ now < ExpiresAt)
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, displayed,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, displayed,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 DisplayCache ==
     /\ cached /\ displayed' = TRUE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 Close ==
     /\ indexed /\ ~closed /\ closed' = TRUE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, revoked, cached, displayed,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, revoked, cached, displayed,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 Revoke ==
     /\ indexed /\ ~revoked /\ revoked' = TRUE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, cached, displayed,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, cached, displayed,
                    fetched, verified, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
@@ -96,19 +98,19 @@ DeleteOwner ==
     /\ publicationOccurred
     /\ closed' = TRUE
     /\ published' = published \* MUTATION: deletion keeps public original
-    /\ UNCHANGED <<publicationOccurred,selected,now,archived,indexed,row,revoked,cached,displayed,fetched,verified,trust,trustProof,contacted,contactAt,proposal,proposedPolicy,approved,contract,agreed,agreedPolicy,workStage,workMoney,delivery>>
+    /\ UNCHANGED <<archiveRemoved, publicationOccurred,selected,now,archived,indexed,row,revoked,cached,displayed,fetched,verified,trust,trustProof,contacted,contactAt,proposal,proposedPolicy,approved,contract,agreed,agreedPolicy,workStage,workMoney,delivery>>
 ReadOriginal(proof) ==
     /\ published \* MUTATION: archive retrieval independent of listing
     /\ proof \in {"original", "tampered", "unavailable"}
     /\ fetched' = proof /\ verified' = FALSE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, trust, trustProof, contacted, contactAt, proposal,
                    proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 ProofValid == fetched = "original" /\ Request(selected).signatureValid
 VerifyClient ==
     /\ fetched # "none" /\ verified' = ProofValid
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, trust, trustProof, contacted, contactAt,
                    proposal, proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
@@ -118,14 +120,14 @@ OperatorSaysValid == TRUE
 ChooseTrust(score) ==
     /\ verified \* MUTATION: independent verification
     /\ score \in {"reject", "accept"} /\ trust' = score /\ trustProof' = ProofValid
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, contacted, contactAt, proposal,
                    proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
 \* Ordinary contact is independent of publication/expiry; DM's gate is modelled separately.
 Contact ==
     /\ contacted' = TRUE /\ contactAt' = now
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, trust, trustProof, proposal,
                    proposedPolicy, approved, contract, agreed, agreedPolicy,
                    workStage, workMoney, delivery>>
@@ -134,20 +136,20 @@ Negotiate(a, c, policy) ==
     /\ contacted /\ ~contract /\ ValidAmount(Money(a, c), MinimumReward)
     /\ policy \in {"public", "internal"}
     /\ proposal' = Money(a, c) /\ proposedPolicy' = policy /\ approved' = FALSE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, trust, trustProof, contacted,
                    contactAt, contract, agreed, agreedPolicy, workStage, workMoney, delivery>>
 ApproveTerms ==
     /\ contacted /\ ~contract /\ proposal.amountMinor >= MinimumReward
     /\ approved' = TRUE
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, trust, trustProof, contacted,
                    contactAt, proposal, proposedPolicy, contract, agreed,
                    agreedPolicy, workStage, workMoney, delivery>>
 StartWork ==
     /\ approved /\ ~contract /\ contract' = TRUE
     /\ agreed' = proposal /\ agreedPolicy' = proposedPolicy
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, trust, trustProof, contacted,
                    contactAt, proposal, proposedPolicy, approved,
                    workStage, workMoney, delivery>>
@@ -160,17 +162,24 @@ RecordMoneyVC(stage, c, body) ==
     /\ workMoney' = [amountMinor |-> agreed.amountMinor, currency |-> c,
                      currencyExponent |-> MinorUnit(c)] \* MUTATION: explicit work unit
     /\ delivery' = body
-    /\ UNCHANGED <<published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
+    /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, now, archived, indexed, row, closed, revoked, cached,
                    displayed, fetched, verified, trust, trustProof, contacted,
                    contactAt, proposal, proposedPolicy, approved, contract,
                    agreed, agreedPolicy>>
 Tick == /\ now < MaxTime /\ now' = now + 1
-        /\ UNCHANGED <<published, publicationOccurred, selected, archived, indexed, row, closed, revoked, cached,
+        /\ UNCHANGED <<archiveRemoved, published, publicationOccurred, selected, archived, indexed, row, closed, revoked, cached,
                        displayed, fetched, verified, trust, trustProof, contacted,
                        contactAt, proposal, proposedPolicy, approved, contract,
                        agreed, agreedPolicy, workStage, workMoney, delivery>>
 Idle == UNCHANGED vars
-Next == \/ Archive \/ Index \/ RefreshCache \/ DisplayCache \/ Close \/ Revoke \/ DeleteOwner
+RemoveArchive ==
+    /\ publicationOccurred /\ ~archiveRemoved
+    /\ archiveRemoved' = TRUE
+    /\ published' = FALSE /\ archived' = FALSE /\ indexed' = FALSE
+    /\ UNCHANGED <<publicationOccurred, selected, now, row, closed, revoked, cached, displayed,
+                    fetched, verified, trust, trustProof, contacted, contactAt, proposal, proposedPolicy,
+                    approved, contract, agreed, agreedPolicy, workStage, workMoney, delivery>>
+Next == \/ RemoveArchive \/ Archive \/ Index \/ RefreshCache \/ DisplayCache \/ Close \/ Revoke \/ DeleteOwner
         \/ \E p \in {"original", "tampered", "unavailable"} : ReadOriginal(p)
         \/ VerifyClient \/ \E s \in {"reject", "accept"} : ChooseTrust(s)
         \/ Contact
@@ -179,7 +188,8 @@ Next == \/ Archive \/ Index \/ RefreshCache \/ DisplayCache \/ Close \/ Revoke \
         \/ \E s \in Stages, c \in Codes, b \in {"as-described", "different"} : RecordMoneyVC(s, c, b)
         \/ Tick \/ Idle
 Spec == Init /\ [][Next]_vars /\ WF_vars(Tick) /\ WF_vars(Index)
-TypeOK == /\ selected \in Cases /\ now \in 0..MaxTime
+TypeOK == /\ archiveRemoved \in BOOLEAN
+          /\ selected \in Cases /\ now \in 0..MaxTime
           /\ archived \in BOOLEAN /\ indexed \in BOOLEAN /\ closed \in BOOLEAN
           /\ revoked \in BOOLEAN /\ cached \in BOOLEAN /\ displayed \in BOOLEAN
           /\ fetched \in {"none", "original", "tampered", "unavailable"}
@@ -192,7 +202,8 @@ TypeOK == /\ selected \in Cases /\ now \in 0..MaxTime
           /\ proposal \in [amountMinor : {0, 499, 500, 600}, currency : Codes, currencyExponent : {0, 2}]
           /\ agreed \in [amountMinor : {0, 499, 500, 600}, currency : Codes, currencyExponent : {0, 2}]
           /\ workMoney \in [amountMinor : {0, 499, 500, 600}, currency : Codes, currencyExponent : {0, 2}]
-OriginalForever == publicationOccurred => (published /\ archived)
+OriginalForever == publicationOccurred => (archiveRemoved \/ (published /\ archived))
+RemovedArchiveUnavailable == archiveRemoved => (~published /\ ~archived /\ ~indexed)
 RetrievalIndependentOfListing == published => ENABLED ReadOriginal("original")
 OriginalBeforeIndex == indexed => archived
 IndexOnlyProjection == indexed => DOMAIN row = ProjectionKeys
@@ -205,7 +216,7 @@ MoneyUnitExplicit == workStage # "none" =>
     (workMoney.currency # "absent" /\ workMoney.currencyExponent = MinorUnit(workMoney.currency))
 WorkMoneyMatchesAgreement == workStage # "none" =>
     (workMoney = agreed /\ workMoney.currency \in SupportedCurrencies)
-PendingPublicationSettles == archived ~> (indexed \/ closed \/ revoked \/ now >= ExpiresAt)
+PendingPublicationSettles == archived ~> (archiveRemoved \/ indexed \/ closed \/ revoked \/ now >= ExpiresAt)
 AgreedTermsStable == [][contract => (agreed' = agreed /\ agreedPolicy' = agreedPolicy)]_vars
 \* Deliberately FALSE claims, checked separately as permitted-behavior witnesses.
 CacheAlwaysFresh == cached => now < ExpiresAt

@@ -1,6 +1,6 @@
 # External Proof Package Notes
 
-*SITLA Protocol v0.18 — Non-normative external implementation notes*\
+*SITLA Protocol v0.19 — Non-normative external implementation notes*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** November 27, 2026
 

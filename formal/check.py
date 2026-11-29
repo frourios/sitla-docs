@@ -19,6 +19,8 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent
 MODELS = ("ConditionalPayment", "ProviderRecovery", "CollectionAuthority", "ApprovalExecution", "PublicJobRequests", "MarketplaceDM", "DIDHistory")
 MUTANTS = (
+    ('MarketplaceDM', 'receiver-credential-bypass', 'credentialGate \\* MUTATION: receiver credential condition', 'TRUE \\* MUTATION: receiver credential condition', 'TechnicalAdmissionRespected'),
+    ('PublicJobRequests', 'removed-archive-republished', '~archiveRemoved \\* MUTATION: removed archive cannot reopen', 'TRUE \\* MUTATION: removed archive cannot reopen', 'RemovedArchiveUnavailable'),
 ('CollectionAuthority', 'direct-capture-without-results', 'resultsReady \\* MUTATION: direct capture needs results', 'TRUE \\* MUTATION: direct capture needs results', 'CaptureHasResults'),
 
     ('ConditionalPayment', 'release-without-bilateral-results', 'results = Roles \\* MUTATION: results before release', 'TRUE \\* MUTATION: results before release', 'ResultsBeforeRelease'),
@@ -39,7 +41,7 @@ MUTANTS = (
     ("DIDHistory", "history-stale-commit", '/\\ seenRevision[w] = revision \\* MUTATION: atomic compare-and-commit', '/\\ TRUE \\* MUTATION: atomic compare-and-commit', "NoRollback"),
     ("DIDHistory", "history-partial-invalid-artifact", 'IF c = "invalid" THEN s \\* MUTATION: whole artifact verification', 'IF FALSE THEN s \\* MUTATION: whole artifact verification', "WholeArtifactAtomic"),
     ("DIDHistory", "history-one-root-proof", 'IF c = "single" THEN s \\* MUTATION: both root proofs', 'IF FALSE THEN s \\* MUTATION: both root proofs', "DualRootProofs"),
-    ("DIDHistory", "history-ignore-precommitment", 'IF protected /\\ c = "rogue" THEN s \\* MUTATION: committed successor', 'IF FALSE THEN s \\* MUTATION: committed successor', "Precommitment"),
+    ("DIDHistory", "history-ignore-precommitment", 'IF protected /\\ c \\notin AllowedSuccessors THEN s \\* MUTATION: committed successor', 'IF FALSE THEN s \\* MUTATION: committed successor', "Precommitment"),
     ("DIDHistory", "history-reopen-terminal", 'IF s.revoked THEN s \\* MUTATION: terminal revocation', 'IF FALSE THEN s \\* MUTATION: terminal revocation', "TerminalRevocation"),
     ("DIDHistory", "history-signature-only-fork", 'IF c = "retry" THEN "g0" ELSE c \\* MUTATION: retry identity', 'IF c = "retry" THEN "retry" ELSE c \\* MUTATION: retry identity', "NoSpuriousConflict"),
     ("PublicJobRequests", "unsupported-job-currency", '/\\ m.currency \\in SupportedCurrencies \\* MUTATION: supported currency', '/\\ TRUE \\* MUTATION: supported currency', "JPYOnlyAdmission"),

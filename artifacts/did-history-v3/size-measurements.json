@@ -1,0 +1,133 @@
+{
+  "budgetBytes": 196608,
+  "assumptions": "reference operator default descriptors; two ML-DSA-65 authentication/assertion keys per grant; no precommitment or P-256 keys; default production-length audience; canonical UTF-8 bytes",
+  "initialBytes": 17247,
+  "keyRecords": [
+    {
+      "count": 1,
+      "bytes": 17247
+    },
+    {
+      "count": 2,
+      "bytes": 25421
+    },
+    {
+      "count": 3,
+      "bytes": 33595
+    },
+    {
+      "count": 4,
+      "bytes": 41769
+    },
+    {
+      "count": 5,
+      "bytes": 49943
+    },
+    {
+      "count": 6,
+      "bytes": 58117
+    },
+    {
+      "count": 7,
+      "bytes": 66291
+    },
+    {
+      "count": 8,
+      "bytes": 74465
+    },
+    {
+      "count": 9,
+      "bytes": 82639
+    },
+    {
+      "count": 10,
+      "bytes": 90813
+    },
+    {
+      "count": 11,
+      "bytes": 98988
+    },
+    {
+      "count": 12,
+      "bytes": 107163
+    },
+    {
+      "count": 13,
+      "bytes": 115338
+    },
+    {
+      "count": 14,
+      "bytes": 123513
+    },
+    {
+      "count": 15,
+      "bytes": 131688
+    },
+    {
+      "count": 16,
+      "bytes": 139863
+    },
+    {
+      "count": 17,
+      "bytes": 148038
+    },
+    {
+      "count": 18,
+      "bytes": 156213
+    },
+    {
+      "count": 19,
+      "bytes": 164388
+    },
+    {
+      "count": 20,
+      "bytes": 172563
+    },
+    {
+      "count": 21,
+      "bytes": 180738
+    },
+    {
+      "count": 22,
+      "bytes": 188913
+    },
+    {
+      "count": 23,
+      "bytes": 197088
+    }
+  ],
+  "rootTransitions": [
+    {
+      "count": 0,
+      "bytes": 17247
+    },
+    {
+      "count": 1,
+      "bytes": 43071
+    },
+    {
+      "count": 2,
+      "bytes": 69022
+    },
+    {
+      "count": 3,
+      "bytes": 94973
+    },
+    {
+      "count": 4,
+      "bytes": 120924
+    },
+    {
+      "count": 5,
+      "bytes": 146875
+    },
+    {
+      "count": 6,
+      "bytes": 172826
+    },
+    {
+      "count": 7,
+      "bytes": 198777
+    }
+  ]
+}

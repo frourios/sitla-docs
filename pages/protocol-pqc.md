@@ -1,6 +1,6 @@
 # Post-Quantum Cryptographic Boundary
 
-**SITLA Protocol v0.18 — current breaking draft profile `SITLA-pqc/1`**\
+**SITLA Protocol v0.19 — current breaking draft profile `SITLA-pqc/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 This profile replaces the current native identity, evidence and whole-VC cryptographic contract. It does not change old signed bytes or claim that the network, payment provider, browser or device is entirely post-quantum secure. Existing `wire-v1`, history-v2 and Ed25519 VC fixtures are frozen historical verification material, not admission formats for new online records. No deployed-user migration or legacy fallback is provided for this empty-user cutover.
@@ -53,3 +53,10 @@ New public history-v3 fixtures are checked by standalone Node and independent Py
 The reference Worker explicitly enables `webcrypto_modern_algorithms`. Operational/issuer key generation, ordinary ML-DSA-65 signatures and all ML-DSA verification (including nonempty root/history contexts) use native `crypto.subtle`. Native JWK import validates public/private consistency. An unsupported runtime fails explicitly; there is no hidden JS backend fallback. The generated/retained AKP seed/public-key format and RFC 9964 JWS bytes are unchanged.
 
 Noble remains for deterministic pure root/history signature generation and the expanded root keys it requires: Web Crypto does not expose the required deterministic signing mode. Synchronous SHA3-512 operations (DID derivation, small canonical digests, hash-bound authorization/state keys) retain noble because Web Crypto digest is asynchronous. Original-vault integrity hashes and large export/response content digests use native asynchronous SHA3-512, with exactly the same bytes, encoding and limits. Native/JS backend selection is not an algorithm/profile change and does not add PQC to the external classical exceptions above.
+
+
+## Primary-source and implementation checks
+
+[RFC 9964 §3](https://www.rfc-editor.org/rfc/rfc9964.html#section-3) defines `kty: AKP`, mandatory `alg` and `pub`, with base64url encoding and no `priv` in public keys; §4 defines the private seed representation. This is the current JWK format, not an EC/OKP fallback. The [Cloudflare Web Crypto algorithm table](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/#supported-algorithms) lists ML-DSA-44/65/87 and AKP import/export. Its [compatibility flag documentation](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#web-crypto-modern-algorithms) requires `webcrypto_modern_algorithms`; this is distinct from Node's `node:crypto` support. The reference operator tests native key generation/import, signing/verification, context binding and SHA3-512 in its local Worker runtime. That test is not proof of a particular deployed Worker revision or universal browser support.
+
+Deterministic root/history signing is a deliberate profile requirement for byte-identical retries. [FIPS 204 §§3.4 and 3.6.3](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) warns that removing signing randomness makes side-channel, particularly fault-attack, mitigation harder. Do not use this signing profile on a platform where those attacks are a concern and cannot be mitigated. The JavaScript noble backend is not claimed constant-time, fault-hardened or HSM-protected. Ordinary native VC signing remains hedged; verifying a deterministic signature does not prove the signing device resisted leakage or faults.
