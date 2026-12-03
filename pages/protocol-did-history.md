@@ -1,8 +1,8 @@
 # Portable DID Document History
 
-*SITLA Protocol v0.19 — `sitla-did-history/3`*\
+*SITLA Protocol v0.20 — `sitla-did-history/3`*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
-**Date:** November 27, 2026
+**Date:** December 4, 2026
 
 Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/3, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
 

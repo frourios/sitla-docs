@@ -1,156 +1,76 @@
-# Conditional Payment Instructions
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+# Required System Credential Schemas
 
-**SITLA Protocol v0.19 — optional profile `sitla-conditional-payment/3`**
+**Specification revision: 0.20. Application profile: `sitla-system-credential-schemas/1`. Draft.**
 
-## 1. Purpose and scope
+## 1. Purpose and boundary
 
-*Parties agree outside the operator. The operator executes narrowly scoped signed financial instructions.*
+Every currently supported SITLA setting, work/payment submission and service-issued VC uses an operator-issued schema VC. The schema identifies the procedure or record family and describes its structural contract. A verifier can obtain the schema original independently and understand the intended procedure without treating an arbitrary matching object as authorization. This profile is an online-admission requirement; it does not change native signature domains, DID derivation or the complete-JWS securing format.
 
-A buyer and seller may negotiate by any means and use any work-credential schema. This profile neither requires submission of that negotiation nor asks an operator to decide whether work is good, delivered or legally complete. It standardizes a payment reference, an opaque agreement digest, holder-authorized instructions and portable operator observations. Core assurance limits and the [Portable Payment Records](protocol-payments.md) duties apply. “Conditional payment” is the technical term; this profile does not claim a legally protected escrow account.
+The schema original is a CC0 `JsonSchemaCredential` carrying its definition in `credentialSubject.jsonSchema`, using the [pinned W3C bootstrap](protocol-credential-schemas.md). Its reference is a canonical SHA3-512 original URL, `type: JsonSchemaCredential` and an exact SHA-384 `digestSRI` pin. A schema cannot embed its own signed-original hash as a self-constraint; the receiving procedure separately checks the exact expected reference from the operator registry before evaluating its definition.
 
-**HOLD-1.** Before collecting money, publish the actual mechanism, provider/mode, supported country/currency, fee/net allocation, chosen holding duration, capture-based refund deadline and unsupported cases. The immutable transaction binds the buyer and seller account URIs and observed controller DIDs, the exact provider destination, amount, currency and agreement digest. The agreement digest refers to the exact bytes agreed by the parties; the operator does not need the agreement content. For structured agreements, parties must identify their serialization before hashing. No account/provider reassociation rewrites an existing transaction's destination or parties.
+## 2. Discovery before signing
 
-The [common Collection Agency profile](protocol-collection-agency.md) applies the same receipt/debt rules to direct/card-authorization work payments. Their standing/work-specific authorization and withdrawal are distinct from this transaction-specific conditional flow.
+Anonymous MCP `get_system_credential_schemas {credentialType?, procedure?}` returns the application profile and `schemas`. Each entry contains `credentialType`, nullable `procedure`, `contentHash`, `contentUrl`, the complete `credentialSchema` reference object, title and description. Fetch the unchanged signed schema VC at `contentUrl`, or through `get_uploaded_credential {id: contentHash}`. Public HTTP retrieval needs no account. The endpoint is a bootstrap capability: no request VC is needed for an anonymous invocation. Authenticated invocations follow ordinary signed-request requirements.
 
-Historical transactions with an unassigned destination retain their original obligations; the current adapter admits no new unconnected collection. See [the provider adapter](protocol-stripe-jp.md).
+With no type filter, the tool generates/returns all fixed record-family schemas listed below. With a procedure as well, it additionally returns the request and response schemas for that procedure. With a type filter, it returns one schema; `ToolRequest:1` and `ToolResponse:1` require an exact supported procedure. The result also lists the finite supported tool and operation names; arbitrary procedure names cannot create permanent operator schema objects. Copy the returned reference into the original VC's signed `credentialSchema` before signing; do not copy only the hash, use the embedded JSON Schema `$id` as the locator, or replace the reference with a caller-defined schema. Operator discovery still requires independently established first-use operator trust.
 
-## 1.1. Seller-authorized collection
+For example, discover `credentialType: urn:sitla:credential:ToolRequest:1` and `procedure: prepare_operation/set_profile` before preparing a profile change. The request VC has `tool: prepare_operation`, `procedure: prepare_operation/set_profile`, its ordinary argument digest and the returned schema reference. After reviewing the prepared approval, discover `procedure: execute_operation/set_profile` before signing the execution request. The execution body contains the operation ID and normal holder approval; the server derives the expected operation name from its own stored preparation, not a caller-supplied name.
 
-*The seller delegates receipt before payment. Valid provider collection settles the buyer's identified price debt; later seller remittance is a separate obligation.*
+## 3. Covered families
 
-**COLLECT-1.** This profile uses contractual collection agency (`sitla-collection-agency/1`). A buyer first proposes an identified transaction and acknowledges discharge on valid capture. Before any provider checkout session or payment URL is created, the seller MUST authorize receipt for that exact transaction, buyer, price/currency, agreement digest, destination, fee and fixed refund policy. The seller confirms that a genuine underlying price claim exists and that collection is scheduled before or simultaneously with the counter-performance. A connected provider account, account registration, a notification email, an unsigned declaration or the later work acceptance is not this delegation. The seller signs `authorize_escrow_collection`; its CollectionAuthorization VC and original approval are delivered to both parties. No general-purpose wallet, lending recovery, gift or unrelated person-to-person transfer is authorized. Agreement formation and work-specific schemas remain market-defined.
-
-**COLLECT-2.** As between the parties under this collection agreement, a valid, successful capture of the identified gross price by the operator's designated collection processor under the declared adapter discharges that amount of the buyer's price debt to the seller. An uncaptured authorization, processing/unpaid/failed payment, return page, notification VC or seller transfer is not the trigger. The effect is attributed to valid capture, not delayed webhook observation, deposit notification, seller acceptance or eventual bank payout. The operator issues a capture/payment-event VC whose `collection` field identifies the seller authorization, gross price, the adapter's collection-trigger identifier, `noSecondCollectionFromBuyer: true` and the separate seller remittance obligation; it is evidence of its provider observation, not a court determination.
-
-**COLLECT-3.** After valid collection, the operator owes the seller the agreed net remittance subject to the pre-authorized hold/refund conditions. Missing notification, failed seller transfer, operator/processor insolvency or an account closure MUST NOT cause the application to re-charge the buyer for the same already collected price. The operator's remittance obligation is not limited to selection/supervision of its processor. Refund, rescission, fraud, payment invalidity, chargeback and statutory remedies have their own legal consequences; no automatic revival of a price claim or new charging authority is inferred by the software. The buyer's separate debt to a card issuer and unrelated damages obligations are outside this discharge claim.
-
-**COLLECT-4.** The settlement instruction MUST contain `inspectionConfirmed: true` and `performanceDigest`, a lower-case SHA3-512 digest of the exact accepted deliverable or market-defined inspection/milestone record. The buyer declares that the agreed counter-performance for this payment has been performed and accepted and authorizes net remittance. The operator verifies the signature, bindings and state; it does not decide work quality or certify that the declaration is objectively true. A missing/false inspection confirmation or a generic delivery VC cannot release money.
-
-These clauses describe contractual allocation, not an exemption determination. Apply the provider conditions in the [chosen adapter](protocol-stripe-jp.md). No operator may infer regulatory approval from API support or passing tests.
-
-## 2. Lifecycle
-
-*Parties negotiate independently. Seller collection authority precedes payment; confirmed capture starts the fixed-duration hold; only buyer authorization permits release.*
-
-| State | Accepted event | Result |
-| --- | --- | --- |
-| awaiting-collection-authority | Seller CollectionAuthorization VC | awaiting-payment; create buyer-only Checkout URL |
-| awaiting-payment | Provider confirms capture | held; fix `fundedAt` and `refundAt = fundedAt + holdSeconds`; no seller transfer |
-| held | Seller signed WorkResult VC (`submit_escrow_delivery`) | held; archive the seller delivery declaration for both parties |
-| held | Seller RefundInstruction VC | refunding; refund full gross amount to the original payment method |
-| held | Buyer SettlementInstruction with the buyer WorkResult VC, referencing the collection authorization | releasing; transfer the agreed seller net |
-| Any funded state without a committed decision or provider block | Capture-based refund deadline | refunding automatically |
-| releasing / refunding | Provider confirms the requested effect | released / refunded |
-| Any state | Dispute or conflicting out-of-band refund observation | blocked for automatic new release; record the observation and reconcile |
-
-**HOLD-2.** Seller authority must be durably recorded before Checkout creation and bound into the provider payment metadata. Payment reference knowledge alone grants no authority. Verify the provider's actual payment, mode, merchant ownership, transaction metadata, currency, captured amount and successful charge. A return URL, card token, client secret, charge authorization or unsigned JSON statement is not a deposit confirmation. A reference from an unrelated payment MUST NOT be adopted. The baseline accepts only its own pre-bound provider transaction; it cannot import an arbitrary external charge.
-
-**HOLD-3.** The seller submits CollectionAuthorization before payment; the seller may submit RefundInstruction and the buyer SettlementInstruction after confirmed capture. Both bind the exact transaction, opaque agreement digest, verified payment reference and original collection-authorization operation UUID. There is no post-payment deposit-notification or work-acceptance operation. The seller delivers a WorkResult VC through `submit_escrow_delivery`; settlement requires it and a matching buyer WorkResult VC. No silence, DM, generic completion VC or agent assertion is financial authority. The complete originals are retained for both parties before committing release; there is no later portfolio-issuance step.
-
-**HOLD-4.** At payment setup the buyer MUST explicitly choose the holding duration. The seller reviews and signs the exact duration, parties, amount/currency, destination, fee and refund/release authority in the bound context before collection. No acceptance deadline measured from request/draft creation and no default duration applies. After valid automatic capture, the operator durably fixes `fundedAt` to the provider-confirmed captured charge time and `refundAt = fundedAt + holdSeconds`. Both timestamps are absent/null before capture. Delayed observation uses that original provider time and may immediately trigger an overdue refund. Retries, reconciliation, notifications, key rotation and account reassociation never restart or extend the clock. The current adapter's separate technical Checkout expiry limits payment-page use, not negotiation or seller acceptance. An unpaid expired Checkout is not a refund. Refunds return the full gross amount without commission; ordinary provider fees follow the commercial terms.
-
-**HOLD-5.** Serialize instructions, webhook reconciliation and deadline alarms per transaction. The first durably committed permitted decision wins. At or after the applicable deadline a new release is forbidden. A release committed before the deadline may finish after it; an automatic refund must not race that committed release. Persist decision and retry alarm before external effects, use stable provider idempotency keys and reconcile provider objects before reissuing an uncertain request. Pending refunds are not confirmed refunds. A provider dispute or conflicting external refund blocks automatic release and deadline refund while that provider conflict is unresolved. Provider failures preserve a retryable pending state; repeated failed refunds do not silently create a new release right. Later chargebacks remain possible after release.
-
-## 3. Instruction VC and original holder evidence
-
-The serialization below is the optional current online/Stripe binding. The provider-neutral duties are HOLD-VC-1–3; other bindings publish their exact fields/schemas and use the same semantic distinctions.
-
-*The operator delivers each party's instruction with the original authorization so both sides can export it independently.*
-
-The [public schemas, signed vectors and independent verifiers](protocol-payment-wire.md), together with [TypeScript record definitions](../reference/conditional-payments.ts), describe the instruction arguments and VC subject; the online API additionally validates UUIDv7, lower-case hex, safe integers and rejects unknown fields.
-
-**HOLD-VC-1.** The online adapter secures a `ConditionalPaymentInstruction` as [`SITLA-vc-jwt/2`](protocol-online.md) in current circulation; frozen `payments-v1` direct-JWS vectors retain their explicitly legacy securing adapter. Its subject profile is `sitla-conditional-payment-instruction/3`. `action` identifies four instruction types: `collection-authorize` (CollectionAuthorization), `deliver` (seller WorkResult handoff), `refund` (RefundInstruction), or `settle` (SettlementInstruction). It contains:
-
-- `transactionId`, buyer/seller account URI and observed DID, `assertingAccount`;
-- agreed `jobRequestIds`, gross `amountMinor`, `currency`, `currencyExponent`, `termsDigest`, `holdSeconds`, nullable `fundedAt` and `refundAt`;
-- `instruction`: the exact fields below;
-- `approval.operationId` and `approval.evidenceDigest` binding the original holder approval.
-
-```json
-{
-  "escrowId": "019a8050-0000-7000-8000-000000000001",
-  "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "depositReference": "pi_example",
-  "predecessor": "019a8050-0000-7000-8000-000000000002"
-}
-```
-
-`predecessor` is the original seller collection-authorization operation UUIDv7 for both refund and settlement. `termsDigest` is lower-case SHA3-512 hex over the parties' agreed exact bytes. Amounts are safe integers in currency minor units. The current [Stripe Japan binding](protocol-stripe-jp.md) supports JPY only; this is not a provider-neutral currency restriction.
-
-**HOLD-VC-2.** Each party gets an operator-secured recipient copy with the same semantic instruction and original approval digest. Preserve the full signed wire/2 `ApprovedAction`, canonical request/policy bytes, reviewed context/arguments, holder root descriptor and operational-key authorization as a digest-pinned attachment. ML-DSA-65 or the defined WebAuthn approval ceremony supplies holder authorization; the operator's VC wrapper alone is not a holder or institution signature. Verify the original approval, its authorization and bound context in addition to the wrapper. Instruction issuance does not assert successful execution. The operator additionally issues separate payment-event VCs for capture, accepted hold, transfer, expiry and refund observations.
-
-**HOLD-VC-3.** Deliver both copies without requiring the other party's cooperation and preserve instructions plus approval attachments in payment evidence exports, including restricted post-closure exports. Account deletion stops new normal instructions; it does not cancel pending financial obligations or the pre-authorized deadline refund. No operator may present a deleted party's missing keys as available authorization.
-
-## 4. Work history and acceptance policy
-
-*The buyer's settlement instruction is portable work-history evidence; it is not a universal certification of quality.*
-
-A seller may present the buyer-authorized SettlementInstruction together with operator transfer observations and independently retained work VCs. It demonstrates the buyer's signed inspection/acceptance declaration, the scope of its authorization and what the operator subsequently observed. The viewer decides whether to trust that buyer, accept the result or require additional credentials. The profile mandates no job title, milestone, deliverable, evaluation schema or Japanese nationality. Public disclosure of counterparties, prices or work details requires the applicable permissions; an export right is not blanket publication consent.
-
-## 5. Provider adapters and deployment parameters
-
-*Choose a supported mechanism; publish its limits before either party authorizes payment.*
-
-**HOLD-ADAPTER-1.** Each operator declares the provider, countries/currencies and exponents, collection trigger, custody/balance mechanism, minimum/maximum holding duration and provider technical payment windows, refund liquidity, exact fee/net allocation, dispute handling and unsupported cases. The fixed transaction snapshots those values. No provider, currency, percentage or duration is a Core constant. A card authorization is not collected funds; a provider transfer is not a bank payout or statutory escrow.
-
-The [Stripe Japan adapter](protocol-stripe-jp.md) describes the current online implementation and provider references. [SITLA Operator Deployment](sitla-operator.md) supplies the founding service's timings and commercial choices. Neither page makes another operator use those choices. The adapter's [public schemas and vectors](protocol-payment-wire.md) cover historical assertion bytes, not provider execution or legal qualification.
-
-## 6. MCP and conformance
-
-*Each mutating tool prepares an approval; only `execute_operation` executes it.*
-
-Tools `create_escrow`, `authorize_escrow_collection`, `submit_escrow_delivery`, `refund_escrow`, `settle_escrow` take `arguments` plus a stable UUIDv7 `idempotencyKey`. They prepare the named operation; review and sign the returned payload, then execute it. `prepare_operation` supports the same operations. `get_escrow` reconciles provider state and returns the transaction's phase/references to either party; it may execute a pre-authorized expiry refund. Use `list_credentials`, `export_account` and `export_payment_records` to obtain the signed VCs and original evidence. The buyer's `create_escrow` includes `acknowledgeDischargeOnCapture: true` and creates a draft without a payment URL. The seller's `authorize_escrow_collection` requires `confirmUnderlyingPriceClaim`, `collectionBeforeOrWithPerformance`, `authorizeReceipt`, `dischargeOnStripeCapture` and `authorizeConditionalRefunds`, all explicitly true, in addition to `escrowId` and `termsDigest`. Only then does `get_escrow` expose Checkout to the buyer; the seller never gets that private payment URL. Confirmed capture directly enters the holding state. `create_escrow` requires an explicit `holdSeconds`; no work terms, acceptance deadline or negotiation transcript is submitted. Delivery adds `resultCredential: {secured, authority}`. A settlement adds its own `resultCredential`, `inspectionConfirmed: true` and `performanceDigest` to the four common instruction fields. No private key, card details or Stripe client secret is sent as an instruction argument.
-
-| Requirement | Required checks |
+| VC type suffix under `urn:sitla:credential:` | Purpose |
 | --- | --- |
-| COLLECT-1–4 | No Checkout before exact seller consent; false/missing consent or inspection fails; confirmed capture discharges the price without a transfer; remittance failure never re-bills buyer |
-| HOLD-1–2 | Wrong mode, amount, merchant metadata, unpaid session, unrelated payment reference and automatic-payout configuration fail closed |
-| HOLD-3 | Wrong party, changed terms/predecessor and absent holder approval cannot release funds |
-| HOLD-4–5 | Chosen duration begins at capture; delayed observation/retries do not extend deadlines; late release loses; competing refund/release has one winner; pending failures retain alarms |
-| HOLD-VC-1–3 | Both sides independently export original wrapper and approval evidence; response loss/restarts do not duplicate effects; closure retains settlement evidence |
+| `ToolRequest:1` | Authenticated MCP request, separately identified by exact procedure |
+| `ToolResponse:1` | Service receipt, separately identified by exact procedure |
+| `OperatorAccountCredential:1` | Operator account/controller binding |
+| `ProviderAccountBinding:1` | Stripe provider-account authorization and binding |
+| `CollectionAuthorization:3` | Seller-authorized collection for accepted work/profile terms |
+| `ConditionalPaymentInstruction:3` | Conditional payment authorization, delivery, settlement/refund instructions |
+| `OperatorPaymentEventCredential:2` | Operator observation of payment/provider events |
+| `WorkResult:2` | Seller delivery and buyer acceptance declarations |
+| `CredentialDMDelivery:1` | Inbox delivery receipt, explicitly not proof of reading/claim acceptance |
+| `OperatorContinuity:1` | Operator root continuity, without transferring original issuers' authority |
+| `TrustReferences:1` | Published account trust-reference links |
+| `JobRequest:1` | Published work-request terms |
 
-Unit tests mock provider observations to exercise deadlines and faults. The application integration suite additionally uses real Stripe Sandbox capture, CLI webhook reception, actual holder signatures, zero transfer before settlement, the configured seller-net release and full seller-directed refund. It temporarily switches only the Sandbox platform's payout schedule to manual and restores the original schedule. This is not certification of production safeguarding, legal escrow or long-duration outage behavior.
+All authenticated MCP calls, including settings, consent-bound notification/DM settings, account lifecycle, delegation, provider connection and payment preparation/execution, use the required request schema. They do not require inventing separate VC types for settings that are already expressed by a signed `ToolRequest`. For ordinary tools, procedure equals the exact tool name. The generic `prepare_operation` and `execute_operation` use `tool/operationName` and a signed `procedure` field. Execution checks the stored operation; a schema for another operation cannot authorize it. Responses include the same procedure in their subject and use its response schema. The request schema binds top-level tool/procedure and digest fields; exact argument contracts remain available through `get_operation_contracts`, and the existing argument-digest/freshness/authority checks remain mandatory.
 
-## 7. Lost keys during an existing transaction
+Non-VC bootstrap inputs (email proof, enrollment/root authorization, OAuth/DPoP, WebAuthn, Stripe callbacks) and native holder-approved wire records are not relabeled as VCs by this profile. Their existing securing formats and consent rules remain. Arbitrary third-party claims in a nonreserved namespace remain generic VCs, with the optional custom-schema upload profile. Unsupported types or multiple record types in the reserved `urn:sitla:credential:` namespace fail new admission instead of falling back to generic processing.
 
-*New keys and a new payment-provider association cannot authorize an old party's instructions.*
+## 4. Mandatory admission and generation
 
-**HOLD-LOSS-1.** Show the following consequences before commitment and when users request key/backup guidance. Notify through available registered routes without treating email, support, a continuity VC or a new provider binding as authority to sign for the lost account. A dispute/provider block can delay the automatic effects below. Existing refund obligations and their retries survive closure or loss of both parties' keys.
+Each new reserved VC contains exactly one required system-schema reference: the current default, or the exact [frozen payment contract](protocol-payment-schema-locks.md) reference for a transaction-bound procedure, as an object or a one-element array. Missing, changed, foreign or wrong-procedure references reject with `system_schema_reference_required`; a structural mismatch rejects with `system_schema_validation_failed`. Schema matching cannot override original issuer/recipient policy, role, amount, currency, account/transaction bindings, timestamps, status, replay prevention, consent or holder approval. The published definitions describe structural requirements using the bounded 2020-12 subset; business checks remain additional requirements, not guarantees inferred from JSON Schema annotations.
 
-| Situation | Available protocol effect | User consequence |
-| --- | --- | --- |
-| Buyer loses all accepted keys before a committed settlement | Seller may refund; otherwise the capture-based deadline refunds gross | Even completed work may be unpaid; new accounts/continuity evidence cannot authorize old funds |
-| Seller loses all accepted keys before collection authority | No new Checkout under that transaction | Negotiate a new transaction if desired; never transfer old authority |
-| Seller loses all accepted keys after collection | Original buyer may settle; otherwise fixed deadline refunds | Keep the frozen destination; a replacement account cannot redirect funds |
-| Release/refund already durably committed before key loss | Finish/reconcile that same provider effect using its original idempotency key | Key loss neither changes the decision nor creates a second charge or competing release |
+The Worker enforces this on authenticated request verification and new reserved-VC custody, issuance/import, upload, DM admission, profile/job publication and work-result/payment admission. The server attaches and validates the required reference before signing its own reserved VC outputs. The JSON Schema supplied by the server is the one actually evaluated; a signed reference to an unrelated permissive schema cannot replace it. A `JsonSchemaCredential` itself uses the fixed W3C bootstrap rather than recursively requiring another generated system schema.
 
-Direct-work capture has no conditional inspection gate: its existing collection/remittance duties survive key loss and cannot be billed again. Manual card authorization alone is not payment; only an already authorized permitted capture path within the provider window may collect it, otherwise it expires/cancels. Buyers/sellers should retain backups and export evidence before starting long work; split milestones or another expressly agreed supported payment method can limit exposure, but this profile guarantees no compensation for work when required authorization is unavailable. Legal claims and provider/statutory processes remain separate.
+Reading or independently checking a historical original is distinct from admitting a new procedure. `get_credential`, hosted retrieval, exports and generic signature/status verification preserve original bytes and historical schema references; they do not silently rewrite or certify old records under this profile. A generic signature verification result is not new-procedure eligibility. Existing public/schema indexes and prior admission observations remain historical. Existing archived results and fixed financial terms are not rewritten, nor does deployment itself charge, refund or settle anything. New submissions must satisfy their applicable current or frozen-payment admission. Escrow-bound results and explicit purchase-scoped work-result submissions use their fixed schema and archived parties. Ordinary work-head updates use the current schema; generic admission does not infer a retained work schema from another purchase. See [Versioned work results](protocol-work-result-versions.md).
+
+## 5. Operator retention, versions and removal
+
+The signing authority generates each schema on first discovery or issuance, signs it once and stores its original plus authority in the canonical vault. A persistent registry binds the operator root, exact definition and profile to its hash; concurrent initialization is coalesced. Repeated discovery, process restart and same-root operational-key rotation reuse the original bytes/hash. Definition changes or operator-root replacement create distinct registry entries and originals. The operator continuity VC includes the successor descriptor/authorization and a digest/locator for its DID history instead of copying the potentially growing history into the bounded VC. The independent root-transition proofs remain signed and unchanged. Old originals remain retained for historical verification; new nontransaction admission requires the current operator/definition reference. Existing versioned payments keep the exact references and retained validators agreed at their start. Clients must rediscover when the expected operator or definition changes rather than editing an old signed VC.
+
+Dedicated operator pins retain these CC0 originals without a user account or uploader pin. An ordinary user's unpin, deletion, last source-dependency removal or garbage collection cannot remove an operator pin. No user can globally delete a CC0 schema through MCP. Users' ordinary schema dependency pins and search indexes continue to work, but are not the basis of system-schema availability.
+
+Infrastructure/legal suppression overrides operator pins, removes dependency pins, redacts the canonical original behind the normal terminal tombstone and stops its hash lookup. Registry discovery then fails with `system_schema_unavailable`; it must not regenerate different bytes to evade removal. New procedures needing that schema fail closed. Already distributed copies and CC0 rights are not recalled; verifiers without a permitted retained copy report unavailable/indeterminate. The legal archive-removal procedure also covers matching canonical originals. Operator-key changes do not erase earlier evidence or establish legal continuity by themselves.
+
+Deploy migration `0018_system_credential_schemas.sql` with the Worker and coordinate client adoption. There is no automatic insertion into an already signed user VC and no transitional bypass for new admissions. The reference wallet requires the reviewed payload to supply `credentialSchema`; for generic execution it also requires the reviewed `execute_operation/<operationName>` procedure. Frozen historical interoperability vectors remain unchanged and prove their original formats only, not this new admission profile.
+
+## 6. Reuse outside SITLA
+
+Other MCP services can publish their own operator-signed schema VCs for their procedures, retain originals, expose hashes without authentication, and require the selected reference in signed requests and receipts. Shared VC/reference formats do not imply shared operator keys, URLs, admission authority or hashes. Schema titles, descriptions and constrained procedure fields communicate intent; a schema, hash or public catalog alone does not prove institutional trust or user authorization.
+
+[Payment schema contracts](protocol-payment-schema-locks.md) add independent transaction pins, bind the contract snapshot into reviewed approvals, and distinguish legal stop/refund evidence from normal VC completion.
+
+[Fixed payment contracts](protocol-payment-schema-locks.md) additionally retain schema originals with transaction pins, independently of operator/user pins. Legal/global suppression overrides these pins and queues the affected purchases for independent stop/refund reconciliation. Contract metadata retains hashes/profile identifiers, not hidden schema definition copies.
+
+Existing versioned payments use [their frozen schema contract](protocol-payment-schema-locks.md) for downstream requests, responses and results. Direct-session participants discover exact references with `get_payment_schema_contract`. A missing fixed validator never selects the latest one. Known permanent schema removal stops normal completion and follows the agreed independent cancel/refund/reconciliation policy; native recovery receipts are not replacement completion VCs.
+
+### Frozen schema validation
+
+The reference adapter fixes [required schema originals and validation profiles](protocol-payment-schema-locks.md) in the reviewed creation context and retains them through completion. Updated system catalog defaults do not change an existing payment. Schema removal can stop the workflow; uncaptured authorizations are cancelled and captured/unremitted funds follow the fixed recovery/refund policy. Remitted/uncertain outcomes require provider reconciliation, with no fabricated completion VC or second collection.
 
 
-**HOLD-LOSS-2.** Where a valid settlement was committed before loss of the seller's keys and no provider destination was assigned, the obligation does not vanish or become available to a newly enrolled account. Follow the deployment's alternative settlement procedure, including independent verification of the claimant and applicable legal rights; this is not a replacement holder approval or an account-recovery feature. Report unresolved settlement separately from successful transfer. Preserve the original transaction and authorization evidence for both parties. New pre-connection collection is not supported.
+## Current schemas for new payment admission
 
-
-## Payment entry
-
-The provider adapter defines connection eligibility and the next steps before payment. See [Stripe Japan payment entry](protocol-stripe-jp.md) for the current deployment's exact workflow, amounts and fees.
-
-
-Current SITLA MCP admission, publication and delivery use the signed whole-VC [license and DID recipient policy](protocol-online.md#41-signed-license-and-recipient-metadata). Optional E2EE/ZKP payloads are opaque to the operator. This does not change frozen historical fixtures or imply content-proof verification.
-
-Historical `payments-v1` and `circulation-v1`–`circulation-v3` artifacts preserve their original acceptance/deposit fields as legacy verification fixtures. Current whole-VC instruction subjects use [circulation-v4](../artifacts/circulation-v4/schemas/conditional-instruction.schema.json); the old operations are not exposed by the current service.
-
-## 8. Bilateral work results
-
-**RESULT-1 — Exact author evidence before release.** A payment setup fixes `resultPolicies.buyer` and `.seller`, the root DIDs of both parties, opaque `termsDigest`, amount/unit and optional `jobRequestIds` (default `[]`, at most 20 distinct previously published originals). IDs are archive lookup keys, never instructions to fetch an arbitrary external URL. The list accepts an original VC ID or its publication UUID, preserves the exact order/identifiers and cannot be substituted later. Hidden, expired or revoked originals remain referenceable; their status is not a current offer. Neither the operator nor a counterparty may relabel the other author's VC license. Both parties separately review the setup/collection authority. Original work text is obtained from the published job or privately agreed; no negotiation transcript is required.
-
-**RESULT-2 — Current VC shape.** Each author issues a complete `SITLA-vc-jwt/2` with type `urn:sitla:credential:WorkResult:2`, current issuer root authority, `validFrom`, signed `licenses`/`didAllowList` matching that author's frozen policy, and no `validUntil`. The subject is the counterparty's **root DID**, not a hosted account URI. Its subject profile `sitla-work-result/2` has `paymentContext: {kind: "escrow" | "work", id}`, `role: "seller" | "buyer"`, `assertion: "delivered" | "accepted"`, `buyerDid`, `sellerDid`, `termsDigest`, the exact `jobRequestIds`, `performanceDigest`, gross agreed `amountMinor`, `currency` and `currencyExponent`. Optional `summary` and opaque `extensions` are author-controlled data. Both role declarations bind the same performance digest. The buyer asserts acceptance; the seller asserts delivery. Arbitrary occupational claims or operator observations are not silently substituted for either statement.
-
-[The public schema and examples](../artifacts/work-results-v1/schemas/work-result.schema.json) define current shape/limits. Node/Python [semantic examples](../artifacts/work-results-v1/vectors.json) check actor, policy, currency and original-ID bindings independently; they are unsigned examples, not a new signature-interoperability claim. Runtime tests exercise actual root-authorized complete-JWS signatures and tampering separately.
-
-**RESULT-3 — Atomic delivery and financial order.** In conditional holding, `submit_escrow_delivery` is a seller-signed financial-work evidence handoff after capture. The buyer supplies its own signed WorkResult inside `settle_escrow`. The service validates original signatures, role/parties/context, exact policy/list, money unit and common performance digest; it archives each unchanged original and adds a recipient copy to **both** parties' vaults in one commit. No payment is released with only one result or a half-delivered result. Only after both originals exist does the serialized coordinator commit the release decision and request provider transfer. A later status change cannot erase the accepted original or rewrite an already committed financial instruction. Loss of a response restarts neither release nor issuance; changing an admitted author's result requires a new payment context.
-
-For direct work/card authorization the work setup fixes the same metadata and result policies. `add_work_record` with `phase: "result"` takes this same author-signed profile and archives it for both parties. Direct automatic-capture Checkout requires the pair **before opening payment**. A card authorization may precede delivery, but `capture_work_payment` requires the pair before capture. Work-result monetary fields refer to the agreed work budget; individual payment events identify actual partial installments. Neither a result nor a DM by itself initiates or captures payment. This is a payment evidence requirement, not operator management of negotiations.
-
-**RESULT-4 — Independent retrieval and limits of the assertion.** `get_operation_contracts.credentialSchemas.workResult` exposes the current native VC shape for offline signing. Either party can obtain exact originals through `get_escrow.results`, ordinary credential export and payment evidence attachments (`kind: "work-result"`) without asking the author to act again. Direct work results appear in both vaults and in payment exports. Copies/financial archives survive the other party's normal deletion; restricted post-closure payment exports retain the originals. Operator financial instructions, original financial approvals and private processor references remain SITLA-internal. A CC0 work-result does not automatically publish those attachments. The standalone result contains no payment-provider identifiers, card data or original private approval.
-
-A successfully released/settled payment therefore already has both agreed-policy results. An unresponsive buyer before acceptance may cause deadline refund; a seller's delivery claim is still only that claim. No result is fabricated to state normal completion for an unaccepted, refunded or disputed transaction. Verifiers combine the author declarations with independently assessed financial observations, job originals, issuer trust and status. Provider failure or later chargeback remains separate from the author's acceptance. No signature or paid amount proves objective quality.
+New work payments and conditional payments require the current system catalog at execution, regardless of work-agreement age. A changed preparation snapshot requires fresh preparation and holder approval (`payment_schema_reapproval_required`); initial execution requests also require the current procedure schema. Only already-started purchase follow-ups may use a retained version. See [Payment schema contracts](protocol-payment-schema-locks.md).

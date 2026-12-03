@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Credential Direct Messages
 
-**Specification revision: 0.19. Profile: `sitla-credential-dm/1`. Draft.**
+**Specification revision: 0.20. Profile: `sitla-credential-dm/1`. Draft.**
 
 *A DM delivers a signed credential. It does not create a job, charge money or approve its claims.*
 
@@ -19,11 +19,15 @@ Schemas and commercial meanings are market-defined. A request for a free credent
 
 **DM-3.** An inbox starts **disabled**. `set_dm_preferences` requires holder approval and separately selects `enabled` and `emailNotifications`. Disabling new delivery does not delete existing messages. Disabling email notifications suppresses pending notifications too. The operator MUST NOT reveal the notification address to the sender.
 
+A receiver MAY set the optional integer `recipientPerDay` through the same holder-approved operation. It limits accepted deliveries to that account in each fixed UTC day, across all senders. Omission MUST preserve an existing setting or select the deployment default for a new inbox. Operators MUST publish the default and supported range and reject values outside that range. The setting takes effect only after signed execution. Changing it MUST NOT reset usage: lowering it to or below the current day's count stops new admissions until the quota permits them again; raising it permits the unused additional capacity. Disabling/re-enabling reception, deletion, DID rotation and listing publication MUST NOT reset the counter or replace the configured limit. Use `enabled:false`, subject to publication rules, to close an inbox; zero is not a quota bypass or an alternative disabled state.
+
+`get_dm_preferences` MUST report the effective `recipientPerDay` and deployment limits. `get_dm_reception_policy` MUST expose the declared daily limit alongside the public reception policy, without exposing current usage or remaining quota. Raising a receiver limit does not raise sender quotas or guarantee throughput, notification delivery or availability; operator resource controls still apply.
+
 `block_dm_sender` adds/removes a sender-DID block. Blocks stop new admissions and pending notification attempts, not access to previously delivered originals. A public DID is not a unique-person credential: new accounts/DIDs can evade a DID block. Operators MUST publish sender/recipient limits and SHOULD provide abuse support. This version does not infer or merge multiple identities.
 
 **DM-4.** `send_credential_dm` addresses an exact public `recipientDid`. The reference requires exactly one active local account for that DID, an enabled inbox and no block. Unknown, inactive, ambiguous or self destinations are rejected. The delivery transaction rechecks account state, DID, preferences, blocks and quotas atomically; a prior review is not admission authority. A DID rotation before admission invalidates the old destination. A previously admitted message retains its original DID and account binding; a new independent account never inherits that inbox.
 
-The reference deployment accepts at most 64 KiB of compact complete-VC JWS and a separate 256 KiB of JSON-serialized issuer authority per message, within the 512 KiB total HTTP request ceiling, subject also to existing canonical request/approval limits. Fixed UTC quotas are 20 accepted deliveries per sender account/hour, 100 per sender account/day and 100 per recipient account/day. A rejected delivery and a retry of the same admitted operation do not consume another quota. Deleting a message does not reset the quota. These limits are deployment policy, not universal protocol constants.
+The reference deployment accepts at most 64 KiB of compact complete-VC JWS and a separate 256 KiB of JSON-serialized issuer authority per message, within the 512 KiB total HTTP request ceiling, subject also to existing canonical request/approval limits. Fixed UTC sender quotas are 20 accepted deliveries per account/hour and 100 per account/day. The recipient daily quota defaults to 100 and is configurable from 1 to 1,000,000 inclusive through `recipientPerDay`; existing inboxes retain 100 on upgrade. Admission atomically rechecks the receiver's configured limit and daily usage, including concurrent deliveries and preference changes. A rejected delivery and a retry of the same admitted operation do not consume another quota. Deleting a message does not reset the quota. These limits are deployment policy, not universal protocol constants.
 
 ## 3. Sending, receipts and notification
 
@@ -60,6 +64,8 @@ Account quiescence stops new delivery and normal inbox access. A completed accou
 3. Recipient receives a generic email, lists the inbox and fetches the message through authenticated MCP.
 4. Recipient verifies issuer/root authority and status under its own policy, optionally acknowledges the message, and separately decides whether to import/use the credential or respond.
 5. Either party may delete its own copy. A free exchange never needs a job or payment-provider account.
+
+For a high-volume inbox, the recipient can instead prepare `set_dm_preferences` with `{enabled:true,emailNotifications:false,recipientPerDay:10000}`, review/sign the returned approval and execute it. Omitting `recipientPerDay` in later preference updates preserves 10,000. This is an additive setting under the existing DM profile; old callers may continue to omit it. The signed operation arguments bind any supplied limit, and unsupported older servers reject the new argument rather than silently applying it.
 
 
 Current SITLA MCP admission, publication and delivery use the signed whole-VC [license and DID recipient policy](protocol-online.md#41-signed-license-and-recipient-metadata). Optional E2EE/ZKP payloads are opaque to the operator. This does not change frozen historical fixtures or imply content-proof verification.

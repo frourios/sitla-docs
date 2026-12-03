@@ -1,6 +1,6 @@
 # Post-Quantum Cryptographic Boundary
 
-**SITLA Protocol v0.19 — current breaking draft profile `SITLA-pqc/1`**\
+**SITLA Protocol v0.20 — current breaking draft profile `SITLA-pqc/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 This profile replaces the current native identity, evidence and whole-VC cryptographic contract. It does not change old signed bytes or claim that the network, payment provider, browser or device is entirely post-quantum secure. Existing `wire-v1`, history-v2 and Ed25519 VC fixtures are frozen historical verification material, not admission formats for new online records. No deployed-user migration or legacy fallback is provided for this empty-user cutover.
@@ -26,6 +26,8 @@ Hash exact resource/original bytes when the field names bytes; hash canonical JS
 SHA3-512 provides substantial margin against generic quantum attacks; this is a cryptographic assumption, not a claim of immunity to future analysis. Increasing a signature parameter does not compensate for a weak required evidence hash. Preserve algorithm/profile identity and reject old 64-hex evidence digests for new operations.
 
 ## 3. Explicit residual boundaries
+
+The optional [upload schema profile](protocol-credential-schemas.md) uses the W3C `digestSRI` SHA-384 resource pin for exact signed schema originals and the pinned W3C bootstrap. This is an explicit external-standard integrity exception, not a native SHA3-512 evidence field or a replacement for ML-DSA issuer signatures. It does not add a whole-service PQC guarantee.
 
 | Layer | Current protection | What is not claimed |
 | --- | --- | --- |

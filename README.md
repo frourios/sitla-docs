@@ -4,10 +4,15 @@
 See [CURRENT.md](CURRENT.md) for active profiles and historical fixture boundaries.
 https://sitla.frourio.com
 
-This public repository contains the English SITLA Protocol **v0.19 design draft**:
+This public repository contains the English SITLA Protocol **v0.20 design draft**:
 
 - [Credential Direct Messages](pages/protocol-dm.md): opt-in DID inboxes, original signatures, delivery receipts and email notification without work or payment.
 - [Online MCP circulation](pages/protocol-online.md): standard MCP/OAuth, public issuer DIDs, complete signed VCs, private vault and external trust-reference publication.
+- [Content-Addressed Credential Hosting](pages/protocol-credential-hosting.md): immutable original hash URLs, independent CC0 and schema dependency pins, separate internal permissions, and public discovery by admitted schema hash.
+- [Versioned Work Results](pages/protocol-work-result-versions.md): replace current work declarations while preserving each purchase’s adopted originals and validation contract.
+- [Frozen Payment Schema Contracts](pages/protocol-payment-schema-locks.md): fixed schema originals and validators through completion, with independent stop/refund recovery.
+- [Required System Credential Schemas](pages/protocol-system-credential-schemas.md): operator-generated, retained schema VCs required for settings, payment records and procedure-specific signed requests/responses.
+- [Schema Credentials and Upload Validation](pages/protocol-credential-schemas.md): W3C schema-VC references, bounded upload-time validation and dependency disclosure checks; recipient verification remains independent.
 - [Core](pages/protocol.md): identity, access, evidence, fresh accounts after key loss and external continuity.
 - [Media References](pages/protocol-media.md): external URLs, content integrity and optional hosting; no media store is required.
 - [Account Lifecycle](pages/protocol-lifecycle.md): logout scopes, mandate withdrawal and account deletion states.
@@ -21,6 +26,7 @@ This public repository contains the English SITLA Protocol **v0.19 design draft*
 - [Public Payment Wire Artifacts](pages/protocol-payment-wire.md): online schemas, signed assertions and evidence pages with Node/Python checks.
 - [Portable Payment Records](pages/protocol-payments.md): operator-signed financial facts for both parties and independently usable evidence exports.
 - [Marketplace](pages/protocol-marketplace.md): market-defined work and authorized payment handoffs.
+- [DID PageRank Reference Calculation](pages/protocol-did-pagerank.md): experimental, verifier-selected proposition scoring with separate evaluator influence, positive/negative judgments and reproducible snapshots; not a deployed MCP capability or a Core requirement.
 - [Wire Artifacts](pages/protocol-wire.md): minimum schemas, canonical records and public vectors.
 - [Operator Profile](pages/protocol-operators.md): independent configuration and interoperability requirements.
 - [SITLA Deployment](pages/sitla-operator.md): founding-operator values, not conformance requirements.
@@ -36,7 +42,7 @@ The word “draft” describes technical maturity, not repository visibility or 
 
 ## Verify this repository independently
 
-Use Node.js 26: `npm ci --ignore-scripts`, then `npm test`, `npm run test:mutation` and `npm run secretlint`. For the independent Python verifier, use Python 3.12, install `tests/requirements.txt` in a virtual environment, and run `python tests/verify_vectors.py` and `python tests/verify_sd_jwt.py`. CI runs both implementations on pushes and pull requests without the application repository. The stable wire/1 fixture set covers request hashes, DID documents, replacement/revocation chains, signed approvals/service assertions and schema/semantic/signature rejection layers. Python also reproduces the frozen v0.1 and legacy v0.2 DID/signatures. The document revision is 0.19; current native profiles are wire/2, root/history/3 and whole-VC/2 under `SITLA-pqc/1`. Frozen wire/1 and its original contexts remain historical material.
+Use Node.js 26: `npm ci --ignore-scripts`, then `npm test`, `npm run test:mutation` and `npm run secretlint`. For the independent Python verifier, use Python 3.12, install `tests/requirements.txt` in a virtual environment, and run `python tests/verify_vectors.py` and `python tests/verify_sd_jwt.py`. CI runs both implementations on pushes and pull requests without the application repository. The stable wire/1 fixture set covers request hashes, DID documents, replacement/revocation chains, signed approvals/service assertions and schema/semantic/signature rejection layers. Python also reproduces the frozen v0.1 and legacy v0.2 DID/signatures. The document revision is 0.20; current native profiles are wire/2, root/history/3 and whole-VC/2 under `SITLA-pqc/1`. Frozen wire/1 and its original contexts remain historical material.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes, including its license allocation, contributor patent grant and sign-off requirements. A passing fixture suite is not a claim of a production wallet, complete standardization or full DIDComm interoperability.
 
@@ -54,7 +60,7 @@ The recommended `sitla-account/1` profile automatically binds an immutable accou
 
 Python now also checks the three account subject schemas (6 unsigned examples and identifier/transition negatives) and the lifecycle schemas (7 synthetic signed cases plus binding, freshness, scope, retention and signature-tampering negatives). `tests/verify_profiles.py` is invoked by `tests/verify_vectors.py` in the existing CI command; it imports no TypeScript. This coverage does not issue/verify complete account VCs, test a live uniqueness registry, execute real deletion or settlement, validate cross-operator migration or certify hardware/browser behavior. Payment tests add the scope described below; other optional profiles remain outside independent verification.
 
-Account URIs remain operator-bound. Long-lived qualifications should use holder-controlled roots as subjects and account URIs only as auxiliary claims when possible; v0.19 defines no interoperable cross-operator migration credential. Export is not automatic transfer of issuer acceptance.
+Account URIs remain operator-bound. Long-lived qualifications should use holder-controlled roots as subjects and account URIs only as auxiliary claims when possible; v0.20 defines no interoperable cross-operator migration credential. Export is not automatic transfer of issuer acceptance.
 
 Payment operators implement the provider-neutral payment duties. The optional [online payment artifacts](pages/protocol-payment-wire.md) now publish **6 frozen CC0 schemas, 15 signed positive and 35 negative synthetic records, 2 signed evidence pages and 5 bundle negatives**, plus the deferred-destination v2 schema and the separate WebAuthn attachment supplement. Node and independent Python check operator JWS, original Ed25519 holder approvals authorized by ML-DSA roots, reviewed scope/amount/destination, event reconciliation/history and manifest member integrity. CI runs these through the existing commands. No TypeScript or private application is imported by Python. Work-specific schemas remain market-defined.
 
