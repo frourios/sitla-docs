@@ -1,65 +1,38 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
-# Required System Credential Schemas
+# Content-Addressed Credential Hosting
 
-**Specification revision: 0.20. Application profile: `sitla-system-credential-schemas/1`. Draft.**
+**Specification revision: 0.21. Draft.**
 
-## 1. Purpose and boundary
+## 1. Originals and identities
 
-Every currently supported SITLA setting, work/payment submission and service-issued VC uses an operator-issued schema VC. The schema identifies the procedure or record family and describes its structural contract. A verifier can obtain the schema original independently and understand the intended procedure without treating an arbitrary matching object as authorization. This profile is an online-admission requirement; it does not change native signature domains, DID derivation or the complete-JWS securing format.
+A hosted original is the exact secured VC string, not its decoded payload or a replacement VC. Its identifier is SHA3-512 of its UTF-8 bytes, rendered as 128 lowercase hex characters. `/api/credentials/sha3-512/{hash}` returns that immutable original when disclosure and availability permit. Different signatures produce different originals and hashes. A hash proves byte identity; it does not establish issuer authority, status, truth or permission to use the claims.
 
-The schema original is a CC0 `JsonSchemaCredential` carrying its definition in `credentialSubject.jsonSchema`, using the [pinned W3C bootstrap](protocol-credential-schemas.md). Its reference is a canonical SHA3-512 original URL, `type: JsonSchemaCredential` and an exact SHA-384 `digestSRI` pin. A schema cannot embed its own signed-original hash as a self-constraint; the receiving procedure separately checks the exact expected reference from the operator registry before evaluating its definition.
+User-supplied VC IDs are claims in the original, not mutable storage addresses. Uploading another original with the same issuer and VC ID does not overwrite an existing hash. A server may index these IDs, but must resolve ambiguity explicitly.
 
-## 2. Discovery before signing
+## 2. Independent pins
 
-Anonymous MCP `get_system_credential_schemas {credentialType?, procedure?}` returns the application profile and `schemas`. Each entry contains `credentialType`, nullable `procedure`, `contentHash`, `contentUrl`, the complete `credentialSchema` reference object, title and description. Fetch the unchanged signed schema VC at `contentUrl`, or through `get_uploaded_credential {id: contentHash}`. Public HTTP retrieval needs no account. The endpoint is a bootstrap capability: no request VC is needed for an anonymous invocation. Authenticated invocations follow ordinary signed-request requirements.
+CC0 originals may have independent account pins. Releasing one pin does not remove another account's pin or a dependency/financial-retention pin. CC0 is not a promise of permanent hosting. The operator may stop provision under the removal procedure; a storage pin cannot override a legal order.
 
-With no type filter, the tool generates/returns all fixed record-family schemas listed below. With a procedure as well, it additionally returns the request and response schemas for that procedure. With a type filter, it returns one schema; `ToolRequest:1` and `ToolResponse:1` require an exact supported procedure. The result also lists the finite supported tool and operation names; arbitrary procedure names cannot create permanent operator schema objects. Copy the returned reference into the original VC's signed `credentialSchema` before signing; do not copy only the hash, use the embedded JSON Schema `$id` as the locator, or replace the reference with a caller-defined schema. Operator discovery still requires independently established first-use operator trust.
+Internally disclosed originals require the signed disclosure policy to authorize the uploader's storage. Reading, pinning and removing an account's own pin are separate decisions. The issuer, SITLA and explicitly authorized DIDs may perform only the operations the policy permits; possession of a hash grants none of them. Discoverable HTTP content is limited to currently available CC0 material; private originals use authenticated retrieval.
 
-For example, discover `credentialType: urn:sitla:credential:ToolRequest:1` and `procedure: prepare_operation/set_profile` before preparing a profile change. The request VC has `tool: prepare_operation`, `procedure: prepare_operation/set_profile`, its ordinary argument digest and the returned schema reference. After reviewing the prepared approval, discover `procedure: execute_operation/set_profile` before signing the execution request. The execution body contains the operation ID and normal holder approval; the server derives the expected operation name from its own stored preparation, not a caller-supplied name.
+## 3. Schema dependencies
 
-## 3. Covered families
+Uploading a VC validates its ordered schema references before acceptance. Each retained source pin also retains its selected schema wrapper through a dependency pin. Dependency pins recursively preserve the accepted dependencies and are released when their source no longer needs them. A schema issuer releasing an ordinary pin does not invalidate a dependent source. Permission to store an internal schema is checked before creating its dependency pin; schema readability alone is insufficient.
 
-| VC type suffix under `urn:sitla:credential:` | Purpose |
-| --- | --- |
-| `ToolRequest:1` | Authenticated MCP request, separately identified by exact procedure |
-| `ToolResponse:1` | Service receipt, separately identified by exact procedure |
-| `OperatorAccountCredential:1` | Operator account/controller binding |
-| `ProviderAccountBinding:1` | Stripe provider-account authorization and binding |
-| `CollectionAuthorization:3` | Seller-authorized collection for accepted work/profile terms |
-| `ConditionalPaymentInstruction:3` | Conditional payment authorization, delivery, settlement/refund instructions |
-| `OperatorPaymentEventCredential:2` | Operator observation of payment/provider events |
-| `WorkResult:2` | Seller delivery and buyer acceptance declarations |
-| `CredentialDMDelivery:1` | Inbox delivery receipt, explicitly not proof of reading/claim acceptance |
-| `OperatorContinuity:1` | Operator root continuity, without transferring original issuers' authority |
-| `TrustReferences:1` | Published account trust-reference links |
-| `JobRequest:1` | Published work-request terms |
+A dependency is retained by its secured-wrapper hash. Portable schema identity is a separate digest of its JSON definition, as described in [Schema validation](protocol-credential-schemas.md) and [bounded semantics](protocol-schema-semantics.md). Transaction pins additionally preserve the exact accepted wrapper and validation profile for started payments.
 
-All authenticated MCP calls, including settings, consent-bound notification/DM settings, account lifecycle, delegation, provider connection and payment preparation/execution, use the required request schema. They do not require inventing separate VC types for settings that are already expressed by a signed `ToolRequest`. For ordinary tools, procedure equals the exact tool name. The generic `prepare_operation` and `execute_operation` use `tool/operationName` and a signed `procedure` field. Execution checks the stored operation; a schema for another operation cannot authorize it. Responses include the same procedure in their subject and use its response schema. The request schema binds top-level tool/procedure and digest fields; exact argument contracts remain available through `get_operation_contracts`, and the existing argument-digest/freshness/authority checks remain mandatory.
+## 4. Removal and retained evidence
 
-Non-VC bootstrap inputs (email proof, enrollment/root authorization, OAuth/DPoP, WebAuthn, Stripe callbacks) and native holder-approved wire records are not relabeled as VCs by this profile. Their existing securing formats and consent rules remain. Arbitrary third-party claims in a nonreserved namespace remain generic VCs, with the optional custom-schema upload profile. Unsupported types or multiple record types in the reserved `urn:sitla:credential:` namespace fail new admission instead of falling back to generic processing.
+The service stops provision before physical deletion. Removal notices, authorization checks and HTTP/MCP errors follow the archive/removal rules. Legal removal may override ordinary, dependency and transaction retention. A missing original must never be silently substituted by a newly signed or semantically similar VC. Copies already legitimately held by another verifier are separate from this service's hosting decision.
 
-## 4. Mandatory admission and generation
+Operator-generated system schemas cannot be unpinned or revoked through ordinary issuer/account removal. Only the privileged `legal-order` procedure may suppress them. It blocks the portable definition hash as well as its known wrappers, prevents catalog regeneration, and invokes the frozen-payment recovery procedure. Ordinary catalog updates retain older schemas. This restriction does not immunize schemas from binding legal orders.
 
-Each new reserved VC contains exactly one required system-schema reference: the current default, or the exact [frozen payment contract](protocol-payment-schema-locks.md) reference for a transaction-bound procedure, as an object or a one-element array. Missing, changed, foreign or wrong-procedure references reject with `system_schema_reference_required`; a structural mismatch rejects with `system_schema_validation_failed`. Schema matching cannot override original issuer/recipient policy, role, amount, currency, account/transaction bindings, timestamps, status, replay prevention, consent or holder approval. The published definitions describe structural requirements using the bounded 2020-12 subset; business checks remain additional requirements, not guarantees inferred from JSON Schema annotations.
+## 5. Portable definitions and locations
 
-The Worker enforces this on authenticated request verification and new reserved-VC custody, issuance/import, upload, DM admission, profile/job publication and work-result/payment admission. The server attaches and validates the required reference before signing its own reserved VC outputs. The JSON Schema supplied by the server is the one actually evaluated; a signed reference to an unrelated permissive schema cannot replace it. A `JsonSchemaCredential` itself uses the fixed W3C bootstrap rather than recursively requiring another generated system schema.
+`urn:sitla:schema:sha3-512:{hash}` identifies canonical JSON definition bytes, independently of any server or signing key. `/api/schemas/sha3-512/{hash}` is an unsigned retrieval hint serving those bytes as `application/schema+json` when an available public wrapper exists. Clients verify the hash and SRI themselves. The wrapper authenticates publication and licensing; its secured-original hash is not the definition hash. Mirrors may publish equivalent definitions under the same URN. Remote URLs are not fetched blindly during admission.
 
-Reading or independently checking a historical original is distinct from admitting a new procedure. `get_credential`, hosted retrieval, exports and generic signature/status verification preserve original bytes and historical schema references; they do not silently rewrite or certify old records under this profile. A generic signature verification result is not new-procedure eligibility. Existing public/schema indexes and prior admission observations remain historical. Existing archived results and fixed financial terms are not rewritten, nor does deployment itself charge, refund or settle anything. New submissions must satisfy their applicable current or frozen-payment admission. A transaction-bound WorkResult remains eligible under its fixed schema when its parties match the archived context; a missing or arbitrary historical reference is not a fallback.
+## 6. Public discovery by schema hash
 
-## 5. Operator retention, versions and removal
+The public credential search accepts a schema hash and returns available CC0 source VCs indexed under that schema. The hash may identify an admitted schema wrapper or a portable definition. Equivalent wrappers therefore share a definition search key; raw-wrapper queries remain useful for exact provenance. Internal VCs and stopped content are not exposed. Pagination, ordering and limits are discovery controls, not proof that every issuer or every valid VC has reported.
 
-The signing authority generates each schema on first discovery or issuance, signs it once and stores its original plus authority in the canonical vault. A persistent registry binds the operator root, exact definition and profile to its hash; concurrent initialization is coalesced. Repeated discovery, process restart and same-root operational-key rotation reuse the original bytes/hash. Definition changes or operator-root replacement create distinct registry entries and originals. The operator continuity VC includes the successor descriptor/authorization and a digest/locator for its DID history instead of copying the potentially growing history into the bounded VC. The independent root-transition proofs remain signed and unchanged. Old originals remain retained for historical verification; new nontransaction admission requires the current operator/definition reference. Existing versioned payments keep the exact references and retained validators agreed at their start. Clients must rediscover when the expected operator or definition changes rather than editing an old signed VC.
-
-Dedicated operator pins retain these CC0 originals without a user account or uploader pin. An ordinary user's unpin, deletion, last source-dependency removal or garbage collection cannot remove an operator pin. No user can globally delete a CC0 schema through MCP. Users' ordinary schema dependency pins and search indexes continue to work, but are not the basis of system-schema availability.
-
-Infrastructure/legal suppression overrides operator pins, removes dependency pins, redacts the canonical original behind the normal terminal tombstone and stops its hash lookup. Registry discovery then fails with `system_schema_unavailable`; it must not regenerate different bytes to evade removal. New procedures needing that schema fail closed. Already distributed copies and CC0 rights are not recalled; verifiers without a permitted retained copy report unavailable/indeterminate. The legal archive-removal procedure also covers matching canonical originals. Operator-key changes do not erase earlier evidence or establish legal continuity by themselves.
-
-Deploy migration `0018_system_credential_schemas.sql` with the Worker and coordinate client adoption. There is no automatic insertion into an already signed user VC and no transitional bypass for new admissions. The reference wallet requires the reviewed payload to supply `credentialSchema`; for generic execution it also requires the reviewed `execute_operation/<operationName>` procedure. Frozen historical interoperability vectors remain unchanged and prove their original formats only, not this new admission profile.
-
-## 6. Reuse outside SITLA
-
-Other MCP services can publish their own operator-signed schema VCs for their procedures, retain originals, expose hashes without authentication, and require the selected reference in signed requests and receipts. Shared VC/reference formats do not imply shared operator keys, URLs, admission authority or hashes. Schema titles, descriptions and constrained procedure fields communicate intent; a schema, hash or public catalog alone does not prove institutional trust or user authorization.
-
-[Payment schema contracts](protocol-payment-schema-locks.md) add independent transaction pins, bind the contract snapshot into reviewed approvals, and distinguish legal stop/refund evidence from normal VC completion.
-
-[Fixed payment contracts](protocol-payment-schema-locks.md) additionally retain schema originals with transaction pins, independently of operator/user pins. Legal/global suppression overrides these pins and queues the affected purchases for independent stop/refund reconciliation. Contract metadata retains hashes/profile identifiers, not hidden schema definition copies.
+An organizer may publish several schemas and use source VCs as milestone evidence. Search results do not themselves decide milestone completion: the verifier checks signatures, subjects, the intended schema order, status, timestamps and event policy. Search is not a notification guarantee or an automatic grant of rights.

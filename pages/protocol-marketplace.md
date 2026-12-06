@@ -1,6 +1,6 @@
 # Marketplace Profile
 
-*SITLA Protocol v0.20 — Optional Design Profile*\
+*SITLA Protocol v0.21 — Optional Design Profile*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 
@@ -119,3 +119,8 @@ The [PublicJobRequests TLA+ model](../formal/README.md) checks the projection/ad
 The service record's payload is `{type: "ArchiveRemovalNotice", profile: "sitla-archive-removal/1", archiveId, issuerDid, credentialId, originalDigest, digestAlgorithm: "SHA3-512", reason, removedAt, publishedAt, operator}`. `issuerDid` identifies the original issuer, while `operator` and the signature key identify the notice signer. Sign canonical UTF-8 payload bytes with the authorized ML-DSA-65 assertion key. Verify DID derivation, the grant's key/scope/time, notice signature, domain/type and requested original's issuer/id/digest separately. Reason text MUST NOT repeat personal data or allegations; any case reference stays internal. Signing failure MUST NOT produce an unsigned purported original or a successful retrieval.
 
 A notice asserts only that the operator stopped serving that original. It does not revoke the issuer's VC or prove illegality. A verifier with a previously obtained original can compare its digest and apply independent trust policy. CC0 copies already distributed cannot be recalled; a cached copy may remain elsewhere.
+
+
+## Removed request originals
+
+Issuer-request removal can make a WorkResult's referenced `jobRequestIds` unavailable from this host. The signed result preserves its references; a verifier with legitimately retained originals and the corresponding captured digest evidence may verify those bytes. An ID-only reference does not by itself prove the missing request's original bytes. Removal does not rewrite the result or restore access to legally suppressed material.

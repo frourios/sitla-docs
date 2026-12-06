@@ -1,9 +1,15 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Schema Credentials and Upload Validation
 
-**Specification revision: 0.20. Application profile: `sitla-upload-schema/1`. Draft.**
+**Specification revision: 0.21. Application profile: `sitla-upload-schema/2`. Draft.**
 
 *Authors publish signed schema credentials. SITLA checks them when admitting an explicit upload; recipients remain responsible for validation and acceptance when using a credential.*
+
+## Portable definition references (v2)
+
+The preferred reference is `{id: "urn:sitla:schema:sha3-512:<hex>", type: "JsonSchema", digestSRI: "sha384-<base64>"}`. It identifies canonical JSON definition bytes, not the signed wrapper. Authors still publish a signed JsonSchemaCredential. The local resolver selects an available, authenticated wrapper with the same definition hash/SRI and checks read/storage permissions before retaining it as a dependency. `/api/schemas/sha3-512/<hex>` is an unsigned retrieval hint. No origin or operator root is signed into this reference. [System VCs](protocol-system-credential-schemas.md) require this form.
+
+The older author-specific `JsonSchemaCredential` URL form below remains an optional local wrapper-resolution form for generic VCs, not a required system reference. Its SRI covers the raw signed wrapper. These two integrity domains must never be confused. The [v2 semantics](protocol-schema-semantics.md) supersedes any conflicting older interpreter description below.
 
 ## 1. W3C formats and the SITLA admission boundary
 
@@ -11,13 +17,13 @@ This optional profile uses `credentialSchema`, `JsonSchemaCredential` and `JsonS
 
 The W3C reference and schema-credential structures are preserved. SITLA adds upload-admission, integrity, resolution, licensing and resource restrictions. The current Worker accepts a bounded, explicitly enumerated subset of JSON Schema Draft 2020-12. It does not claim unrestricted Draft 2020-12 implementation conformance, support for arbitrary validator programs, or certification by W3C. Unsupported features fail closed rather than being silently interpreted as satisfied.
 
-**SCHEMA-1.** Generic, nonreserved VCs can omit `credentialSchema` when they have no custom schema. Reserved system VCs instead require the exact [operator-issued system schema](protocol-system-credential-schemas.md), including settings and payment submissions. If present, the reference deployment accepts one reference object or a nonempty array of at most eight distinct references to distinct signed schema originals. Different URL aliases of the same signed schema cannot appear together. An empty array is invalid: the W3C property, when present, specifies one or more schemas. Each ordinary reference has `type: JsonSchemaCredential`, an exact local canonical hash URL (or compatible legacy upload URL) in `id`, and a signed `digestSRI` pin. No arbitrary JavaScript, WASM or executable expression is accepted.
+**SCHEMA-1.** Generic, nonreserved VCs can omit `credentialSchema` when they have no custom schema. Reserved system VCs instead require the exact [operator-issued system schema](protocol-system-credential-schemas.md), including settings and payment submissions. If present, the reference deployment accepts one reference object or a nonempty array of at most eight distinct references to distinct signed schema originals. Different URL aliases of the same signed schema cannot appear together. An empty array is invalid: the W3C property, when present, specifies one or more schemas. References use the portable `JsonSchema` form above or the optional author-specific `JsonSchemaCredential` local wrapper URL form below, with their respective digestSRI byte domains. No arbitrary JavaScript, WASM or executable expression is accepted.
 
 The reference objects apply to the same complete materialized VC, excluding JWT transport aliases such as `iss`, `sub`, `jti`, `vct`, `iat`, `exp` and `nbf`. Claims are not coerced, stripped or filled with defaults. Every referenced schema MUST succeed. The Worker evaluates a JSON array in its signed original order and stops on failure, but validity is conjunctive and does not depend on that order. No data transformation or cross-validator state is permitted. JSON-LD processors need not preserve ordinary array order; this profile assigns no order-dependent meaning to the validation result.
 
 ## 2. Publish a schema credential first
 
-**SCHEMA-2.** A schema author signs a complete `SITLA-vc-jwt/2` original whose materialized VC has exactly `type: ["VerifiableCredential", "JsonSchemaCredential"]`. It follows all existing issuer-authority and signed-license rules. Its `credentialSubject` contains an absolute URL `id`, `type: JsonSchema` and an object-valued `jsonSchema`. In this deployment, the schema's absolute `$id` MUST equal `credentialSubject.id`, have no nonempty fragment, and its `$schema` MUST be `https://json-schema.org/draft/2020-12/schema`.
+**SCHEMA-2.** A schema author signs a complete `SITLA-vc-jwt/2` original whose materialized VC has exactly `type: ["VerifiableCredential", "JsonSchemaCredential"]`. It follows all existing issuer-authority and signed-license rules. Its `credentialSubject` contains an absolute identifier `id`, `type: JsonSchema` and an object-valued `jsonSchema`. The subject id may equal the root absolute `$id` or the portable definition URN; root `$id` is optional. The root `$schema` is `https://json-schema.org/draft/2020-12/schema`.
 
 The schema credential's own `credentialSchema` MUST be this object, as specified by the pinned W3C draft:
 
@@ -103,15 +109,15 @@ Absent references produce `result: not-requested`; successful schema-definition 
 
 ## 6. Limits and unsupported features
 
-**SCHEMA-7.** Existing 64 KiB compact VC, 256 KiB issuer-authority and 512 KiB request limits still apply separately. Additionally, the Worker admits at most eight schema references per target, 16 KiB of JSON-serialized embedded schema per definition, 128 schema locations including boolean subschemas, and schema depth 16 with the root at zero. A shared per-validation work budget of 1,000,000 intercepted schema/instance property reads and key enumerations bounds interpreter work across the referenced schemas. Exceeding it is not success. The validator uses no runtime code generation and evaluates private copies without modifying the originals.
+**SCHEMA-7.** Existing 64 KiB compact VC, 256 KiB issuer-authority and 512 KiB request limits still apply separately. Additionally, the Worker admits at most eight schema references per target, 16 KiB of JSON-serialized embedded schema per definition, 128 schema locations including boolean subschemas, and schema depth 16 with the root at zero. A shared per-validation work budget of 1,000,000 evaluation/equality steps bounds interpreter work across the referenced schemas. Exceeding it is not success. The validator uses no runtime code generation and evaluates private copies without modifying the originals.
 
 Supported definition keywords are:
 
 - Core/local reuse: `$id` and `$schema` at the root, `$ref` to an existing in-document JSON Pointer, `$defs`, `$comment`.
 - Annotations: `title`, `description`, `lang`, `dir`, `default`, `examples`, `deprecated`, `readOnly`, `writeOnly`, `format`.
 - Types and values: `type`, `const`, `enum`.
-- Objects: `required`, `properties`, `dependentRequired`, `dependentSchemas`, `additionalProperties`, `unevaluatedProperties`, `propertyNames`, `minProperties`, `maxProperties`.
-- Arrays: `items`, `prefixItems`, `contains`, `minContains`, `maxContains`, `minItems`, `maxItems`, `uniqueItems`, `unevaluatedItems`.
+- Objects: `required`, `properties`, `dependentRequired`, `dependentSchemas`, `additionalProperties`, `propertyNames`, `minProperties`, `maxProperties`.
+- Arrays: `items`, `prefixItems`, `contains`, `minContains`, `maxContains`, `minItems`, `maxItems`, `uniqueItems`.
 - Numbers and strings: `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `minLength`, `maxLength`.
 - Composition: `allOf`, `anyOf`, `oneOf`, `not`, `if`, `then`, `else`; boolean subschemas are allowed.
 

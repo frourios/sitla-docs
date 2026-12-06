@@ -1,0 +1,2140 @@
+{
+  "license": "CC0-1.0",
+  "scope": "Unsigned normalized graph arithmetic; not VC, timestamp, payment or event admission",
+  "positive": [
+    {
+      "id": "worked-example",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:A": [
+            "0",
+            "1"
+          ],
+          "did:example:B": [
+            "0",
+            "1"
+          ],
+          "did:example:C": [
+            "25",
+            "1"
+          ]
+        },
+        "influence": {
+          "did:example:A": [
+            "1",
+            "2"
+          ],
+          "did:example:B": [
+            "1",
+            "4"
+          ],
+          "did:example:C": [
+            "0",
+            "1"
+          ]
+        },
+        "ticks": {
+          "did:example:C": "25000"
+        },
+        "distances": {
+          "did:example:A": 0,
+          "did:example:B": 1,
+          "did:example:C": null
+        }
+      }
+    },
+    {
+      "id": "unobserved-anchor-zero",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:A": [
+            "0",
+            "1"
+          ],
+          "did:example:B": [
+            "0",
+            "1"
+          ],
+          "did:example:C": [
+            "0",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-only",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "-25",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-weight-quarter",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            4
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "-25",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "duplicate-edges",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "25",
+            "1"
+          ]
+        },
+        "influence": {
+          "did:example:B": [
+            "1",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "self-edges-ignored",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:A",
+            "did:example:A"
+          ],
+          [
+            "did:example:B",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ],
+          [
+            "did:example:A",
+            "did:example:A",
+            -1
+          ],
+          [
+            "did:example:C",
+            "did:example:C",
+            1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:A": [
+            "0",
+            "1"
+          ],
+          "did:example:C": [
+            "25",
+            "1"
+          ]
+        },
+        "influence": {
+          "did:example:A": [
+            "1",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opposite-sign-conflict-excluded",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "-25",
+            "1"
+          ]
+        },
+        "conflicts": [
+          [
+            "did:example:A",
+            "did:example:C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "penalty-deduplication",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [
+          {
+            "id": "r1",
+            "target": "did:example:C",
+            "amount": [
+              30,
+              1
+            ]
+          },
+          {
+            "id": "r1",
+            "target": "did:example:C",
+            "amount": [
+              30,
+              1
+            ]
+          }
+        ],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "-5",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "balanced-is-not-unobserved",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            2
+          ],
+          "did:example:B": [
+            1,
+            2
+          ]
+        },
+        "references": [],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "0",
+            "1"
+          ]
+        },
+        "positive": {
+          "did:example:C": [
+            "1",
+            "4"
+          ]
+        },
+        "negative": {
+          "did:example:C": [
+            "1",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "finite-cycle-amplification",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:B",
+            "did:example:C"
+          ],
+          [
+            "did:example:C",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:B",
+            "did:example:A",
+            1
+          ],
+          [
+            "did:example:C",
+            "did:example:A",
+            1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:A": [
+            "175",
+            "4"
+          ]
+        },
+        "influence": {
+          "did:example:A": [
+            "1",
+            "2"
+          ],
+          "did:example:B": [
+            "5",
+            "16"
+          ],
+          "did:example:C": [
+            "1",
+            "8"
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-zero-truncates-toward-zero",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            1,
+            10000
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:C": [
+            "-1",
+            "40000"
+          ]
+        },
+        "ticks": {
+          "did:example:C": "0"
+        }
+      }
+    },
+    {
+      "id": "quantized-tie-uses-did-bytes",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:B",
+            1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ]
+        ],
+        "penalties": [
+          {
+            "id": "b-small",
+            "target": "did:example:B",
+            "amount": [
+              1,
+              5000
+            ]
+          },
+          {
+            "id": "c-small",
+            "target": "did:example:C",
+            "amount": [
+              1,
+              10000
+            ]
+          }
+        ],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:B": [
+            "124999",
+            "5000"
+          ],
+          "did:example:C": [
+            "249999",
+            "10000"
+          ]
+        },
+        "ticks": {
+          "did:example:B": "24",
+          "did:example:C": "24"
+        },
+        "order": [
+          "did:example:B",
+          "did:example:C",
+          "did:example:A"
+        ],
+        "ranks": {
+          "did:example:B": 1,
+          "did:example:C": 1,
+          "did:example:A": 3
+        }
+      }
+    },
+    {
+      "id": "true-tie",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:B",
+            1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "ticks": {
+          "did:example:B": "25000",
+          "did:example:C": "25000"
+        },
+        "order": [
+          "did:example:B",
+          "did:example:C",
+          "did:example:A"
+        ],
+        "ranks": {
+          "did:example:B": 1,
+          "did:example:C": 1,
+          "did:example:A": 3
+        }
+      }
+    },
+    {
+      "id": "capped-profile",
+      "input": {
+        "profile": "sitla-did-pagerank-capped/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ],
+          "cap": [
+            1,
+            4
+          ]
+        }
+      },
+      "expected": {
+        "influence": {
+          "did:example:A": [
+            "1",
+            "4"
+          ],
+          "did:example:B": [
+            "1",
+            "8"
+          ]
+        },
+        "scores": {
+          "did:example:C": [
+            "25",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "alpha-zero",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            0,
+            1
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "influence": {
+          "did:example:A": [
+            "1",
+            "1"
+          ],
+          "did:example:B": [
+            "0",
+            "1"
+          ]
+        },
+        "scores": {
+          "did:example:C": [
+            "100",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "zero-negative-weight-still-consumes-budget",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:B",
+            1
+          ],
+          [
+            "did:example:A",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            0,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      },
+      "expected": {
+        "scores": {
+          "did:example:B": [
+            "25",
+            "1"
+          ],
+          "did:example:C": [
+            "0",
+            "1"
+          ]
+        },
+        "negative": {
+          "did:example:C": [
+            "1",
+            "4"
+          ]
+        }
+      }
+    }
+  ],
+  "negative": [
+    {
+      "id": "alpha-one",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            1
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-anchor",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            -1,
+            1
+          ],
+          "did:example:B": [
+            2,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "unfunded-anchors",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            2
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-target",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ],
+          [
+            "did:example:A",
+            "did:example:missing"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "zero-denominator",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "boolean-iterations",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": true,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "unsupported-sign",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            0
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflicting-penalty-id",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [
+          {
+            "id": "p",
+            "target": "did:example:C",
+            "amount": [
+              1,
+              1
+            ]
+          },
+          {
+            "id": "p",
+            "target": "did:example:C",
+            "amount": [
+              2,
+              1
+            ]
+          }
+        ],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "cap-cannot-use-baseline-label",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ],
+          "cap": [
+            1,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "id": "iterations-resource-bound",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 257,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative-deduction",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [
+          {
+            "id": "p",
+            "target": "did:example:C",
+            "amount": [
+              -1,
+              1
+            ]
+          }
+        ],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "duplicate-vertex",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C",
+          "did:example:A"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-candidate",
+      "input": {
+        "profile": "sitla-did-pagerank-reference/1",
+        "vertices": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C"
+        ],
+        "candidates": [
+          "did:example:A",
+          "did:example:B",
+          "did:example:C",
+          "did:example:missing"
+        ],
+        "anchors": {
+          "did:example:A": [
+            1,
+            1
+          ]
+        },
+        "references": [
+          [
+            "did:example:A",
+            "did:example:B"
+          ]
+        ],
+        "evaluations": [
+          [
+            "did:example:A",
+            "did:example:C",
+            1
+          ],
+          [
+            "did:example:B",
+            "did:example:C",
+            -1
+          ]
+        ],
+        "penalties": [],
+        "parameters": {
+          "alpha": [
+            1,
+            2
+          ],
+          "lambda": [
+            1,
+            1
+          ],
+          "K": [
+            100,
+            1
+          ],
+          "iterations": 4,
+          "quantum": [
+            1,
+            1000
+          ]
+        }
+      }
+    }
+  ]
+}

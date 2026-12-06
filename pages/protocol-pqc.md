@@ -1,6 +1,6 @@
 # Post-Quantum Cryptographic Boundary
 
-**SITLA Protocol v0.20 — current breaking draft profile `SITLA-pqc/1`**\
+**SITLA Protocol v0.21 — current breaking draft profile `SITLA-pqc/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 This profile replaces the current native identity, evidence and whole-VC cryptographic contract. It does not change old signed bytes or claim that the network, payment provider, browser or device is entirely post-quantum secure. Existing `wire-v1`, history-v2 and Ed25519 VC fixtures are frozen historical verification material, not admission formats for new online records. No deployed-user migration or legacy fallback is provided for this empty-user cutover.

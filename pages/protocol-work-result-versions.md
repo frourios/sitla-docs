@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Versioned Work Results and Purchase Evidence
 
-**Specification revision: 0.20. Reference application behavior. Draft.**
+**Specification revision: 0.21. Reference application behavior. Draft.**
 
 ## 1. Separate work versions from purchase decisions
 
@@ -76,3 +76,8 @@ CC0 pin release removes only the caller's pin; other pins can keep the shared or
 For authorization-first purchases with a missing role, there is no adopted declaration for that role yet. Reissuance does not satisfy it with a newer schema and does not erase any already-adopted peer. Submit the missing author-signed original with explicit `purchaseId` under the start-time frozen schema. Until both compatible roles are fixed, capture/remittance remain blocked. Once fixed, the same revocation/ordinary-deletion rules above apply.
 
 Legal suppression that actually makes a retained financial original unavailable, original corruption/storage failure, and permanent suppression of a required schema are separate conditions. Never silently replace the evidence or validation version. Unavailable original evidence pauses processing for reconciliation; it does not by itself prove a permanent schema stop or authorize automatic refund. Permanent schema suppression follows the documented schema-stop recovery policy. Ordinary work updates/revocation/pin operations cannot be used to trigger that recovery path or bypass a legal stop.
+
+
+## Revocation is not a payment instruction
+
+Agents MUST show the reviewed notice before revocation: revoking or deleting an adopted WorkResult does not stop payment or cause a refund. Use cancellation, dispute or refund workflows. The purchase retains its original adopted evidence independently of later work-head updates.

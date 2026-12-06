@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Frozen Payment Schema Contracts
 
-**Specification revision: 0.20. Profiles: `sitla-payment-schema-lock/1`, `sitla-payment-validation/1`, `sitla-payment-schema-recovery/1`. Draft.**
+**Specification revision: 0.21. Profiles: `sitla-payment-schema-lock/2`, `sitla-payment-validation/2`, `sitla-payment-schema-recovery/1`. Draft.**
 
 ## 1. Freeze before accepting the procedure
 
@@ -17,8 +17,8 @@ Only subsequent processing of an already-created purchase may use retained versi
 
 The snapshot records:
 
-- Exact schema VC type/procedure, SHA3-512 content hash, canonical original URL and W3C SHA-384 SRI reference. It does not embed copies of schema definitions.
-- `validationProfile: sitla-payment-validation/1`, `schemaValidationProfile: sitla-upload-schema/1`, `systemSchemaProfile: sitla-system-credential-schemas/1` and `engineProfile: cfworker-json-schema/4.1.7`.
+- Exact schema VC type/procedure, secured-wrapper SHA3-512 content hash, portable definition URN and SHA-384 SRI reference. Retrieval URLs are unsigned hints and are excluded from the frozen binding. It does not embed copies of schema definitions.
+- `validationProfile: sitla-payment-validation/2`, `schemaValidationProfile: sitla-upload-schema/2`, `systemSchemaProfile: sitla-system-credential-schemas/2` and `semanticsProfile: sitla-json-schema/2`.
 - `resultProfile: sitla-work-result/2` and the applicable state profile: `sitla-conditional-payment/3` or `sitla-work-payment/1`.
 - The agreed `sitla-payment-schema-recovery/1` terms: expire unpaid Checkout, cancel uncaptured authorization, refund the full original-method gross amount when captured but unremitted, and require manual reconciliation for remitted or uncertain transfers. No second collection from the buyer is authorized by recovery.
 
@@ -28,7 +28,7 @@ Money, parties, result licensing, result/performance digests, hold deadlines and
 
 Dedicated transaction pins retain every referenced schema independently of ordinary user/dependency pins and current operator catalog entries. The operator or a participant closing an account does not release these pins. They remain associated with the financial evidence retention lifecycle, including completed contracts; this is not a deletion of legitimately held evidence or a promise that legal removal cannot apply.
 
-The reference Worker retains the bounded Draft 2020-12 validator in `schema-definition-v1.ts`, separately from the current-admission facade, with 16 KiB definitions, depth 16, 128 schema nodes and a 1,000,000-access work budget. The schema engine dependency is pinned to 4.1.7. WorkResult/2 structural rules are retained separately in `work-result-v2.ts`, including the v1 JPY floor and bindings. New incompatible validators/state rules require new profiles and retained dispatch handlers, not changes to the interpretation of these identifiers. An unavailable/unsupported profile pauses execution; it is never treated as the newest supported profile.
+The reference Worker retains the bounded Draft 2020-12 validator in `schema-definition-v2.ts`, separately from the current-admission facade, with 16 KiB definitions, depth 16, 128 schema nodes and a 1,000,000-access work budget. The [bounded semantics](protocol-schema-semantics.md) is normative; no JavaScript package version is contractual. WorkResult/2 structural rules are retained separately in `work-result-v2.ts`, including the v1 JPY floor and bindings. New incompatible validators/state rules require new profiles and retained dispatch handlers, not changes to the interpretation of these identifiers. An unavailable/unsupported profile pauses execution; it is never treated as the newest supported profile.
 
 Referenced originals are loaded by their fixed hashes, checked against the persisted operator registry, authenticated with their retained issuer authority and checked against the exact SRI pin and fixed bootstrap. The latest schema generator is not used as a substitute. A newer operator root can issue later service records against an older retained schema when its unchanged structural contract permits it; this does not automatically establish institutional trust in the new root.
 
@@ -89,3 +89,8 @@ Apply `0019_payment_schema_locks.sql` and `0020_payment_schema_recovery_audit.sq
 ## 7. Revocation of adopted work evidence
 
 Reissuing a work declaration, revoking an already-adopted WorkResult or deleting its ordinary custody/shared-hosting copy does not change purchase evidence or stop completion by itself. The purchase retains its original/hash/validation contract and does not reselect work heads or demand a current-unrevoked hosting row. This preserves the adoption decision without asserting present-day validity. For authorization-first purchases with missing evidence, explicit purchase-scoped submission must still use the start-time schema before capture. Legal loss of an actual retained original and required-schema suppression remain stop/reconciliation conditions. See [the evidence lifecycle and exceptions](protocol-work-result-versions.md#5-revocation-and-ordinary-deletion-after-adoption).
+
+
+## System-schema suppression boundary
+
+Only privileged legal-order suppression can stop operator-generated system schemas. Ordinary issuer-request, account revocation and catalog updates cannot trigger this recovery path. The portable definition tombstone prevents another wrapper or a regenerated catalog entry from bypassing the stop. This zero-user `/2` cutover does not reinterpret persisted `/1` snapshots; unsupported snapshots pause pending explicit offline reconciliation.

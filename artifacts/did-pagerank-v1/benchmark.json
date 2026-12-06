@@ -1,0 +1,16 @@
+{
+  "scope": "One unsigned synthetic arithmetic run; no VC/provider verification",
+  "seed": 20,
+  "vertices": 300,
+  "references": 1145,
+  "evaluations": 300,
+  "iterations": 64,
+  "inputSha3_512": "66e9bdb1491d9be376263bdaa64b0190cc10149581c242d160e94cd2ae7fda7bc89edeb191903510f9559ac5a12a2fd41375fdeee5420249af443ca0dfcbab8f",
+  "calculatorSha3_512": "209acd5e9157e4c702cb99c22fe64e1950bf9ccea00046d55cb9fd6f3adc1f42c7efd21c23b97769cc33a2f3c9444864f80b43c3b5cab3c728a5201e0ae3fbf6",
+  "benchmarkScriptSha3_512": "e9c0e9a99614797c71a77ff973446a71e2d50ca88e4c6c0c6b47e8c570bf4252186fa6afa3bc261d85d409f75d0262c51eb712c4326fd445a8b26d89493bff37",
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "architecture": "x86_64",
+  "elapsedSeconds": 0.1907069400185719,
+  "maxPublishedFractionBits": 1091
+}

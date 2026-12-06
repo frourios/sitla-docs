@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # DID PageRank Reference Calculation
 
-**Documentation revision: 0.20. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
+**Documentation revision: 0.21. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
 
 *A verifier computes a score for a particular proposition under an explicit policy. SITLA does not assign a universal score to a person or DID.*
 
@@ -11,7 +11,7 @@ This reference describes a PageRank-derived calculation for propositions evaluat
 
 The calculation separates nonnegative **evaluator influence** from a signed **proposition score**. A DID with no accepted evaluations starts at score zero. Negative evaluations and separately authorized penalties can make its score negative. A score is an aggregate of selected assertions, not a probability that the proposition is true, proof of citizenship, or a measurement of objective human worth.
 
-This is an optional, off-server reference calculation. It adds no Core conformance requirement, mandatory operator service, MCP tool, globally authoritative ranking, new securing format or automatic payment instruction. Existing signed originals keep their original meaning. The candidate identifier names this document's calculation rules, not a deployed capability or a standardized DID method. No executable reference implementation, signed scoring vectors, independent reproduction or live event is claimed by this addition.
+This is an optional, off-server reference calculation. It adds no Core conformance requirement, mandatory operator service, MCP tool, globally authoritative ranking, new securing format or automatic payment instruction. Existing signed originals keep their original meaning. The candidate identifier names this document's calculation rules, not a deployed capability or a standardized DID method. A bounded Python `Fraction` calculator and unsigned normalized-graph vectors are published in [the arithmetic package](../artifacts/did-pagerank-v1/README.md). They verify arithmetic only, not VC admission, payment/provider truth, timestamp completeness, signed interoperability or successful live contests. The separately named experimental capped variant is defined in section 13; it MUST NOT be labeled as the baseline `/1` calculation.
 
 The requirements below apply only to a calculator claiming this candidate profile. A verifier may choose another algorithm or extend this one, but MUST identify the changed rules and MUST NOT label incompatible results as this unchanged calculation. Existing [online admission](protocol-online.md), [signed license policy](protocol-online.md#41-signed-license-and-recipient-metadata), [DID history](protocol-did-history.md) and issuer-acceptance boundaries still apply.
 
@@ -23,11 +23,13 @@ The requirements below apply only to a calculator claiming this candidate profil
 | --- | --- |
 | Proposition | An absolute URI, revision or content digest, and a human-readable statement of the evaluated quality and scope |
 | Verifier | Calculator DID and the authority/policy under which it publishes results |
-| Policy | Accepted assertion types and issuers; input adapters; influence anchors; all parameters; conflict, status, time and penalty rules |
+| Policy | Accepted assertion types and issuers; versioned input adapters; verifier-local influence-source allocation and governance; all parameters; conflict/status/time/penalty rules; explicit time-decay choice including none |
 | Snapshot | Exact input manifest, raw-original digests, authority/status evidence and evaluation cutoff |
 | Numerics | Iteration count, output quantum, rounding and tie rules |
 
 Two calculations are directly reproducible only when these inputs match. Different verifiers can publish different results for the same DID and proposition. Different propositions MUST NOT silently share negative evaluations, influence or penalties. Cross-proposition use requires a declared adapter and a separately identified policy.
+
+The anchor vector is a calculator/event input, not a Core DID/VC class or SITLA-wide privileged identity. Core has no global anchor registry or operator-issued social authority. Multiple DIDs per person are legitimate for resilience and selective disclosure of whole credentials; graph structure, accounts and payment relationships cannot identify or forbid common control in this reference.
 
 The policy MUST distinguish evaluator-reference assertions from proposition evaluations. "I regard this person as a useful judge of this proposition" and "I regard this person as satisfying this proposition" are different statements. A contest MAY explicitly map positive recognition to both roles. Such a mapping is a disclosed assumption, not an implication of a generic endorsement VC. Negative evaluations never become evaluator-reference edges in this candidate profile.
 
@@ -43,6 +45,8 @@ An input adapter maps accepted originals to one of these roles:
 | Positive evaluation | Issuer DID `i` positively evaluates subject DID `j` for this proposition |
 | Negative evaluation | Issuer DID `i` negatively evaluates subject DID `j` for this proposition |
 | Penalty evidence | A policy-authorized determination, rule identifier, affected DID and nonnegative deduction |
+
+The [contest and input-adapter guide](protocol-did-pagerank-events.md) defines concrete free-assertion and settled-work projection choices, source-allocation governance and economic assumptions. Financial references are not automatic positive proposition evaluations.
 
 Reasons and evidence references MAY accompany an assertion. This reference does not interpret free text, infer sentiment, judge cultural identity or add points for the quality of a reason. A policy that uses those contents introduces a separate evaluation method. Arbitrary third-party assertions cannot authorize a penalty merely by naming themselves penalty records.
 
@@ -174,11 +178,11 @@ The calculator MAY sign a complete result VC whose issuer is the calculator and 
 
 For public contests, admit and redistribute only originals whose signed policies permit publication; a CC0-only policy is a suitable explicit choice. Private calculations remain subject to the original access/license restrictions and MUST disclose when independent public reproduction is unavailable. Public DID documents keep their existing CC0/no-allowlist contract. Publishing scores does not automatically authorize publishing restricted source credentials.
 
-Originals, issuer authority and snapshot evidence MUST be retained for the advertised verification period. Generic upload availability can end when an uploader closes its account; a calculator cannot depend on an upload URL remaining live forever. A signed dataset proves the publisher committed to that dataset, not that it contains every eligible original. Publish the submission/completeness rule, receipt process and correction window separately.
+Originals, issuer authority and snapshot evidence MUST be retained for the advertised verification period. Shared hash-original availability depends on surviving user/dependency/operator pins and legal availability; an uploader closing its account does not erase other valid pins. A calculator still cannot assume an upload URL will remain available for its verification period. A signed dataset proves the publisher committed to that dataset, not that it contains every eligible original. Publish the submission/completeness rule, receipt process and correction window separately.
 
 ## 10. Event operation can be independent of live scoring
 
-An event MAY accept ordinary signed VCs, let services calculate provisional scores, and collect final evidence after activity ends. Distinguish the activity cutoff, issuer-selection commitment cutoff, evidence deadline, challenge window and final ranking. If late selection is permitted, disclose that choice as part of the game. A pre-cutoff commitment can prevent later selection changes only for the exact committed bytes.
+An event MAY accept ordinary signed VCs, let services calculate provisional scores, and collect final evidence after activity ends. For an event claiming this reference’s contest procedure, its precommitted policy MUST distinguish the activity cutoff, issuer-selection commitment cutoff, evidence deadline, provisional dataset/result publication, challenge window and final ranking. Publish the challenge scope, decision authority and preannounced pause/cancellation conditions. A challenge does not authorize disqualifying an otherwise permitted strategy or changing weights retroactively. A non-event private calculation need not run a prize-event challenge process. If late selection is permitted, disclose that choice as part of the game. A pre-cutoff commitment can prevent later selection changes only for the exact committed bytes.
 
 OpenTimestamps or another declared timestamp adapter can attest that committed bytes existed before an accepted anchor. It does not prove delivery, public availability, issuer independence, collection completeness or truthful claims. Preserve completed proofs and define anchoring/finality rules; a pending calendar response is not a finalized Bitcoin attestation. Proofs are detached from the complete signed VC, avoiding a self-referential commitment to an object containing its own proof. Timestamp evidence does not replace issuer-key authority or credential status evidence.
 
@@ -196,11 +200,50 @@ Negative evaluations permit coordinated harm as well as criticism. Deductions in
 
 Scores remain specific to the proposition, verifier, population, policy and time. Even with a fixed scale, changes in reference choices and population relationships change the measured context. Do not interpret a score as a calibrated probability, universal social rank, actuarial risk or a ready-made basis for public-service eligibility. Such uses require their own outcome validation, governance, corrections and decision rules. The reference does not certify them.
 
+### 11.1 What the cycle bound actually bounds
+
+Let `G` be a set with no anchor allocation. Holding the outside inflow fixed, define `q = alpha * sum_(i outside G) a[i] * sum_(j in G) T[i,j]`. At the fixed point its total evaluator mass `m = sum_(j in G) a[j]` satisfies `m <= q + alpha*m`, hence `m <= q/(1-alpha)`. With no internal forwarding, the same fixed inflow gives `m=q`; a closed internal cycle attains the upper bound. This is a bound on aggregate evaluator mass under a fixed boundary condition, not a bound on each target's score ratio, rank movement, number of winners or changes to outside influence. New external references or feedback to outside evaluators change `q`.
+
+With anchor `A`, `b[A]=1`, `alpha=1/2`, and `A -> X`, the dangling `X` has mass `1/4`. Add an unanchored `Y` and `X -> Y -> X`: the limiting values are `a[X]=1/3`, `a[Y]=1/6`, and their total is `1/2`, twice `1/4`. At iteration `k>=2` the total is `1/2 - 2^(-k)`, strictly below that limit. A closed component with 50 helper DIDs has the same aggregate bound. If all component evaluators positively evaluate a distinct target `Z`, its incoming positive mass can likewise rise from `1/4` toward `1/2`. Thus paid/free cycling after a real entry **can** improve a controlled target's score, despite remaining bounded. Repeated transactions on unchanged DID pairs add no edge under section 3.
+
+Without any anchor-reachable reference path, a component's evaluator mass remains exactly zero. This does not prevent its DIDs receiving scores from outsiders. It also does not establish one-person-one-DID or justify treating tightly connected communities as fraud.
+
+| `alpha` | Maximum fixed-inflow retention factor `1/(1-alpha)` |
+| --- | --- |
+| `1/4` | `4/3` |
+| `1/2` | `2` |
+| `3/4` | `4` |
+
+Reducing `alpha` reduces cycle retention but also attenuates long reference paths. Neither low `alpha` nor many participants guarantees a desirable award outcome. Negotiated references, concentrated anchors and threshold/tie rules must be stress-tested under the event's allowed strategies.
+
 ## 12. Evaluation required before an implementation claim
 
 A future implementation should publish its source revision, parser/projection rules, resource bounds and independently reproducible positive and negative examples. Required cases include: zero observations; anchors without evaluations; a negative-only target; balanced positive/negative evidence; duplicate originals; self-edges; conflicting signs/manifests; missing selected members; an unanchored cycle; entry of a real outside reference; root/status changes; repeated penalty evidence; numeric boundary ties; and reordered inputs. Verify the finite-iteration arithmetic separately from signature, authority, admission and dataset-completeness checks.
 
-Evaluate coordinated attacks, legitimate isolated communities, anchor sensitivity, top-K occupation and participant retention separately. A smaller manipulable total influence budget is not proof of fair prize allocation. The present specification supplies definitions and the arithmetic example above; it does not claim that these implementation or empirical checks have already been completed.
+Evaluate coordinated attacks, legitimate isolated communities, anchor sensitivity, top-K occupation and participant retention separately. A smaller manipulable total influence budget is not proof of fair prize allocation. The arithmetic package tests hand-derived values, conflicts, duplicate/self-edge removal, quantized ties, source-unreachable cycles and finite cycle amplification, plus the separately named cap. Manifest/signature/status/time/payment projection and empirical incentive checks are separate work. A single Python implementation is not independent cross-language reproduction, a benchmark on one host is not a capacity guarantee, and unsigned examples are not signed conformance evidence.
+
+## 13. Optional capped evaluator profile
+
+A calculator choosing `sitla-did-pagerank-capped/1` uses the same admission, combined evaluation budget, scoring, finite iteration and quantization as above, but MUST declare an exact rational `0 < cap <= 1` and replace only the influence update with:
+
+```text
+a^(0) = 0
+a^(k+1)[j] = min(cap, (1-alpha)*b[j] + alpha*sum_i T[i,j]*a^(k)[i])
+```
+
+Clip every DID, including anchors, after each complete update; discard overflow and never redistribute or renormalize it. This is not clipping the final display score. Coordinatewise clipping is nonexpansive in L1, so the update is still an `alpha` contraction with a unique fixed point, total mass at most one, and the same `alpha^k` error bound from zero. Every evaluator's propagated and scoring mass is at most `cap`. A cap can suppress intended source allocations substantially; disclose that tradeoff.
+
+Holding references, anchors and every other evaluator's judgments fixed, changing one DID's evaluation row changes a target's score by at most `K*(1+lambda)*cap`. This conditional direct-vote bound does not cover changing reference edges or all DIDs controlled by one person. For `m` changed DID rows the bound is at most `K*(1+lambda)*min(m*cap,1)` with the same fixed influence vector. Splitting control over more DIDs, recruiting intermediaries or replacing reference edges remains possible. A cap is not an enforced cap per natural person. Policy comparisons MUST label baseline and capped results separately.
+
+## 14. Negative weight, time and presentation policy
+
+The default `lambda=1` is not a recommendation for every contest. For example, `lambda=1/4` and `K=100` makes a sole negative evaluation from influence `1/4` contribute `-25/4`, instead of `-25`. Both signs still consume one combined outgoing budget. Even small negative weight can change close prizes, and reason text or requiring a reason VC is not proof against paid/generated spam. A policy may require a digest-bound, licensed reason/evidence VC for negative admission; check its signature/presence before projection, but do not secretly score its prose. Content-based adjudication is a separately identified method.
+
+The snapshot policy MUST explicitly choose no time decay or define the time basis, cutoff, eligibility window/decay function, unknown/backdated-time handling and exact encoding. Signed `validFrom` alone is not proof of external age. A binary window (for example, independently evidenced records within 180 days) preserves this baseline's equal-edge arithmetic. Fractional edge/time weights or exponential decay change that arithmetic and require a separately specified profile; do not multiply weights silently under `/1`. Historical activity may determine eligibility or the fixed `b` allocations under a declared policy, without adding per-VC vote weight. Evidence of a long-lived DID does not prove an independent person and can be farmed in advance.
+
+Keep signed `S` ticks as the authoritative result. Optional display fields include competition rank (one plus the number with strictly greater score ticks), tie group, `P/N/C/D`, and shortest directed evaluator-reference distance from a DID with positive `b`. Distance is a graph diagnostic, not a person's social distance; a highly scored target may have no reference path, and `alpha=0` or a short iteration horizon may give zero influence despite a finite graph distance. Do not introduce live percentile renormalization or infer an unmeasured typical score such as `0.001`.
+
+Report vertex/candidate/positive-influence counts, total influence, maximum influence and the top-mass shares. For nonzero total influence define diagnostic shares `s_i=a[i]/sum(a)`, concentration `HHI=sum(s_i^2)` and `effectiveEvaluatorDIDs=1/HHI`. These diagnostics never feed back into the normative arithmetic. They count weighted DIDs, not independent people; ten thousand unreachable DIDs need not increase effective evaluator diversity at all. Publish source/cap sensitivity alongside, not instead of, the official fixed-policy result.
 
 ## References
 

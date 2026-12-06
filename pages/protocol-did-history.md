@@ -1,6 +1,6 @@
 # Portable DID Document History
 
-*SITLA Protocol v0.20 — `sitla-did-history/3`*\
+*SITLA Protocol v0.21 — `sitla-did-history/3`*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 
@@ -178,3 +178,8 @@ The [size measurements](../artifacts/did-history-v3/size-measurements.json) were
 | Root transitions, retaining the initial authorization and each successor continuity authorization | 6 transitions: 172,826 bytes | 7 transitions: 198,777 bytes |
 
 The initial document is 17,247 bytes. Replacement records add roughly 8,174–8,175 bytes; a subsequent root transition plus its complete successor series adds roughly 25,951 bytes. Longer strings, additional keys/series, commitments and JSON serialization increase size; the 128-record/16-transition count ceilings do not override the byte bound. The 256 KiB issuer-authority envelope and 512 KiB HTTP budget do not expand the 192 KiB document budget. No checkpoint/truncation scheme is implied. Present only the valid scoped subset needed for the verifier; a required chain cannot be dropped to meet the limit.
+
+
+## Retained-base presentations
+
+A verifier may accept authenticated retained-base suffixes instead of demanding the genesis prefix on every request. See [deltas and checkpoints](protocol-did-checkpoints.md). Full cold presentations remain bounded; checkpoint trust is a verifier decision, not a cryptographic shortcut or a global issuer allowlist.

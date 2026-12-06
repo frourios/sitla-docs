@@ -41,6 +41,14 @@ jobs:
       - name: Verify core, profiles, payments and job requests with independent Python
         run: npm run test:python
 
+      - name: Verify bounded schema semantics and signed portable evidence independently
+        run: |
+          npm run test:schema-semantics
+          npm run test:portable-evidence
+
+      - name: Verify experimental graph arithmetic (not signature or provider conformance)
+        run: npm run test:pagerank
+
   formal:
     name: TLA+ safety, liveness and counterexamples
     runs-on: ubuntu-latest

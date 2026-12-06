@@ -7,7 +7,11 @@
     "test": "node --test tests/*.test.ts",
     "test:python": "python3 tests/verify_vectors.py",
     "test:mutation": "node tests/mutations.ts",
-    "test:formal": "python3 formal/check.py"
+    "test:formal": "python3 formal/check.py",
+    "test:pagerank": "python3 tests/verify_did_pagerank.py",
+    "benchmark:pagerank": "python3 tests/benchmark_did_pagerank.py",
+    "test:schema-semantics": "python3 tests/verify_schema_semantics.py",
+    "test:portable-evidence": "python3 tests/verify_portable_evidence.py"
   },
   "devDependencies": {
     "@secretlint/secretlint-rule-preset-recommend": "^13.0.7",

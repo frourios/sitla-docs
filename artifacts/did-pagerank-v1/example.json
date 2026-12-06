@@ -1,0 +1,57 @@
+{
+  "profile": "sitla-did-pagerank-reference/1",
+  "vertices": [
+    "did:example:A",
+    "did:example:B",
+    "did:example:C"
+  ],
+  "candidates": [
+    "did:example:A",
+    "did:example:B",
+    "did:example:C"
+  ],
+  "anchors": {
+    "did:example:A": [
+      1,
+      1
+    ]
+  },
+  "references": [
+    [
+      "did:example:A",
+      "did:example:B"
+    ]
+  ],
+  "evaluations": [
+    [
+      "did:example:A",
+      "did:example:C",
+      1
+    ],
+    [
+      "did:example:B",
+      "did:example:C",
+      -1
+    ]
+  ],
+  "penalties": [],
+  "parameters": {
+    "alpha": [
+      1,
+      2
+    ],
+    "lambda": [
+      1,
+      1
+    ],
+    "K": [
+      100,
+      1
+    ],
+    "iterations": 4,
+    "quantum": [
+      1,
+      1000
+    ]
+  }
+}
