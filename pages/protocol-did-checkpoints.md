@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Retained DID History and Checkpoints
 
-**Revision 0.21. Profiles: `sitla-did-history-delta/1`, `sitla-did-checkpoint/1`, `sitla-did-checkpoint-presentation/1`. Draft.**
+**Revision 0.22. Profiles: `sitla-did-history-delta/1`, `sitla-did-checkpoint/1`, `sitla-did-checkpoint-presentation/1`. Draft.**
 
 ## 1. Retained bases
 

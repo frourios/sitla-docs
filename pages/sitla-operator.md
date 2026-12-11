@@ -90,7 +90,7 @@ The provider adapter defines connection eligibility and the next steps before pa
 
 ## Public request specification status
 
-The v0.21 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
+The v0.22 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
 
 
 ## Cloudflare storage mapping for public requests

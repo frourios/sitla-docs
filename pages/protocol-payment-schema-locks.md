@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Frozen Payment Schema Contracts
 
-**Specification revision: 0.21. Profiles: `sitla-payment-schema-lock/2`, `sitla-payment-validation/2`, `sitla-payment-schema-recovery/1`. Draft.**
+**Specification revision: 0.22. Profiles: `sitla-payment-schema-lock/2`, `sitla-payment-validation/2`, `sitla-payment-schema-recovery/1`. Draft.**
 
 ## 1. Freeze before accepting the procedure
 

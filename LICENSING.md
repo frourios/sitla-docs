@@ -1,9 +1,13 @@
 # Documentation licensing
 
-The copyright and related rights controlled by Frourio, Inc. in the following specifications, including their embedded examples and original data definitions, are dedicated to the public under **CC0-1.0**:
+The copyright and related rights controlled by Frourio, Inc. in the following specifications and informational virtual-personhood documents, including their embedded examples and original data definitions, are dedicated to the public under **CC0-1.0**:
 
 - `pages/protocol-schema-semantics.md`, `pages/protocol-did-checkpoints.md`
 - `artifacts/schema-semantics-v2/**`, `artifacts/portable-state-v1/**`
+- `pages/virtual-personhood-vision.md`
+- `pages/virtual-personhood-roadmap.md`
+- `pages/virtual-personhood-operations.md`
+- `pages/virtual-personhood-legal-design.md`
 - `CURRENT.md`
 - `pages/protocol.md`
 - `pages/protocol-online.md`
@@ -49,7 +53,7 @@ The copyright and related rights controlled by Frourio, Inc. in the following sp
 - `pages/protocol-marketplace.md`
 - `formal/README.md`
 
-See [the complete CC0 text](LICENSE-CC0-1.0.txt) and [the canonical legal code](https://creativecommons.org/publicdomain/zero/1.0/). The same scope applies to faithful generated HTML/Markdown copies of these texts; website chrome and logos are separate. Attribution, permission, registration and payment to SITLA are not conditions for reuse of these specifications, including commercial implementation and modified versions. The current specification is v0.21; CC0 does not turn a modified profile into a compatible implementation.
+See [the complete CC0 text](LICENSE-CC0-1.0.txt) and [the canonical legal code](https://creativecommons.org/publicdomain/zero/1.0/). The same scope applies to faithful generated HTML/Markdown copies of these texts; website chrome and logos are separate. Attribution, permission, registration and payment to SITLA are not conditions for reuse of these specifications, including commercial implementation and modified versions. The current specification is v0.22; CC0 does not turn a modified profile into a compatible implementation.
 
 This dedication does not relicense existing application software, documentation tooling, terms/privacy policies, `pages/business-model.md`, `pages/sitla-operator.md`, logos or other brand assets. Those materials retain their existing applicable terms. Referenced or quoted third-party standards, papers, proof packages and other external works retain their owners’ terms. CC0 does not waive or license trademarks or patents and does not imply certification, endorsement or a security warranty. This scope notice does not add conditions to CC0.
 

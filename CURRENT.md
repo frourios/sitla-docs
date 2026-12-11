@@ -1,4 +1,4 @@
-# Current profiles (documentation v0.21)
+# Current profiles (documentation v0.22)
 
 This is the entry point for new implementations. Directory version numbers are local to each artifact family, not the documentation release number.
 

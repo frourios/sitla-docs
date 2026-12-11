@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Versioned Work Results and Purchase Evidence
 
-**Specification revision: 0.21. Reference application behavior. Draft.**
+**Specification revision: 0.22. Reference application behavior. Draft.**
 
 ## 1. Separate work versions from purchase decisions
 

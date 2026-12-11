@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Online MCP Credential Circulation
 
-**Specification revision: 0.21. Application profile: `SITLA-online/2`. Whole-credential circulation: `SITLA-vc-jwt/2`. Draft.**
+**Specification revision: 0.22. Application profile: `SITLA-online/2`. Whole-credential circulation: `SITLA-vc-jwt/2`. Draft.**
 
 *Standard MCP and OAuth carry credential operations; credentials do not replace the transport or the authorization server.*
 

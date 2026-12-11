@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Required System Credential Schemas
 
-**Revision 0.21. Profile: `sitla-system-credential-schemas/2`. Draft.**
+**Revision 0.22. Profile: `sitla-system-credential-schemas/2`. Draft.**
 
 ## 1. Portable required references
 
