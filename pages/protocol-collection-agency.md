@@ -1,6 +1,6 @@
 # Collection Agency
 
-**SITLA Protocol v0.22 — service profile `sitla-collection-agency/1`**
+**SITLA Protocol v0.23 — service profile `sitla-collection-agency/1`**
 
 ## 1. Common rule
 

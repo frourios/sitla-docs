@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Online MCP Credential Circulation
 
-**Specification revision: 0.22. Application profile: `SITLA-online/2`. Whole-credential circulation: `SITLA-vc-jwt/2`. Draft.**
+**Specification revision: 0.23. Application profile: `SITLA-online/2`. Whole-credential circulation: `SITLA-vc-jwt/2`. Draft.**
 
 *Standard MCP and OAuth carry credential operations; credentials do not replace the transport or the authorization server.*
 
-Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/3, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
+Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/4, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
 
 ## 1. Boundaries and supported standards
 
@@ -40,7 +40,7 @@ Every mutation uses `prepare_operation`, review and `execute_operation`. Current
 
 `get_operator_identity` returns the operator DID, root descriptor, `application/did+json` document conforming to [Portable DID Document History](protocol-did-history.md), issuance authorization and retained history. Adoption requires the new `history` member and public CC0 license without an old-document fallback. Separate authorization/rotation evidence and frozen root-projection fixtures alone do not establish conformance to that document contract. The root document is JSON, not JSON-LD processing. The independently verifiable root authorizes a ML-DSA-65 issuance key for `credential-issuance`. Consumers MUST pin or independently accept the initial operator root and relevant policy. Merely fetching a DID over MCP is not endorsement.
 
-Operational rotation retains original keys and authorizations. Root rotation publishes an `OperatorContinuity` credential containing a domain-bound `sitla-operator/3` `OperatorRootTransition` signed by **both** predecessor and successor ML-DSA roots with native context `SITLA/continuity/3`. Verify both descriptors, both proofs and the successor-authorization digest. External verifiers choose whether to accept the transition. Original credentials retain their original issuer; history does not re-sign them as the new issuer. Rotation is a privileged infrastructure operation, not an account MCP permission.
+Operational rotation retains original keys and authorizations. Root rotation publishes an `OperatorContinuity` credential containing a domain-bound `sitla-operator/3` `OperatorRootTransition` signed by **both** predecessor and successor ML-DSA roots with native context `SITLA/continuity/4`. Verify both descriptors, both proofs and the successor-authorization digest. External verifiers choose whether to accept the transition. Original credentials retain their original issuer; history does not re-sign them as the new issuer. Rotation is a privileged infrastructure operation, not an account MCP permission.
 
 The reference operator holds its own root and operational secrets in protected Durable Object storage. This is not an HSM claim. Ordinary credentials, responses, transport and payments are not post-quantum signatures because their root is post-quantum.
 

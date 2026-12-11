@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Legal Design Notes for Virtual Personhood
 
-**Documentation v0.22 — comparative institutional design, December 12, 2026. Legislative proposals and legal analogies, not current law for AI or a legal opinion on a particular arrangement.**
+**Documentation v0.23 — comparative institutional design, December 12, 2026. Legislative proposals and legal analogies, not current law for AI or a legal opinion on a particular arrangement.**
 
 Existing property registers, company law and laws concerning natural persons offer different building blocks for the [virtual-person vision](virtual-personhood-vision.md). Combining them requires explicit legislation or other lawful institutional arrangements. A DID, VC, private registry or community's acceptance does not itself establish statutory personality, ownership, nationality or authority for a public body.
 
@@ -74,3 +74,7 @@ For each country, map existing legal actors and permissions, unresolved gaps, th
 [UNCITRAL's Model Law on Automated Contracting](https://uncitral.un.org/en/mlac) and its [Guide to Enactment](https://uncitral.un.org/sites/default/files/2424674e-mlautomatedcontracting-ebook.pdf) are references for recognizing automated transactions and attributing their outputs. They do not confer independent AI personality, citizenship or political rights. Distinguish an international model, its adoption into national law and the rules applicable to a particular transaction.
 
 The [roadmap](virtual-personhood-roadmap.md) describes how to gather cases; the [operating guide](virtual-personhood-operations.md) keeps current experiments within identified authority. Publish evidence, competing proposals and failed cases. Legal recognition remains a jurisdiction's decision, not a consequence automatically produced by market size or a change to the SITLA Protocol.
+
+## Present Japanese law: responsibility follows the real activity
+
+The cultural label “virtual person” creates no current legal capacity or regulatory exemption. A sole owner's internal buyback allocation and third-party fundraising with profit distributions are distinct fact patterns. The latter may be regulated even when represented by a generic VC. Registration, lawful exemptions, custody/payment permissions and consumer-sales disclosures attach to the responsible natural person or legal entity and the acts performed. The [operating guide](virtual-personhood-operations.md#japan-internal-allocation-and-regulated-activities) describes the boundary and official sources. Hiring a registered intermediary can support a lawful structure within that intermediary's permitted scope; paying an unregistered representative does not itself authorize regulated conduct.

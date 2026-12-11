@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Conditional Payment Instructions
 
-**SITLA Protocol v0.22 — optional profile `sitla-conditional-payment/3`**
+**SITLA Protocol v0.23 — optional profile `sitla-conditional-payment/3`**
 
 ## 1. Purpose and scope
 

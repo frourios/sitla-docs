@@ -11,7 +11,7 @@
     "test:pagerank": "python3 tests/verify_did_pagerank.py",
     "benchmark:pagerank": "python3 tests/benchmark_did_pagerank.py",
     "test:schema-semantics": "python3 tests/verify_schema_semantics.py",
-    "test:portable-evidence": "python3 tests/verify_portable_evidence.py"
+    "test:portable-evidence": "python3 tests/verify_portable_evidence.py && python3 tests/verify_portable_evidence_v2.py"
   },
   "devDependencies": {
     "@secretlint/secretlint-rule-preset-recommend": "^13.0.7",

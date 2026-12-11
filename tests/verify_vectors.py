@@ -349,3 +349,7 @@ from verify_did_history_v3 import verify_vectors as verify_history_v3
 verify_history_v3()
 from verify_complete_vc_pqc import verify_vectors as verify_complete_vc_pqc
 verify_complete_vc_pqc()
+
+from verify_did_history_v4 import verify_vectors as verify_history_v4
+verify_history_v4()
+import verify_portable_evidence_v2

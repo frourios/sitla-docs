@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Content-Addressed Credential Hosting
 
-**Specification revision: 0.22. Draft.**
+**Specification revision: 0.23. Draft.**
 
 ## 1. Originals and identities
 

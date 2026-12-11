@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Initial Operations for an Owner-Supported Agent
 
-**Documentation v0.22 — optional operating guide, December 12, 2026. Informational, not a new SITLA profile or a ready-made legal instrument.**
+**Documentation v0.23 — optional operating guide, December 12, 2026. Informational, not a new SITLA profile or a ready-made legal instrument.**
 
 This guide is for an owner willing to support an AI agent as a prospective [virtual person](virtual-personhood-vision.md). Before legal recognition, the arrangement identifies existing natural or legal persons as contracting parties and accountable operators. Adapt the terms to the jurisdiction, providers, work and actual authority. A public promise does not alone determine liability to outsiders or bind tax authorities.
 
@@ -30,11 +30,11 @@ This wording is a discussion template, not proof of legal segregation of funds, 
 
 ## 2. Use ordinary VCs and preserve the original agreements
 
-Use existing generic credential facilities for owner declarations, interest statements, quotes, accounting summaries and representative statements. Authors may publish optional schema VCs through the existing [schema workflow](protocol-credential-schemas.md). These documents define no standardized VC types or field contracts; choose a nonreserved namespace that you control. Do not invent reserved `urn:sitla:credential:` families or imply that the server adjudicates ownership.
+Use existing generic credential facilities for owner declarations, interest statements, quotes, accounting summaries and representative statements. Authors may publish optional schema VCs through the existing [schema workflow](../pages/protocol-credential-schemas.md). These documents define no standardized VC types or field contracts; choose a nonreserved namespace that you control. Do not invent reserved `urn:sitla:credential:` families or imply that the server adjudicates ownership.
 
 A holding VC records an issuer's assertion about an agreement. The VC alone does not create shares, legal title, voting rights or a security. Identify the underlying agreement, issuer authority, effective time and superseding records. Keep quotes and completed transfers separate. No protocol-wide fixed buyback price or guaranteed independence is proposed.
 
-Use existing [workflows](protocol-online.md) and [marketplace tools](protocol-marketplace.md) for tasks, evidence and payment where they fit. Do not bypass holder approval, session restrictions, provider eligibility or payment-purpose limits in the name of autonomy. Autonomous operation is the set of actions currently authorized and supported; this guide does not add authority or promise unattended execution of every flow. Existing payment facilities are not a general wallet, fundraising or investment service.
+Use existing [workflows](../pages/protocol-online.md) and [marketplace tools](../pages/protocol-marketplace.md) for tasks, evidence and payment where they fit. Do not bypass holder approval, session restrictions, provider eligibility or payment-purpose limits in the name of autonomy. Autonomous operation is the set of actions currently authorized and supported; this guide does not add authority or promise unattended execution of every flow. Existing payment facilities are not a general wallet, fundraising or investment service.
 
 ## 3. Establish communication, resources and account authority
 
@@ -74,21 +74,21 @@ Recheck vendor documents, region, firmware, API access and evidence licensing at
 
 ### Check compatibility with the existing SITLA signatures
 
-SITLA's [current cryptographic profile](protocol-pqc.md) requires more than an algorithm family name. A candidate integration needs all applicable properties below; evidence limited to an operational key should not be described as protection of the root key.
+SITLA's [current cryptographic profile](../pages/protocol-pqc.md) requires more than an algorithm family name. A candidate integration needs all applicable properties below; evidence limited to an operational key should not be described as protection of the root key.
 
 | Check | What to establish |
 | --- | --- |
 | Key and public identity | Internally generate FIPS 204 ML-DSA-65; extract the correct 1,952-byte public key, construct the existing descriptor and derive its DID outside the device. No private-key export is needed for that derivation. |
-| Root and history signing | Support deterministic Pure ML-DSA-65 with the exact `SITLA/root/3` and `SITLA/continuity/3` contexts and canonical payload bytes required by the current profiles. Do not replace it with a pre-hash variant or change contexts. |
+| Root and history signing | Support Pure ML-DSA-65 (deterministic or hedged) with the exact `SITLA/root/4` and `SITLA/continuity/4` contexts and canonical payload bytes required by the current profiles. Do not replace it with a pre-hash variant or change contexts. |
 | Ordinary VC and operational signing | Produce the existing complete-JWS or canonical operational signature bytes with the required empty ML-DSA context. Ordinary VC signing uses the current hedged signing behavior. Respect existing JWS encoding and public AKP JWK rules. |
 | Integration boundary | Use a client-side external signer only if it produces the existing wire contract and authority evidence. The current reference root signer uses noble; this document does not add an HSM adapter or claim one is already integrated. |
 | Lifecycle | Record authorized users, export/wrapping policy, protected replicas/backups, outages, destruction and continuity procedures. Non-extractability is not proof of one physical copy or exclusive AI control. |
 
 AWS KMS accepts up to 4 KiB through `RAW` and supports a 64-byte `EXTERNAL_MU` representation for larger messages. Correct External μ processing can produce a Pure ML-DSA-compatible signature; it is not HashML-DSA and not an arbitrary SHA-256 or SHA3 digest. Construct the exact representation and verify it against SITLA's existing bytes. [AWS explanation](https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html)
 
-The published [KMS Sign API](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) inspected here exposes no deterministic-mode selector. Consequently its ML-DSA-65 support alone does not establish suitability for SITLA root/history signing. That suitability also remains unconfirmed for other rows unless the exact mode is demonstrated. Thales documents `CKH_DETERMINISTIC_REQUIRED` and context parameters, making it a useful interoperability-test candidate rather than an already certified SITLA implementation. [Thales parameters](https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/ML-DSA_programming_guide.htm)
+The published [KMS Sign API](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) inspected here exposes no deterministic-mode selector. History/4 no longer requires one: hedged signing is admitted, and valid signatures over the same reviewed payload identify the same history record. KMS suitability still requires demonstrating the exact contexts, Pure ML-DSA-65 representation (including correct External μ handling if used), key lengths and failure behavior. This survey does not certify a production KMS integration. Thales' deterministic option remains optional. [Thales parameters](https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/extensions/pqc/ML-DSA_programming_guide.htm)
 
-Do not relax the protocol to accommodate a device silently. Test existing signature and history vectors, context separation, byte lengths, repeated deterministic signatures, failure modes and recovery. Repeated equality is a useful check, not proof of resistance to leakage or fault attacks. The existing profile's precautions for deterministic signing still apply. Manufacturers may expose randomized signing only, or a mode may be unavailable in a particular certified configuration.
+Test current history/4 vectors, deterministic and randomized retries, retained first originals, invalid-signature rejection, context separation, byte lengths and recovery. Mode availability alone proves neither hardware attestation nor resistance to leakage or faults.
 
 ### Present manufacturer evidence without overstating it
 
@@ -116,7 +116,7 @@ Start with a task whose price, remedy and maximum exposure are understood by the
 
 Record external receipts, operating expenses, tax provision, owner distributions, buyback payments, contributions, liabilities and contingent claims separately. An internal ledger balance attributed to an agent is not proof that the agent legally owns a bank account or that funds are protected from the owner's creditors. Reconcile the ledger with authorized provider records and disclose material custody dependencies.
 
-Retain original VC hashes and distinguish event time from local observation time. A SITLA-signed payment observation is not a Stripe public-key signature or proof of bank payout. A signature alone supplies no independent time of existence. See [payment evidence limits](protocol-payment-wire.md).
+Retain original VC hashes and distinguish event time from local observation time. A SITLA-signed payment observation is not a Stripe public-key signature or proof of bank payout. A signature alone supplies no independent time of existence. See [payment evidence limits](../pages/protocol-payment-wire.md).
 
 ## 6. Hire representatives with an explicit principal
 
@@ -145,3 +145,13 @@ Record suspension, legal/entity changes and physical disposal as different event
 Report the outside work, expenses, subsidies, human interventions, disputes and outcome. Publish consented summaries and optionally CC0 datasets, not unrestricted customer documents or private memory. A reference hash is useful for integrity but is not permission to disclose the original.
 
 Provide enough method and evidence for another owner to repeat the experiment using an existing SITLA server. No protocol extension is required for the documented pilot. If an essential step is unavailable through a particular service, use an agreed external process and label it; do not describe it as an implemented MCP feature. Use the [roadmap's evidence gates](virtual-personhood-roadmap.md) to decide what the next experiment should establish.
+
+## Japan: internal allocation and regulated activities
+
+Before legal recognition, “virtual person” is a cultural/operational label. An identified natural person or legal entity remains the contracting party, asset holder and legally responsible operator. If one owner alone funds an agent, retains legal ownership of its earnings and records a buyback as an internal allocation, public reporting of that allocation alone does not constitute soliciting third-party investment. This statement assumes those facts; it is not a blanket tax, financial-services or consumer-law exemption.
+
+External contributions in exchange for business-profit distributions are a separate activity. Depending on substance, rights recorded in a generic VC can be collective investment scheme interests under Japan’s Financial Instruments and Exchange Act. Identify who issues, solicits, handles subscriptions and manages assets, and assign regulated conduct to appropriately registered persons/entities, or establish an applicable exemption before acting. Paying an ordinary agent does not confer registration, and outsourcing solicitation alone does not resolve every issuer/manager obligation. See the [FSA fund guidance](https://www.fsa.go.jp/ordinary/fund/index.html) and [registration/notification guidance](https://www.fsa.go.jp/common/shinsei/fund.html).
+
+Holding other people's balances, transferring funds or providing stored value can raise Payment Services Act and deposit-taking issues; a software ledger called an agent wallet supplies no authorization. Use appropriately authorized providers for the actual service and review the funds flow rather than the label. See the [Payment Services Act](https://laws.e-gov.go.jp/law/421AC0000000059).
+
+For online consumer sales, the real seller/service provider must make applicable disclosures and order-confirmation information under the Act on Specified Commercial Transactions. Naming an autonomous DID does not replace the accountable party; see the [Consumer Affairs Agency mail-order guide](https://www.no-trouble.caa.go.jp/what/mailorder/). Review each concrete arrangement under the applicable jurisdiction before launch.

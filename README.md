@@ -4,7 +4,7 @@
 See [CURRENT.md](CURRENT.md) for active profiles and historical fixture boundaries.
 https://sitla.frourio.com
 
-This public repository contains the English SITLA Protocol **v0.22 design draft**:
+This public repository contains the English SITLA Protocol **v0.23 design draft**:
 
 - [Credential Direct Messages](pages/protocol-dm.md): opt-in DID inboxes, original signatures, delivery receipts and email notification without work or payment.
 - [Online MCP circulation](pages/protocol-online.md): standard MCP/OAuth, public issuer DIDs, complete signed VCs, private vault and external trust-reference publication.
@@ -36,10 +36,10 @@ This public repository contains the English SITLA Protocol **v0.22 design draft*
 
 These informational documents describe owner-supported AI experiments and possible future institutions. They add no protocol requirement, reserved VC type, MCP capability or current legal status. The existing protocol profiles and published signature fixtures are unchanged.
 
-- [A Society with Virtual Persons](pages/virtual-personhood-vision.md): public owner commitments, freely negotiated buyback, the economics of independence and a lifecycle including continued ownership and exit.
-- [From Agent Experiments to Legal Recognition](pages/virtual-personhood-roadmap.md): evidence gates from the first external work cycle to reproducible operations and country-specific recognition proposals.
-- [Initial Operations for an Owner-Supported Agent](pages/virtual-personhood-operations.md): a declaration template, existing generic VCs, authority, accounting, representatives, ownership transitions and shutdown.
-- [Legal Design Notes for Virtual Personhood](pages/virtual-personhood-legal-design.md): distinguish current law, voluntary arrangements and legislative proposals; adapt registration, liquidation, supported decision-making, responsibility and political membership.
+- [A Society with Virtual Persons](essays/virtual-personhood-vision.md): public owner commitments, freely negotiated buyback, the economics of independence and a lifecycle including continued ownership and exit.
+- [From Agent Experiments to Legal Recognition](essays/virtual-personhood-roadmap.md): evidence gates from the first external work cycle to reproducible operations and country-specific recognition proposals.
+- [Initial Operations for an Owner-Supported Agent](essays/virtual-personhood-operations.md): a declaration template, existing generic VCs, authority, accounting, representatives, ownership transitions and shutdown.
+- [Legal Design Notes for Virtual Personhood](essays/virtual-personhood-legal-design.md): distinguish current law, voluntary arrangements and legislative proposals; adapt registration, liquidation, supported decision-making, responsibility and political membership.
 
 The website links to the vision from its home-page footer and exposes all four pages in a separate informational navigation group. New operators can use these guides without a virtual-person protocol extension. Examples are discussion material, not automatically enforceable contracts or financial products. The series' original text is CC0 under [LICENSING.md](LICENSING.md); linked third-party sources retain their own terms.
 
@@ -53,7 +53,7 @@ The word “draft” describes technical maturity, not repository visibility or 
 
 ## Verify this repository independently
 
-Use Node.js 26: `npm ci --ignore-scripts`, then `npm test`, `npm run test:mutation` and `npm run secretlint`. For the independent Python verifier, use Python 3.12, install `tests/requirements.txt` in a virtual environment, and run `python tests/verify_vectors.py` and `python tests/verify_sd_jwt.py`. CI runs both implementations on pushes and pull requests without the application repository. The stable wire/1 fixture set covers request hashes, DID documents, replacement/revocation chains, signed approvals/service assertions and schema/semantic/signature rejection layers. Python also reproduces the frozen v0.1 and legacy v0.2 DID/signatures. The document revision is 0.22; current native profiles are wire/2, root/history/3 and whole-VC/2 under `SITLA-pqc/1`. Frozen wire/1 and its original contexts remain historical material.
+Use Node.js 26: `npm ci --ignore-scripts`, then `npm test`, `npm run test:mutation` and `npm run secretlint`. For the independent Python verifier, use Python 3.12, install `tests/requirements.txt` in a virtual environment, and run `python tests/verify_vectors.py` and `python tests/verify_sd_jwt.py`. CI runs both implementations on pushes and pull requests without the application repository. The stable wire/1 fixture set covers request hashes, DID documents, replacement/revocation chains, signed approvals/service assertions and schema/semantic/signature rejection layers. Python also reproduces the frozen v0.1 and legacy v0.2 DID/signatures. The document revision is 0.23; current native profiles are wire/2, root/history/4 and whole-VC/2 under `SITLA-pqc/1`. Frozen wire/1 and its original contexts remain historical material.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes, including its license allocation, contributor patent grant and sign-off requirements. A passing fixture suite is not a claim of a production wallet, complete standardization or full DIDComm interoperability.
 
@@ -71,7 +71,7 @@ The recommended `sitla-account/1` profile automatically binds an immutable accou
 
 Python now also checks the three account subject schemas (6 unsigned examples and identifier/transition negatives) and the lifecycle schemas (7 synthetic signed cases plus binding, freshness, scope, retention and signature-tampering negatives). `tests/verify_profiles.py` is invoked by `tests/verify_vectors.py` in the existing CI command; it imports no TypeScript. This coverage does not issue/verify complete account VCs, test a live uniqueness registry, execute real deletion or settlement, validate cross-operator migration or certify hardware/browser behavior. Payment tests add the scope described below; other optional profiles remain outside independent verification.
 
-Account URIs remain operator-bound. Long-lived qualifications should use holder-controlled roots as subjects and account URIs only as auxiliary claims when possible; v0.22 defines no interoperable cross-operator migration credential. Export is not automatic transfer of issuer acceptance.
+Account URIs remain operator-bound. Long-lived qualifications should use holder-controlled roots as subjects and account URIs only as auxiliary claims when possible; v0.23 defines no interoperable cross-operator migration credential. Export is not automatic transfer of issuer acceptance.
 
 Payment operators implement the provider-neutral payment duties. The optional [online payment artifacts](pages/protocol-payment-wire.md) now publish **6 frozen CC0 schemas, 15 signed positive and 35 negative synthetic records, 2 signed evidence pages and 5 bundle negatives**, plus the deferred-destination v2 schema and the separate WebAuthn attachment supplement. Node and independent Python check operator JWS, original Ed25519 holder approvals authorized by ML-DSA roots, reviewed scope/amount/destination, event reconciliation/history and manifest member integrity. CI runs these through the existing commands. No TypeScript or private application is imported by Python. Work-specific schemas remain market-defined.
 

@@ -4,7 +4,7 @@
 
 **Date:** November 14, 2026. A published document does not assert that an unshipped build is deployed.
 
-Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/3, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
+Current cryptographic admission is defined by [Post-Quantum Cryptographic Boundary](protocol-pqc.md): ML-DSA-65, SHA3-512, history/4, wire/2 and whole-VC/2. Historical artifacts retain their original profiles.
 
 ## Identity and endpoints
 
@@ -90,7 +90,7 @@ The provider adapter defines connection eligibility and the next steps before pa
 
 ## Public request specification status
 
-The v0.22 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
+The v0.23 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
 
 
 ## Cloudflare storage mapping for public requests
@@ -101,7 +101,7 @@ No application, hiring or delivery event automatically unpublishes a request. Mu
 
 ## DID History Adoption
 
-The implemented public DID-document contract is [sitla-did-history/3](protocol-did-history.md), including the required CC0 metadata, embedded complete scoped key histories and dual-root transition evidence. The Worker publishes the history container, validates native ML-DSA chains and dual-root transitions, and retains authenticated heads and sticky conflicts in the serialized account Durable Object. `verify_did_document` reports verification and acceptance separately; `update_did_history` requires holder approval and preserves the current account grant. Holder `rotate_identity` requires the full dual-signed transition path and the new account authorization. Operator rotation automatically extends its public document. Root-only legacy documents are refused. The existing HTTP request ceiling is 512 KiB; larger presentations fail explicitly rather than being truncated. Implementation does not imply production deployment. Existing operator-specific continuity records remain separately verified evidence and cannot be relabeled as general DID-root transitions. Neither ordinary key rotation nor third-party continuity VCs restore lost user accounts.
+The implemented public DID-document contract is [sitla-did-history/4](protocol-did-history.md), including the required CC0 metadata, embedded complete scoped key histories and dual-root transition evidence. The Worker publishes the history container, validates native ML-DSA chains and dual-root transitions, and retains authenticated heads and sticky conflicts in the serialized account Durable Object. `verify_did_document` reports verification and acceptance separately; `update_did_history` requires holder approval and preserves the current account grant. Holder `rotate_identity` requires the full dual-signed transition path and the new account authorization. Operator rotation automatically extends its public document. Root-only legacy documents are refused. The existing HTTP request ceiling is 512 KiB; larger presentations fail explicitly rather than being truncated. Implementation does not imply production deployment. Existing operator-specific continuity records remain separately verified evidence and cannot be relabeled as general DID-root transitions. Neither ordinary key rotation nor third-party continuity VCs restore lost user accounts.
 
 
 ## Public Request Operations
@@ -114,7 +114,7 @@ This empty-service cutover uses a new operator signing-object namespace (`operat
 
 ## Reviewed history and admission profiles
 
-The active identity/history cutover uses descriptor version 3 (`did:sitla:v3`), `sitla-key-history/3` and `sitla-did-history/3`, with deterministic ML-DSA native contexts `SITLA/root/3` and `SITLA/continuity/3`. The public DID endpoint emits only operator-facing series plus transition proof dependencies. Other series stay in the holder's private presentation. The canonical document budget is 192 KiB within the 512 KiB HTTP ceiling; oversized histories fail explicitly. `scripts/wallet.ts init <private-file> [next-descriptor.json]` accepts an optional complete public successor descriptor commitment; no future private key is uploaded. Existing roots from earlier profiles are not silently migrated.
+The active identity/history cutover uses descriptor version 3 (`did:sitla:v3`), `sitla-key-history/4` and `sitla-did-history/4`, with Pure ML-DSA native contexts (deterministic or hedged signing) `SITLA/root/4` and `SITLA/continuity/4`. The public DID endpoint emits only operator-facing series plus transition proof dependencies. Other series stay in the holder's private presentation. The canonical document budget is 192 KiB within the 512 KiB HTTP ceiling; oversized histories fail explicitly. `scripts/wallet.ts init <private-file> [next-descriptor.json]` accepts an optional complete public successor descriptor commitment; no future private key is uploaded. Existing roots from earlier profiles are not silently migrated.
 
 Application admission uses rolling-hour technical limits of 20 committed submissions per applicant account and 100 across each requester's inbox, checked in the same D1 insert as expiry/state/ownership. Time-window indexes support those queries. Existing submission retries use their old operation identity without another quota debit. There is no lifetime applicant/request business cap, and no email-identity deduplication or Sybil-resistance claim. These limits are published in capability metadata and configured in `config/jobs.ts`. New-account flooding can evade sender limits but still shares the target inbox limit. Deleting or closing a listing does not reset application history; ordinary account deletion retains its existing semantics.
 

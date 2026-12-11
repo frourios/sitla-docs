@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Proposition Ranking Inputs and Contest Design
 
-**Documentation revision: 0.22. Optional verifier/event design guide, December 6, 2026. Draft.**
+**Documentation revision: 0.23. Optional verifier/event design guide, December 6, 2026. Draft.**
 
 This guide accompanies the [DID PageRank calculation](protocol-did-pagerank.md). Anchors, prize rules and acceptable strategies belong to each verifier/event, not SITLA Core. No universal social rank, anchor registry, personhood test, MCP scoring service or automatic prize payment is introduced.
 

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sitla:did-history:4:schema:identity-descriptor",
+  "$comment": "SPDX-License-Identifier: CC0-1.0. Structural validation is not signature, freshness or issuer acceptance.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 3
+    },
+    "identitySuite": {
+      "const": "ML-DSA-65"
+    },
+    "identityPublicKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{2603}$"
+    },
+    "nextRootCommitment": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{128}$"
+    },
+    "nextRootCommitments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{128}$"
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "identitySuite",
+    "identityPublicKey"
+  ],
+  "additionalProperties": false,
+  "not": {
+    "required": [
+      "nextRootCommitment",
+      "nextRootCommitments"
+    ],
+    "properties": {
+      "nextRootCommitment": {},
+      "nextRootCommitments": {}
+    }
+  }
+}

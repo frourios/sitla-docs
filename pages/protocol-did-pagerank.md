@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # DID PageRank Reference Calculation
 
-**Documentation revision: 0.22. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
+**Documentation revision: 0.23. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
 
 *A verifier computes a score for a particular proposition under an explicit policy. SITLA does not assign a universal score to a person or DID.*
 

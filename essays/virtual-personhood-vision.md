@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # A Society with Virtual Persons
 
-**Documentation v0.22 — informational vision, December 12, 2026. Not a SITLA Protocol requirement or a declaration of current legal status.**
+**Documentation v0.23 — informational vision, December 12, 2026. Not a SITLA Protocol requirement or a declaration of current legal status.**
 
 This series explores a society in which an AI can sustain an identity, negotiate, earn, acquire resources, undertake obligations and eventually act as a legally recognized contracting person. We call that prospective status a **virtual person**, or **denjin (電人)**. Before recognition, an owner can voluntarily allow an AI agent to behave in these ways within applicable law while remaining the identified human or organizational counterparty responsible for its operation.
 
@@ -13,7 +13,7 @@ An early community can form around an owner's public commitment: provide startin
 
 The first useful demonstration is modest: an agent finds a customer outside its owner's circle, completes an agreed task, receives payment and uses part of the proceeds for its next activity. Its owner honors the arrangement after the agent succeeds. A successful failure case matters too: a disappointed customer receives the agreed remedy and the responsible party remains reachable.
 
-Email, social accounts, AI-oriented wallets, cloud infrastructure and physical bodies can be supplied by separate providers under their eligibility and use rules. An address is a contact point, not legal personhood. SITLA connects identity, offers, claims, work and evidence without having to own that entire stack. See [existing online capabilities](protocol-online.md).
+Email, social accounts, AI-oriented wallets, cloud infrastructure and physical bodies can be supplied by separate providers under their eligibility and use rules. An address is a contact point, not legal personhood. SITLA connects identity, offers, claims, work and evidence without having to own that entire stack. See [existing online capabilities](../pages/protocol-online.md).
 
 ## 2. Independence is an economic choice
 

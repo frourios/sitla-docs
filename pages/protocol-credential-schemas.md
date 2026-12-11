@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Schema Credentials and Upload Validation
 
-**Specification revision: 0.22. Application profile: `sitla-upload-schema/2`. Draft.**
+**Specification revision: 0.23. Application profile: `sitla-upload-schema/2`. Draft.**
 
 *Authors publish signed schema credentials. SITLA checks them when admitting an explicit upload; recipients remain responsible for validation and acceptance when using a credential.*
 
@@ -101,7 +101,7 @@ A CC0 target cannot depend on an internal-only schema. An internal target can de
 
 ## 5. Admission observations and verifier responsibility
 
-**SCHEMA-5.** Both upload preparation and signed execution run these checks. The admission insert atomically rechecks that each dependency is still explicitly uploaded with the same stored document, active status and at least one active explicit or dependency pin (or active historical UUID uploader). A dependency change between validation and admission rejects the target. The operation stores unchanged signed target bytes and a separate `schemaValidation` observation containing the profile, check time, successful reference URLs/SRI pins/issuers/canonical content hashes and whether the upload is a schema definition. Successful admission atomically establishes dependency pins linked to the uploader's source pin. No accepted target embeds a hidden copy of an internal schema or changes its policy. See [dependency retention](protocol-credential-hosting.md#5-schema-dependency-pins) for lifecycle and UUID compatibility.
+**SCHEMA-5.** Both upload preparation and signed execution run these checks. The admission insert atomically rechecks that each dependency is still explicitly uploaded with the same stored document, active status and at least one active explicit or dependency pin (or active historical UUID uploader). A dependency change between validation and admission rejects the target. The operation stores unchanged signed target bytes and a separate `schemaValidation` observation containing the profile, check time, successful reference URLs/SRI pins/issuers/canonical content hashes and whether the upload is a schema definition. Successful admission atomically establishes dependency pins linked to the uploader's source pin. No accepted target embeds a hidden copy of an internal schema or changes its policy. See [dependency retention](protocol-credential-hosting.md#3-schema-dependencies) for lifecycle and UUID compatibility.
 
 Absent references produce `result: not-requested`; successful schema-definition or referenced-schema checks produce `result: success`. This observation is service metadata returned inside the existing signed tool-response mechanism. It is not part of the issuer-signed target, an institutional endorsement, or an independent securing format. Existing uploads without the observation return null. Admission errors do not create a target upload; a failure after writing its private vault object can leave an unreferenced object under the existing storage behavior.
 
