@@ -27,7 +27,7 @@ for (const error of ["webauthn_type", "webauthn_origin_missing", "webauthn_origi
 mutations.push({ name: "webauthn_signature", file: "webauthn.ts", from: 'return verify(', to: 'return true || verify(' });
 
 const reference = new URL("../reference/", import.meta.url);
-const directory = new URL("../artifacts/wire-v1/", import.meta.url);
+const directory = new URL("../artifacts/historical/wire-v1/", import.meta.url);
 const temporary = await mkdtemp(join(tmpdir(), "sitla-wire-mutants-"));
 try {
   for (const file of ["codec.ts", "webauthn.ts", "conformance.ts"])

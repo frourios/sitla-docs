@@ -18,7 +18,7 @@
         "logout",
         "logout-all",
         "revoke-mandate",
-        "delete-account"
+        "delete-registration"
       ]
     },
     "operator_id": {
@@ -108,7 +108,7 @@
         "all-owned-and-descendants"
       ]
     },
-    "account_state": {
+    "registration_state": {
       "enum": [
         "active",
         "deletion-pending",
@@ -215,7 +215,7 @@
             "not_authorized",
             "reauthentication_required",
             "recovery_restricted",
-            "account_inactive",
+            "registration_inactive",
             "mandate_not_found",
             "idempotency_conflict",
             "request_expired",
@@ -248,7 +248,7 @@
     "session_epoch",
     "session_scope",
     "mandate_scope",
-    "account_state",
+    "registration_state",
     "credential_scope",
     "status_ref",
     "retained_records",
@@ -340,7 +340,7 @@
       "then": {
         "properties": {
           "operation": {
-            "const": "delete-account"
+            "const": "delete-registration"
           },
           "status_ref": {
             "type": "string"
@@ -397,7 +397,7 @@
           "mandate_scope": {
             "const": "none"
           },
-          "account_state": {
+          "registration_state": {
             "const": "active"
           },
           "credential_scope": {
@@ -434,7 +434,7 @@
           "mandate_scope": {
             "const": "none"
           },
-          "account_state": {
+          "registration_state": {
             "const": "active"
           },
           "credential_scope": {
@@ -471,7 +471,7 @@
           "mandate_scope": {
             "const": "target-and-descendants"
           },
-          "account_state": {
+          "registration_state": {
             "const": "active"
           },
           "credential_scope": {
@@ -488,7 +488,7 @@
       "if": {
         "properties": {
           "operation": {
-            "const": "delete-account"
+            "const": "delete-registration"
           },
           "state": {
             "not": {
@@ -517,7 +517,7 @@
             },
             "then": {
               "properties": {
-                "account_state": {
+                "registration_state": {
                   "const": "deleted"
                 },
                 "credential_scope": {
@@ -527,7 +527,7 @@
             },
             "else": {
               "properties": {
-                "account_state": {
+                "registration_state": {
                   "const": "deletion-pending"
                 },
                 "credential_scope": {

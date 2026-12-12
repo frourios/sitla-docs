@@ -136,5 +136,5 @@ for (const [id, error, mutate] of [
   const value = JSON.parse(JSON.stringify(bundles.positive[0])); mutate(value); bundles.negative.push({ id, value, error });
 }
 const output = { license: "CC0-1.0", profile: "sitla-payments-online/1", expectedIssuer: operator, acceptedKeys: { [kid]: operatorKeys.publicKey.export({ format: "jwk" }) }, limitations: ["Synthetic signed historical assertions only. Keys are fixture trust input; no live Stripe, actual debt discharge, balance, legal status, issuer reputation or complete export is proven. Private signing keys were discarded."], positive, negative, bundles };
-await writeFile(new URL("../artifacts/payments-v1/vectors/payments.json", import.meta.url), JSON.stringify(output, null, 2) + "\n");
+await writeFile(new URL("../artifacts/historical/payments-v1/vectors/payments.json", import.meta.url), JSON.stringify(output, null, 2) + "\n");
 console.log(`${positive.length} positive and ${negative.length} negative synthetic payment records written, plus bundle pages`);

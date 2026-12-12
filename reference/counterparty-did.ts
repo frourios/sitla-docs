@@ -27,13 +27,14 @@ export type CounterpartyHistoryPayload = {
   paymentMode: "live" | "test";
   availability: "available-partial" | "unavailable";
   bindingScope: "reserved-seller-destination" | "current-recipient-provider-binding";
-  bindingHistory: { hasEarlierBinding: boolean; hasOtherAccountBindings: boolean } | null;
+  bindingHistory: { hasEarlierBinding: boolean; hasOtherRegistrationBindings: boolean } | null;
   disputes: ProviderDisputeSummary | null;
   coverage: {
     completeness: "partial";
     source: string;
     statusFreshness: string;
     includesPriorProviderOwners: true;
+    didContinuity: "not-applied";
     allegations: string;
     transactionBoundary: string;
   };

@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { verifyCompleteCredential } from "../reference/credential-jwt-pqc.ts";
 import { verifyHistory, historyRoot, historyDigest } from "../reference/did-history-v3.ts";
 import { canonical } from "../reference/codec.ts";
-const load=async(name:string)=>JSON.parse(await readFile(new URL(`../artifacts/portable-state-v1/${name}.json`,import.meta.url),"utf8"));
+const load=async(name:string)=>JSON.parse(await readFile(new URL(`../artifacts/historical/portable-state-v1/${name}.json`,import.meta.url),"utf8"));
 const hash=(s:string)=>createHash("sha3-512").update(s).digest("hex");
 async function original(item:any,now:number){
  const h=JSON.parse(Buffer.from(item.secured.split('.')[0],"base64url").toString()), a=item.authority;

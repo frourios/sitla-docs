@@ -6,7 +6,7 @@ import {Ajv2020} from "ajv/dist/2020.js";
 import {canonical,base64urlBytes,parseTime} from "./codec.ts";
 const ajv=new Ajv2020({strict:true,allErrors:true});
 const schemaPrefix="urn:sitla:did-history:3:schema:";
-for(const name of ["identity-descriptor","operational-key-authorization","did-root-transition","did-document"]){ajv.addSchema(JSON.parse(await readFile(new URL(`../artifacts/did-history-v3/schemas/${name}.schema.json`,import.meta.url),"utf8")));}
+for(const name of ["identity-descriptor","operational-key-authorization","did-root-transition","did-document"]){ajv.addSchema(JSON.parse(await readFile(new URL(`../artifacts/historical/did-history-v3/schemas/${name}.schema.json`,import.meta.url),"utf8")));}
 const check=(condition:unknown,error:string)=>{if(!condition)throw new Error(error);};
 const bytes=(value:any)=>Buffer.from(canonical(value,{maxBytes:192*1024,maxDepth:32,maxNodes:100000}));
 export const historyDigest=(value:any)=>createHash("sha3-512").update(bytes(value)).digest("hex");

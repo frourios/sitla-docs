@@ -19,7 +19,7 @@ from dilithium_py.ml_dsa import ML_DSA_44
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "artifacts/wire-v1"
+DIRECTORY = ROOT / "artifacts/historical/wire-v1"
 VECTORS = json.loads((DIRECTORY / "vectors/core.json").read_text())
 POLICY_BYTES = (DIRECTORY / VECTORS["policy"]["path"]).read_bytes()
 assert POLICY_BYTES.decode() == VECTORS["policy"]["bytes_utf8"]
@@ -285,13 +285,13 @@ for context in [b"", b"SITLA/0.1/root", b"SITLA/0.2/root", b"SITLA/continuity/1"
     check(not signature(BY_ID["authorization-initial"], context=context), "wrong_context_accepted")
 
 # Reproduce the frozen v0.1 root derivation/signature separately as a regression.
-legacy_dir = ROOT / "artifacts/v0.1"
+legacy_dir = ROOT / "artifacts/historical/v0.1"
 legacy = json.loads((legacy_dir / "vectors/core.json").read_text())
 identity = next(item for item in legacy["positive"] if item["schema"] == "identity-descriptor")
 authorization = next(item for item in legacy["positive"] if item["schema"] == "operational-key-authorization")
 check(did(identity["value"]) == identity["expected_did"], "legacy_did_mismatch")
 check(ML_DSA_44.verify(b64(identity["value"]["identityPublicKey"], 1312), encoded(authorization["value"]["payload"]), b64(authorization["value"]["signature"]["value"], 2420), ctx=b"SITLA/0.1/root"), "legacy_signature")
-legacy2 = json.loads((ROOT / "artifacts/v0.2/vectors/core.json").read_text())
+legacy2 = json.loads((ROOT / "artifacts/historical/v0.2/vectors/core.json").read_text())
 identity2 = next(item for item in legacy2["positive"] if item["schema"] == "identity-descriptor")
 authorization2 = next(item for item in legacy2["positive"] if item["schema"] == "operational-key-authorization")
 check(did(identity2["value"]) == identity2["expected_did"], "legacy2_did")

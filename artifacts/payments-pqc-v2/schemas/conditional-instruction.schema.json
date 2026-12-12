@@ -78,7 +78,7 @@
       ],
       "additionalProperties": false
     },
-    "assertingAccount": {
+    "assertingDid": {
       "type": "string",
       "minLength": 1,
       "maxLength": 2048
@@ -248,7 +248,7 @@
     "transactionId",
     "buyer",
     "seller",
-    "assertingAccount",
+    "assertingDid",
     "amountMinor",
     "currency",
     "termsDigest",

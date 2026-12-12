@@ -4,7 +4,7 @@ import { generateKeyPairSync, randomBytes, sign, createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises";
 import { canonical, deriveDid } from "../reference/codec.ts";
 import { paymentDigest as digest } from "../reference/payments.ts";
-const source = JSON.parse(await readFile(new URL("../artifacts/payments-v2/passkey-settlement.json",import.meta.url),"utf8"));
+const source = JSON.parse(await readFile(new URL("../artifacts/historical/payments-v2/passkey-settlement.json",import.meta.url),"utf8"));
 const root=generateKeyPairSync("ml-dsa-44"), key=generateKeyPairSync("ed25519");
 const descriptor={version:1 as const,identitySuite:"ML-DSA-44" as const,identityPublicKey:root.publicKey.export({format:"jwk"}).pub as string};
 const operator=deriveDid(descriptor), kid=operator+"/keys/issuance";
@@ -35,4 +35,4 @@ bad("changed-disclosure",x=>x.records[0].secured=x.records[0].secured.replace(/~
 bad("substituted-record",x=>x.records[0].vc.credentialSubject.amountMinor++);
 const altered=structuredClone(original.record.vc.credentialSubject);altered.amountMinor++;
 negative.push({id:"signed-payment-amount-mismatch",bundle:bundle(altered,original.evidence)});
-await writeFile(new URL("../artifacts/payments-v2/sd-jwt-passkey-export.json",import.meta.url),JSON.stringify({profile:"SITLA-sd-jwt/1",expectedOperator:operator,acceptedOperatorKey:{...key.publicKey.export({format:"jwk"}),kid},trustedEnrollment:source.trustedEnrollment,approvalOperator:source.expectedIssuer,positive,negative},null,2)+"\n");
+await writeFile(new URL("../artifacts/historical/payments-v2/sd-jwt-passkey-export.json",import.meta.url),JSON.stringify({profile:"SITLA-sd-jwt/1",expectedOperator:operator,acceptedOperatorKey:{...key.publicKey.export({format:"jwk"}),kid},trustedEnrollment:source.trustedEnrollment,approvalOperator:source.expectedIssuer,positive,negative},null,2)+"\n");

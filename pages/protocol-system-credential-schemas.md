@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Required System Credential Schemas
 
-**Revision 0.24. Profile: `sitla-system-credential-schemas/2`. Draft.**
+**Revision 0.25. Profile: `sitla-system-credential-schemas/2`. Draft.**
 
 ## 1. Portable required references
 
@@ -25,7 +25,7 @@ Families include ToolRequest:1, ToolResponse:1, ProviderAccountBinding:1, Collec
 
 The registry keys definitions by profile and shape, independently of the signing root. A first publication stores one signed wrapper and retained authority. Repeated discovery and operator-root rotation reuse that wrapper. Another operator may sign a different wrapper for the same canonical definition; the required reference remains identical. Schema updates change definition hashes. New payments require current definitions at execution; stale prepared snapshots require re-preparation and reapproval. Only already-started purchase follow-ups use the frozen schema contract.
 
-System pins survive user unpinning, account closure and normal dependency collection. Ordinary issuer-request, revocation and other nonlegal removal paths cannot suppress system schemas. Only privileged legal-order suppression blocks a definition and its wrappers, prevents regeneration and initiates affected payment recovery. Catalog replacement is not suppression. Retained schemas and [engine-independent semantics](protocol-schema-semantics.md) support old started contracts; neither current catalog generators nor fresh wrappers substitute for missing frozen originals.
+System pins survive user unpinning, registration closure and normal dependency collection. Ordinary issuer-request, revocation and other nonlegal removal paths cannot suppress system schemas. Only privileged legal-order suppression blocks a definition and its wrappers, prevents regeneration and initiates affected payment recovery. Catalog replacement is not suppression. Retained schemas and [engine-independent semantics](protocol-schema-semantics.md) support old started contracts; neither current catalog generators nor fresh wrappers substitute for missing frozen originals.
 
 ## 4. Cutover and reuse
 

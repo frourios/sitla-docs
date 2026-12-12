@@ -15,33 +15,6 @@
       "minLength": 1,
       "maxLength": 2048
     },
-    "account": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 2048
-        },
-        "controllerDid": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "controllerDid"
-      ],
-      "additionalProperties": false
-    },
     "kind": {
       "enum": [
         "all",
@@ -180,13 +153,18 @@
     "keyMaterialDigest": {
       "type": "string",
       "pattern": "^[0-9a-f]{128}$"
+    },
+    "subjectDid": {
+      "type": "string",
+      "pattern": "^did:",
+      "maxLength": 2048
     }
   },
   "required": [
     "type",
     "version",
     "operator",
-    "account",
+    "subjectDid",
     "kind",
     "transactionId",
     "exportedAt",

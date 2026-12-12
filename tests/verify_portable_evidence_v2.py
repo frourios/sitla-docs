@@ -10,7 +10,7 @@ from verify_complete_vc_pqc import verify_complete_vc, decode
 from verify_did_history_v4 import verify as verify_history, root, digest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'reference'))
 from schema_semantics import canonical, validate
-base=Path(__file__).resolve().parents[1]/'artifacts/portable-state-v2'
+base=Path(__file__).resolve().parents[1]/'artifacts/historical/portable-state-v2'
 def sha(s): return hashlib.sha3_512(s.encode()).hexdigest()
 def original(item,now):
     a=item['authority']; g=a['authorization']

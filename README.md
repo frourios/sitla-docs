@@ -4,7 +4,7 @@
 See [CURRENT.md](CURRENT.md) for active profiles and historical fixture boundaries.
 https://sitla.frourio.com
 
-This public repository contains the English SITLA Protocol **v0.24 design draft**:
+This public repository contains the English SITLA Protocol **v0.25 design draft**:
 
 - [Credential Direct Messages](pages/protocol-dm.md): opt-in DID inboxes, original signatures, delivery receipts and email notification without work or payment.
 - [Online MCP circulation](pages/protocol-online.md): standard MCP/OAuth, public issuer DIDs, complete signed VCs, private vault and external trust-reference publication.
@@ -13,11 +13,11 @@ This public repository contains the English SITLA Protocol **v0.24 design draft*
 - [Frozen Payment Schema Contracts](pages/protocol-payment-schema-locks.md): fixed schema originals and validators through completion, with independent stop/refund recovery.
 - [Required System Credential Schemas](pages/protocol-system-credential-schemas.md): operator-generated, retained schema VCs required for settings, payment records and procedure-specific signed requests/responses.
 - [Schema Credentials and Upload Validation](pages/protocol-credential-schemas.md): W3C schema-VC references, bounded upload-time validation and dependency disclosure checks; recipient verification remains independent.
-- [Core](pages/protocol.md): identity, access, evidence, fresh accounts after key loss and external continuity.
+- [Core](pages/protocol.md): identity, access, evidence, independent DID enrollment after key loss and external continuity.
 - [Media References](pages/protocol-media.md): external URLs, content integrity and optional hosting; no media store is required.
-- [Account Lifecycle](pages/protocol-lifecycle.md): logout scopes, mandate withdrawal and account deletion states.
+- [Registration Lifecycle](pages/protocol-lifecycle.md): logout scopes, mandate withdrawal and registration deletion states.
 - [Portable DID Document History](pages/protocol-did-history.md): holder-supplied key/revocation histories, dual-root transitions, rollback/conflict rules and comparison with did:webvh. New document contract implemented by the reference operator; public schemas, signed Node/Python vectors and a bounded history model are provided.
-- [DID Identity and Registration](pages/protocol-identifiers.md): automatic DID-independent account identity.
+- [DID Identity and Registration](pages/protocol-identifiers.md): DID-only identity and service registration.
 - [Portability and Disaster](pages/protocol-portability.md): local operation, preparedness and degraded assurance.
 - [Proof Packages](pages/protocol-packages.md): external specifications, artifact distribution and execution.
 - [Collection Agency](pages/protocol-collection-agency.md): seller receipt authority across paid profiles and work payments, capture-time price debt discharge and prospective withdrawal.
@@ -47,15 +47,15 @@ The application repository builds these Markdown sources into static pages throu
 
 The protocol specifications are **CC0-1.0**. Anyone may implement, adapt and redistribute them commercially without permission or attribution. See [licensing scope](LICENSING.md) and [full license](LICENSE-CC0-1.0.txt). Software, legal policies, operator conditions and brand assets are outside that dedication. Shared protocol identifiers remain fixed; deployment origins, authorities, operational policies and fees are operator-specific.
 
-Implementation assets: [CC0 schemas and vectors](artifacts/wire-v1/), [Apache-2.0 byte reference](reference/README.md), [trademark policy](TRADEMARKS.md), and [royalty-free specification patent grant](PATENTS.md).
+Implementation assets: [CC0 schemas and vectors](artifacts/historical/wire-v1/), [Apache-2.0 byte reference](reference/README.md), [trademark policy](TRADEMARKS.md), and [royalty-free specification patent grant](PATENTS.md).
 
 The word “draft” describes technical maturity, not repository visibility or confidentiality. Hosting visibility is controlled separately by the repository owner. Publicly accessible copies may be reused under their stated licenses. Publishing this draft does not mean that all proposed service features are deployed. The terms/privacy documents are complete operator policies, not stub protocol examples; the application’s hardcoded `/commercial` disclosure is maintained outside this repository.
 
 ## Verification
 
-[Verification Status and Scope](pages/protocol-verification.md) is the inventory of Node/TypeScript and Worker tests, the separately implemented Python verification path, mutation checks and TLA+ model checking. It maps each method to current and historical artifacts, explains the evidence each check establishes, and provides commands for reproducing and recording results.
+[Verification Status and Scope](pages/protocol-verification.md) is the inventory of the Node/TypeScript tests, the separately implemented Python verification path, mutation checks and TLA+ model checking. It maps each method to current and historical artifacts, explains the evidence each check establishes, and provides commands for reproducing and recording results.
 
-Use [CURRENT.md](CURRENT.md) to select active admission profiles and the [reference README](reference/README.md) for individual library contracts. The docs and Worker repositories run their own CI. Published reports from other implementers can be added to the verification inventory with their source revision and covered profiles.
+Use [CURRENT.md](CURRENT.md) to select active admission profiles and the [reference README](reference/README.md) for individual library contracts. The docs repository runs its own CI. Published reports from other implementers can be added to the verification inventory with their source revision and covered profiles.
 
 DID subjects are independent of an operator's domain. Export preserves original signatures; issuer acceptance/status, service-local state and contractual obligations retain their declared policies.
 
@@ -64,12 +64,12 @@ DID subjects are independent of an operator's domain. Export preserves original 
 [SITLAシステム内部利用許諾 1.0](LICENSE-SITLA-INTERNAL-1.0.md) defines the limited permission for email registration credentials and other internal-use records. Identifier: `LicenseRef-SITLA-Internal-1.0`. It follows the service terms and privacy policy and grants no public reuse rights. Public availability and licensing are separate decisions. The reference operator issues configuration VCs with the SITLA internal-use license and validates the signed license/recipient metadata of supplied VCs. Public DID documents require CC0 and accept no recipient allowlist; a private DID-document upload is not supported.
 
 
-The historical [complete-VC policy vectors](artifacts/circulation-v2/credentials.json) contain 3 signed positive and 14 negative cases, including incompatible licenses, forbidden configuration/public policies, hidden SD-JWT structures, expiry, holder binding and allowlist tampering. The historical [complete-VC WebAuthn export vectors](artifacts/circulation-v2/passkey-export.json) add 1 positive and 6 negatives. Node and Python independently check signatures, policies, manifests and the passkey approval; neither interprets opaque ciphertext or ZKP payloads. Historical SD-JWT suites remain regression checks only. The current MCP rejects that format.
+The historical [complete-VC policy vectors](artifacts/historical/circulation-v2/credentials.json) contain 3 signed positive and 14 negative cases, including incompatible licenses, forbidden configuration/public policies, hidden SD-JWT structures, expiry, holder binding and allowlist tampering. The historical [complete-VC WebAuthn export vectors](artifacts/historical/circulation-v2/passkey-export.json) add 1 positive and 6 negatives. Node and Python independently check signatures, policies, manifests and the passkey approval; neither interprets opaque ciphertext or ZKP payloads. Historical SD-JWT suites remain regression checks only. The current MCP rejects that format.
 
 
 ## TLA+ protocol models
 
-The seven [bounded TLA+ model families](formal/README.md) check protocol safety and selected progress properties, including weakened-guard counterexamples and permitted-behavior witnesses. [Verification Status and Scope](pages/protocol-verification.md#3-worker-and-model-coverage) explains how those model results relate to Worker tests; the model README provides exact bounds, assumptions and commands.
+The seven [bounded TLA+ model families](formal/README.md) check protocol safety and selected progress properties, including weakened-guard counterexamples and permitted-behavior witnesses. [Verification Status and Scope](pages/protocol-verification.md#3-model-coverage) explains the scope of those model results; the model README provides exact bounds, assumptions and commands.
 
 
 Public job requests use [JOB-1–7](pages/protocol-marketplace.md): complete CC0 originals in a private vault, a small summary index, original retrieval and ordinary DM contact and party-owned negotiation. Details, applicant conditions and arbitrary extensions are not lightweight-index/search fields. [MONEY-1–3](pages/protocol-payments.md) requires signed units throughout newly supported work/transaction VCs; current admission is JPY/0 only, with future currency support declared separately. Cached discovery is not availability, acceptance or payment authority. Participants verify original VCs and decide trust themselves; CC0 reuse and service liability are separate rules. The reference operator implements publication, summary search, original retrieval and ordinary credential DMs through its reviewed-operation flow. Deployment and independent protocol verification remain separate checks. [The request schema](artifacts/job-requests-v1/schemas/job-request.schema.json) and unsigned semantic/projection tests do not by themselves establish reference-operator or signature interoperability.
@@ -87,7 +87,7 @@ Current payment completion requires both unchanged author WorkResult originals u
 
 Personal metadata inventory uses `list_credential_summaries`: held/issued copies plus explicitly DID-addressed internal uploads, excluding the global CC0 collection. Summary projections are discovery metadata, not VC proof; retrieve the original before relying on a claim.
 
-The current breaking cryptographic profile is [SITLA-pqc/1](pages/protocol-pqc.md): ML-DSA-65 roots and operational/VC/evidence signatures, SHA3-512 evidence and commitments, did:sitla:v3, wire/2 and whole-VC/2. Browser passkeys, DPoP/PKCE, transport and provider dependencies retain the explicitly listed limits. E2EE, ZKP and DIDComm are selected only by the parties. Old published signed corpora remain historical, not current admission formats. New history-v3 and complete-VC PQC fixtures have Node/Python/Worker coverage.
+The current breaking cryptographic profile is [SITLA-pqc/1](pages/protocol-pqc.md): ML-DSA-65 roots and operational/VC/evidence signatures, SHA3-512 evidence and commitments, did:sitla:v3, wire/2 and whole-VC/2. Browser passkeys, DPoP/PKCE, transport and provider dependencies retain the explicitly listed limits. E2EE, ZKP, DIDComm and optional confidential computation (MPC) are selected only by the parties; SITLA does not execute or verify those external schemes. See [the confidentiality boundaries and possible future secret-ballot use](pages/protocol.md#41-optional-confidential-computation). Old published signed corpora remain historical, not current admission formats. New history-v3 and complete-VC PQC fixtures have Node/Python coverage.
 
 ## Experimental proposition ranking
 

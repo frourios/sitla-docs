@@ -12,7 +12,7 @@ async function original(item:any,now:number){
  const h=JSON.parse(Buffer.from(item.secured.split('.')[0],"base64url").toString()), a=item.authority;
  const document=a.document??{...historyRoot(a.descriptor),licenses:["CC0-1.0"],history:{profile:"sitla-did-history/4",coverage:"subset",rootDescriptor:a.descriptor,rootTransitions:[],keyHistories:[{rootDescriptor:a.descriptor,series:a.authorization.payload.authorization_series_id,records:[a.authorization],headDigest:historyDigest(a.authorization)}]}};
  const did=document.id;verifyHistory(document,did);
- const grant=a.authorization, key=grant.payload.keys.find((k:any)=>k.id===h.kid&&k.role==="assertion");
+ const grant=a.authorization;assert.ok(["credential-issuance","sitla-online-registration"].includes(grant.payload.purpose));const key=grant.payload.keys.find((k:any)=>k.id===h.kid&&k.role==="assertion");
  assert.ok(key);assert.ok(document.history.keyHistories.some((s:any)=>s.records.some((g:any)=>canonical(g)===canonical(grant))));
  const checked=await verifyCompleteCredential(item.secured,{kty:"AKP",alg:"ML-DSA-65",pub:key.public_key,kid:key.id},now);
  assert.equal(checked.vc.issuer,did);
@@ -52,6 +52,9 @@ test("signed payment exports bind originals, manifest contents and authority wit
  assert.ok(verify(null,Buffer.from(h+'.'+p),publicKey,Buffer.from(s,"base64url")));
  assert.deepEqual(JSON.parse(Buffer.from(p,"base64url").toString()),b.manifest);
  assert.equal(b.manifest.operator,a.did);
+ assert.match(b.manifest.subjectDid,/^did:/);
+ assert.equal(Object.hasOwn(b.manifest,'account'),false);
+
  for(const record of b.records){await original({secured:record.secured,authority:a},f.now);assert.equal(b.manifest.records.find((r:any)=>r.id===record.id).digest,hash(canonical(record)));}
  for(const item of b.attachments)assert.equal(b.manifest.attachments.find((r:any)=>r.kind===item.kind&&r.reference===item.reference).digest,hash(canonical(item)));
  assert.equal(b.manifest.schemaDigest,hash(canonical(b.schema)));

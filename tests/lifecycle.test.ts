@@ -8,7 +8,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { canonical, sha256 } from "../reference/codec.ts";
 import { lifecycleSignatureValid, validateLifecycleReceipt, validateLifecycleRequest } from "../reference/lifecycle.ts";
 
-const root = new URL("../artifacts/lifecycle-v1/", import.meta.url);
+const root = new URL("../artifacts/historical/lifecycle-v1/", import.meta.url);
 const fixture = JSON.parse(await readFile(new URL("examples.json", root), "utf8"));
 const policy = await readFile(new URL(fixture.policy.path, root));
 const publicKey = createPublicKey({ key: fixture.verification_key, format: "jwk" });

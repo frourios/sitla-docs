@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Proposition Ranking Inputs and Contest Design
 
-**Documentation revision: 0.24. Optional verifier/event design guide, December 6, 2026. Draft.**
+**Documentation revision: 0.25. Optional verifier/event design guide, December 6, 2026. Draft.**
 
 This guide accompanies the [DID PageRank calculation](protocol-did-pagerank.md). Anchors, prize rules and acceptable strategies belong to each verifier/event, not SITLA Core. No universal social rank, anchor registry, personhood test, MCP scoring service or automatic prize payment is introduced.
 
@@ -79,4 +79,4 @@ Permission for compensated endorsements/collusion in game rules does not overrid
 
 ## 8. Verification priorities
 
-Keep arithmetic reproduction, securing-format interoperability, financial state-machine behavior, input completeness and behavioral experiments separate. Use the [verification inventory](protocol-verification.md) to select public signed originals, Worker financial-path tests and Python graph arithmetic for the claim being evaluated. A money-bearing event should validate its actual collection, approval, settlement and dispute paths as well as its ranking calculation.
+Keep arithmetic reproduction, securing-format interoperability, financial state-machine behavior, input completeness and behavioral experiments separate. Use the [verification inventory](protocol-verification.md) to select public signed originals and Python graph arithmetic for the claim being evaluated. A money-bearing event should validate its actual collection, approval, settlement and dispute paths as well as its ranking calculation.

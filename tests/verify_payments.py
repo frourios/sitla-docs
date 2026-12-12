@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 
 
 def verify_payments(canonical, b64, verify_passkey):
-    root = Path(__file__).resolve().parents[1] / "artifacts"
+    root = Path(__file__).resolve().parents[1] / "artifacts" / "historical"
     fixture = json.loads((root / "payments-v1/vectors/payments.json").read_text())
     schemas = {}
     deferred_schema = json.loads((root / "payments-v2" / "schemas" / "collection-authorization.schema.json").read_text())

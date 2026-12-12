@@ -3,19 +3,19 @@
     {
       "id": "unfunded-authorization",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "collection-authorize",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -68,19 +68,19 @@
     {
       "id": "refund",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "refund",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -122,19 +122,19 @@
     {
       "id": "settle",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -187,19 +187,19 @@
     {
       "id": "delivery",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "deliver",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -247,19 +247,19 @@
     {
       "id": "missing-duration",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -311,19 +311,19 @@
     {
       "id": "short-duration",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -376,19 +376,19 @@
     {
       "id": "long-duration",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -441,19 +441,19 @@
     {
       "id": "old-acceptance",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "accept",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -502,19 +502,19 @@
     {
       "id": "old-deposit",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "deposit",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -563,19 +563,19 @@
     {
       "id": "unknown-currency",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "USD",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -628,19 +628,19 @@
     {
       "id": "missing-exponent",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -692,19 +692,19 @@
     {
       "id": "unfunded-release",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -756,19 +756,19 @@
     {
       "id": "wrong-deadline",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -821,19 +821,19 @@
     {
       "id": "missing-predecessor",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -885,19 +885,19 @@
     {
       "id": "delivery-missing-author-result",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "deliver",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "assertingDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -939,19 +939,19 @@
     {
       "id": "settle-missing-author-result",
       "value": {
-        "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
         "profile": "sitla-conditional-payment-instruction/2",
         "action": "settle",
         "transactionId": "019a8050-0000-7000-8000-000000000001",
         "buyer": {
-          "id": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
         },
         "seller": {
-          "id": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS",
-          "controllerDid": "did:sitla:v1:QD7OuN_T3RSXT4FqyBXybCS2G2c2rNQasu6RakkxRXjiTJknst3Ha0asCv99BSf60_VRUO6C01z4tYZqnNFt8w"
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
         },
-        "assertingAccount": "https://operator.example/accounts/BBBBBBBBBBBBBBBBBBBBBB",
+        "assertingDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
         "amountMinor": 1000,
         "currency": "JPY",
         "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -993,6 +993,136 @@
           "confirmedByBuyer": true,
           "performanceDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "basis": "buyer-signed-declaration; not operator adjudication"
+        },
+        "jobRequestIds": []
+      }
+    },
+    {
+      "id": "legacy-asserting-account-field",
+      "value": {
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+        "profile": "sitla-conditional-payment-instruction/2",
+        "action": "collection-authorize",
+        "transactionId": "019a8050-0000-7000-8000-000000000001",
+        "buyer": {
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
+        },
+        "seller": {
+          "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+          "controllerDid": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
+        },
+        "amountMinor": 1000,
+        "currency": "JPY",
+        "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "refundAt": null,
+        "instruction": {
+          "escrowId": "019a8050-0000-7000-8000-000000000001",
+          "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "confirmUnderlyingPriceClaim": true,
+          "collectionBeforeOrWithPerformance": true,
+          "authorizeReceipt": true,
+          "dischargeOnStripeCapture": true,
+          "authorizeConditionalRefunds": true
+        },
+        "collectionPolicy": "sitla-collection-agency/1",
+        "approval": {
+          "operationId": "019a8050-0000-7000-8000-000000000022",
+          "evidenceDigest": "5a010efff6fc3f9000398da3eba2afd061f92d697f66014d55ac79f315f26f17"
+        },
+        "limitations": [
+          "Synthetic holder authorization; not proof of completed work."
+        ],
+        "resultPolicies": {
+          "buyer": {
+            "licenses": [
+              "CC0-1.0"
+            ],
+            "didAllowList": []
+          },
+          "seller": {
+            "licenses": [
+              "CC0-1.0"
+            ],
+            "didAllowList": []
+          }
+        },
+        "currencyExponent": 0,
+        "holdSeconds": 7200,
+        "fundedAt": null,
+        "collectionAuthority": {
+          "agent": "https://sitla.frourio.com",
+          "processor": "Stripe",
+          "scope": "identified-transaction-only",
+          "priceDebtDischarge": "valid-stripe-capture",
+          "sellerRemittance": "separate-operator-obligation",
+          "refunds": "original-payment-method-under-fixed-policy"
+        },
+        "jobRequestIds": [],
+        "assertingAccount": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw"
+      }
+    },
+    {
+      "id": "legacy-party-account-alias",
+      "value": {
+        "id": "did:sitla:v3:2oeEkqpN1NihltC7AkhEgwEwcY10VZSmIALDZcWppUWyUj_-8xzeUz6u3OdiAHMUeGHKOfRuPync5908HvnZgw",
+        "profile": "sitla-conditional-payment-instruction/2",
+        "action": "collection-authorize",
+        "transactionId": "019a8050-0000-7000-8000-000000000001",
+        "buyer": {
+          "id": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA",
+          "controllerDid": "did:sitla:v3:e9UlWuKFb8YpYrxYgEKVQtwSY4no39E7XsiaKJ7mjHfj76blJLYVlJ5JmKSiWk9Q2ab9UUj6YXXv_l2TjjeGNA"
+        },
+        "seller": {
+          "id": "https://operator.example/accounts/legacy",
+          "controllerDid": "https://operator.example/accounts/legacy"
+        },
+        "assertingDid": "https://operator.example/accounts/legacy",
+        "amountMinor": 1000,
+        "currency": "JPY",
+        "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "refundAt": null,
+        "instruction": {
+          "escrowId": "019a8050-0000-7000-8000-000000000001",
+          "termsDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "confirmUnderlyingPriceClaim": true,
+          "collectionBeforeOrWithPerformance": true,
+          "authorizeReceipt": true,
+          "dischargeOnStripeCapture": true,
+          "authorizeConditionalRefunds": true
+        },
+        "collectionPolicy": "sitla-collection-agency/1",
+        "approval": {
+          "operationId": "019a8050-0000-7000-8000-000000000022",
+          "evidenceDigest": "5a010efff6fc3f9000398da3eba2afd061f92d697f66014d55ac79f315f26f17"
+        },
+        "limitations": [
+          "Synthetic holder authorization; not proof of completed work."
+        ],
+        "resultPolicies": {
+          "buyer": {
+            "licenses": [
+              "CC0-1.0"
+            ],
+            "didAllowList": []
+          },
+          "seller": {
+            "licenses": [
+              "CC0-1.0"
+            ],
+            "didAllowList": []
+          }
+        },
+        "currencyExponent": 0,
+        "holdSeconds": 7200,
+        "fundedAt": null,
+        "collectionAuthority": {
+          "agent": "https://sitla.frourio.com",
+          "processor": "Stripe",
+          "scope": "identified-transaction-only",
+          "priceDebtDischarge": "valid-stripe-capture",
+          "sellerRemittance": "separate-operator-obligation",
+          "refunds": "original-payment-method-under-fixed-policy"
         },
         "jobRequestIds": []
       }

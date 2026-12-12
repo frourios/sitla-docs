@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # DID PageRank Reference Calculation
 
-**Documentation revision: 0.24. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
+**Documentation revision: 0.25. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
 
 *A verifier computes a score for a particular proposition under an explicit policy. SITLA does not assign a universal score to a person or DID.*
 
@@ -29,7 +29,7 @@ The requirements below apply only to a calculator claiming this candidate profil
 
 Two calculations are directly reproducible only when these inputs match. Different verifiers can publish different results for the same DID and proposition. Different propositions MUST NOT silently share negative evaluations, influence or penalties. Cross-proposition use requires a declared adapter and a separately identified policy.
 
-The anchor vector is a calculator/event input, not a Core DID/VC class or SITLA-wide privileged identity. Core has no global anchor registry or operator-issued social authority. Multiple DIDs per person are legitimate for resilience and selective disclosure of whole credentials; graph structure, accounts and payment relationships cannot identify or forbid common control in this reference.
+The anchor vector is a calculator/event input, not a Core DID/VC class or SITLA-wide privileged identity. Core has no global anchor registry or operator-issued social authority. Multiple DIDs per person are legitimate for resilience and selective disclosure of whole credentials; graph structure, registrations and payment relationships cannot identify or forbid common control in this reference.
 
 The policy MUST distinguish evaluator-reference assertions from proposition evaluations. "I regard this person as a useful judge of this proposition" and "I regard this person as satisfying this proposition" are different statements. A contest MAY explicitly map positive recognition to both roles. Such a mapping is a disclosed assumption, not an implication of a generic endorsement VC. Negative evaluations never become evaluator-reference edges in this candidate profile.
 
@@ -178,7 +178,7 @@ The calculator MAY sign a complete result VC whose issuer is the calculator and 
 
 For public contests, admit and redistribute only originals whose signed policies permit publication; a CC0-only policy is a suitable explicit choice. Private calculations remain subject to the original access/license restrictions and MUST disclose when independent public reproduction is unavailable. Public DID documents keep their existing CC0/no-allowlist contract. Publishing scores does not automatically authorize publishing restricted source credentials.
 
-Originals, issuer authority and snapshot evidence MUST be retained for the advertised verification period. Shared hash-original availability depends on surviving user/dependency/operator pins and legal availability; an uploader closing its account does not erase other valid pins. A calculator still cannot assume an upload URL will remain available for its verification period. A signed dataset proves the publisher committed to that dataset, not that it contains every eligible original. Publish the submission/completeness rule, receipt process and correction window separately.
+Originals, issuer authority and snapshot evidence MUST be retained for the advertised verification period. Shared hash-original availability depends on surviving user/dependency/operator pins and legal availability; an uploader closing its registration does not erase other valid pins. A calculator still cannot assume an upload URL will remain available for its verification period. A signed dataset proves the publisher committed to that dataset, not that it contains every eligible original. Publish the submission/completeness rule, receipt process and correction window separately.
 
 ## 10. Event operation can be independent of live scoring
 

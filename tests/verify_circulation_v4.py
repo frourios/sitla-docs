@@ -12,9 +12,10 @@ def verify_vectors():
     vectors=json.loads((base/'vectors.json').read_text())
     def verify(s):
         validator.validate(s)
+        assert all(p['id'].startswith('did:') and p['controllerDid']==p['id'] for p in (s['buyer'],s['seller']))
         assert s['instruction']['escrowId']==s['transactionId']
         assert s['instruction']['termsDigest']==s['termsDigest']
-        assert s['assertingAccount']==s['buyer' if s['action']=='settle' else 'seller']['id']
+        assert s['assertingDid']==s['buyer' if s['action']=='settle' else 'seller']['id']
         if s['action']!='collection-authorize':
             funded=datetime.fromisoformat(s['fundedAt'].replace('Z','+00:00'))
             deadline=datetime.fromisoformat(s['refundAt'].replace('Z','+00:00'))

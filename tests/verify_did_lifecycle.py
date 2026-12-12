@@ -15,6 +15,8 @@ for r in f['records']:
     p=r['receipt']['payload']; q=r['request']; s=r['receipt']['signature']
     assert 'account_id' not in q and q['subject_did'].startswith('did:sitla:v3:')
     for k in ['operation','operator_id','subject_did','request_id','audience','mandate_id']:assert p[k]==q[k]
+    assert q['purpose']=='registration-lifecycle' and 'account_state' not in p and isinstance(p['registration_state'],str)
+    assert not request.is_valid({**q,'purpose':'account-lifecycle'})
     assert p['request_digest']==digest(q)
     key=next(k for k in f['keys'] if k['kid']==s['key_id'])
     assert s['suite']=='ML-DSA-65' and ML_DSA_65.verify(b64(key['pub'],1952),encoded(p),b64(s['value'],3309))

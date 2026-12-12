@@ -6,7 +6,7 @@ import test from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { validateAccountIdentifierSubject, validateAccountIdentifierTransition } from "../reference/account-id.ts";
 
-const root = new URL("../artifacts/account-id-v1/", import.meta.url);
+const root = new URL("../artifacts/historical/account-id-v1/", import.meta.url);
 const schema = JSON.parse(await readFile(new URL("subject.schema.json", root), "utf8"));
 const examples = JSON.parse(await readFile(new URL("examples.json", root), "utf8"));
 const validate = new Ajv2020({ strict: true }).compile(schema);

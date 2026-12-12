@@ -10,7 +10,7 @@ The files use erasable TypeScript. Node.js 26 can import `codec.ts` directly wit
 
 `webauthn.ts` verifies the named ES256 approval profile using independently enrolled RP credentials and the original clientDataJSON bytes. It does not perform browser enrollment, attest hardware, provide an approval UI, maintain a replay/counter/epoch database or execute payments. Those remain authenticated RP duties. The JSON DID adapter explicitly rejects JSON-LD representation requests.
 
-`policy_digest` and operator policy references hash exact resource bytes, including whitespace/newlines; fixture policy bytes are published under `artifacts/wire-v1/policies/`. Wire records use `sitla-wire/1`, stable native contexts such as `SITLA/root/1`, and stable approval/service domains. Prose revision 0.24 is documentary metadata, not a signature invalidation switch. Legacy v0.1/v0.2 fixtures retain their original contexts and byte identities.
+`policy_digest` and operator policy references hash exact resource bytes, including whitespace/newlines; fixture policy bytes are published under `artifacts/historical/wire-v1/policies/`. Wire records use `sitla-wire/1`, stable native contexts such as `SITLA/root/1`, and stable approval/service domains. Prose revision 0.25 is documentary metadata, not a signature invalidation switch. Legacy v0.1/v0.2 fixtures retain their original contexts and byte identities.
 
 Run `npm run test:mutation` for targeted guard-removal checks, independently of `npm test`. The mutation runner imports each temporary mutant before testing so syntax/import failures cannot masquerade as detected security omissions. It checks the core guards and the named payment, circulation and history supplements; see the selected checks and total in the runner output. This is not exhaustive or a production-verifier claim.
 
@@ -20,7 +20,7 @@ CI installs Python verification dependencies from `tests/requirements.lock` with
 
 `lifecycle.ts` validates the separate `sitla-account-lifecycle/1` request/receipt contract and an accepted-key Ed25519 receipt signature. Trusted context comes from the host, not request JSON. It does not authenticate users, approve deletion, maintain a token/mandate store, interrupt jobs, settle payments, purge storage or prove erasure. Its signed fixtures are synthetic operator assertions only.
 
-The [verification inventory](../pages/protocol-verification.md) maps these reference implementations, their Python counterparts, Worker tests and model checks to the covered profiles. Historical wire/passkey/account/lifecycle helpers retain their original contracts. `webauthn_origin_missing` distinguishes absent client origin from `webauthn_origin` (unaccepted origin) and `webauthn_cross_origin` (cross/top-origin context).
+The [verification inventory](../pages/protocol-verification.md) maps these reference implementations, their Python counterparts and model checks to the covered profiles. Historical wire/passkey/account/lifecycle helpers retain their original contracts. `webauthn_origin_missing` distinguishes absent client origin from `webauthn_origin` (unaccepted origin) and `webauthn_cross_origin` (cross/top-origin context).
 
 `payments.ts` supplies the optional online/Stripe payment-subject, operator-JWS, historical Ed25519 approval and evidence-page checks. See [the exact public artifact scope](../pages/protocol-payment-wire.md). It reuses restricted canonical bytes but does not modify frozen wire/1. Its `sitla-online-account` grant semantics belong to this adapter; public fixtures do not verify live provider execution, current epochs/status, passkey payment attachment envelopes or complete history. These historical Ed25519 holder/operator fixtures are distinct from current ML-DSA-65 whole-VC signatures. `tests/verify_payments.py` independently checks the CC0 fixture set in existing CI. Regenerate synthetic payment data manually with Node 26 `node tests/generate-payments.ts`; never publish signing keys.
 
@@ -28,7 +28,7 @@ The [verification inventory](../pages/protocol-verification.md) maps these refer
 
 ## Selective disclosure circulation
 
-`sd-jwt.ts` verifies the restricted `SITLA-sd-jwt/1` issuer-signature/disclosure profile with native Node Ed25519. It has no network access and does not accept an issuer as trustworthy, resolve root authority, verify fresh holder possession or fetch status. `artifacts/circulation-v1/vectors.json` contains nonpersonal public fixtures, not issuer private keys. Node and `tests/verify_sd_jwt.py` independently reproduce two positive and four negative fixtures. This limited fixture coverage is distinct from legacy wire/payment conformance and from live MCP integration tests.
+`sd-jwt.ts` verifies the restricted `SITLA-sd-jwt/1` issuer-signature/disclosure profile with native Node Ed25519. It has no network access and does not accept an issuer as trustworthy, resolve root authority, verify fresh holder possession or fetch status. `artifacts/historical/circulation-v1/vectors.json` contains nonpersonal public fixtures, not issuer private keys. Node and `tests/verify_sd_jwt.py` independently reproduce two positive and four negative fixtures. This limited fixture coverage is distinct from legacy wire/payment conformance and from live MCP integration tests.
 
 ## DID history specification boundary
 

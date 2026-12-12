@@ -76,7 +76,7 @@ def verify(compact, key):
     return result
 
 for filename in ("vectors.json", "supplemental-vectors.json"):
-    vectors=json.loads((Path(__file__).parent.parent/'artifacts/circulation-v1'/filename).read_text())
+    vectors=json.loads((Path(__file__).parent.parent/'artifacts/historical/circulation-v1'/filename).read_text())
     for item in vectors['positive']:
         assert verify(item['secured'],vectors['publicKey'])['credentialSubject']['claims']==item['claims'], item['id']
     for item in vectors['negative']:

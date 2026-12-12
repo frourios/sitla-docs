@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { paymentSchemas, verifyPaymentCredential, verifyPaymentApproval, verifyPaymentHistory, verifyPaymentBundle } from "../reference/payments.ts";
-const vectors = JSON.parse(await readFile(new URL("../artifacts/payments-v1/vectors/payments.json", import.meta.url), "utf8"));
+const vectors = JSON.parse(await readFile(new URL("../artifacts/historical/payments-v1/vectors/payments.json", import.meta.url), "utf8"));
 const schemas = await paymentSchemas();
 function verify(item: any) {
   const subject = verifyPaymentCredential(item.record, vectors.acceptedKeys, vectors.expectedIssuer, schemas);
@@ -27,7 +27,7 @@ test("signed evidence pages bind records, attachments, keys and metadata without
 });
 
 test("supplemental WebAuthn payment attachment requires independently trusted enrollment and binds the payment amount", async () => {
-  const fixture = JSON.parse(await readFile(new URL("../artifacts/payments-v2/passkey-settlement.json", import.meta.url),"utf8"));
+  const fixture = JSON.parse(await readFile(new URL("../artifacts/historical/payments-v2/passkey-settlement.json", import.meta.url),"utf8"));
   function verifyPasskey(item: any, registered = fixture.trustedEnrollment) {
     const subject = verifyPaymentCredential(item.record,fixture.acceptedKeys,fixture.expectedIssuer,schemas);
     verifyPaymentApproval(subject,item.evidence,schemas,fixture.expectedIssuer,registered);

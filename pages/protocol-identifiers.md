@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # DID Identity and Service Registration
 
-**SITLA Protocol v0.24 — DID-only identity draft. License: CC0-1.0.**
+**SITLA Protocol v0.25 — DID-only identity draft. License: CC0-1.0.**
 
 ## 1. External identity
 
@@ -41,4 +41,4 @@ Future signed actions may use the newly authorized DID under the declared workfl
 
 The old `sitla-account/1`, `sitla-account-id/1`, `sitla-account-handle/1` and lifecycle/2 artifacts are frozen historical regression corpora. They are not current issuance, login, presentation or alias formats. Do not rewrite their signed bytes or admit them through a compatibility fallback. Current lifecycle receipts use `sitla-identity-lifecycle/3` with `subject_did`; implementation IDs stay outside that contract.
 
-Worker tests cover DID-only enrollment/login and discovery, exact recipients, authorized root rotation, session invalidation, rejected old aliases and fresh starts without old authority. Public history/4 vectors independently cover the underlying chain signatures and conflicts; those checks alone do not certify the service's routing/database implementation.
+Public history/4 vectors independently cover the underlying chain signatures and conflicts. DID-only enrollment/login, discovery routing, session invalidation and database behavior have no public executable verification here and are not certified by those vectors.

@@ -1,6 +1,6 @@
 # Media References and Optional Hosting
 
-*SITLA Protocol v0.24 — Media Handling Requirements*\
+*SITLA Protocol v0.25 — Media Handling Requirements*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## 1. Hosting Is an Optional Capability
@@ -45,7 +45,7 @@ If the operator fetches/proxies a resource, enforce scheme/origin/network policy
 
 **MEDIA-6.** Export supported credential bytes with their original media references and any signed integrity metadata. Explain which hosted files are exportable and which external resources remain the holder's responsibility. Exporting a link is not a promise to archive its contents, preserve an external account or transfer another provider's access permissions. Do not rewrite a signed VC just to substitute a local media URL; use a separately identified derivative with its own provenance if needed.
 
-Follow [Account Lifecycle](protocol-lifecycle.md) for operator-held files, caches and issued access links. Declaration of URL-only support does not exempt retained previews/caches from deletion, retention or disclosure policy. Deleting an operator account or withdrawing a mandate stops that operator's authority; it does not delete a third-party upload, invalidate a third-party link, erase a recipient's copy or revoke another issuer's credential. Report actual expiry/status and uncertainty; do not claim instantaneous worldwide removal.
+Follow [Registration Lifecycle](protocol-lifecycle.md) for operator-held files, caches and issued access links. Declaration of URL-only support does not exempt retained previews/caches from deletion, retention or disclosure policy. Deleting an operator registration or withdrawing a mandate stops that operator's authority; it does not delete a third-party upload, invalidate a third-party link, erase a recipient's copy or revoke another issuer's credential. Report actual expiry/status and uncertainty; do not claim instantaneous worldwide removal.
 
 | Requirements | Conformance case | Expected behavior |
 | --- | --- | --- |
@@ -53,6 +53,6 @@ Follow [Account Lifecycle](protocol-lifecycle.md) for operator-held files, cache
 | MEDIA-2–3 | Change destination bytes or supply a viewing-page URL | Signature on the reference remains distinct from content verification; mismatch/unavailable is not success |
 | MEDIA-4 | Reveal a paid link, then forward it or revoke the VC | Disclose the destination's actual controls; no implied purchaser-only access or external recall |
 | MEDIA-5 | Receive a tracking link, internal-network redirect or hostile caption | No automatic contact or tool authority; fetching follows declared policy and resource limits |
-| MEDIA-6 | Export/delete an account containing URLs, cached previews and hosted files | Preserve signed references on export; enforce local deletion policy without claims about external copies |
+| MEDIA-6 | Export/delete a registration containing URLs, cached previews and hosted files | Preserve signed references on export; enforce local deletion policy without claims about external copies |
 
 These are requirements and adversarial scenarios, not implemented media adapters or executed conformance fixtures. Node/Python wire tests do not certify media fetchers, hosting, third-party providers or content preservation.

@@ -17,4 +17,4 @@ const negative=[
 ].map(([id,value])=>({id,...issue(value)}));
 negative.push({...positive[0],id:"sd-serialization",secured:positive[0].secured+"~"} as any);
 const changed=positive[1].secured.split(".");const payload=JSON.parse(Buffer.from(changed[1],"base64url").toString());payload.didAllowList.push("did:sitla:v1:attacker");changed[1]=b64(payload);negative.push({id:"tampered-allowlist",secured:changed.join(".")} as any);
-await writeFile(new URL("../artifacts/circulation-v2/credentials.json",import.meta.url),JSON.stringify({profile:"SITLA-vc-jwt/1",now:1795737602,publicKey:{...publicKey.export({format:"jwk"}),kid},peer,positive,negative},null,2)+"\n");
+await writeFile(new URL("../artifacts/historical/circulation-v2/credentials.json",import.meta.url),JSON.stringify({profile:"SITLA-vc-jwt/1",now:1795737602,publicKey:{...publicKey.export({format:"jwk"}),kid},peer,positive,negative},null,2)+"\n");

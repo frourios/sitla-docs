@@ -6,7 +6,7 @@ import test from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { validateAccountBindingSubject, validateAccountBindingTransition, validateAccountHandleSubject, validateHandleAccountBinding } from "../reference/account-id.ts";
 
-const artifacts = new URL("../artifacts/", import.meta.url);
+const artifacts = new URL("../artifacts/historical/", import.meta.url);
 const load = async (name: string) => JSON.parse(await readFile(new URL(name, artifacts), "utf8"));
 const accounts = await load("account-v1/examples.json");
 const handles = await load("account-handle-v1/examples.json");

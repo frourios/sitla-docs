@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {paymentSchemas} from "../reference/payments.ts";
 import {verifyPaymentExport} from "../reference/payment-export.ts";
-const fixture=JSON.parse(await readFile(new URL("../artifacts/payments-v2/sd-jwt-passkey-export.json",import.meta.url),"utf8"));
+const fixture=JSON.parse(await readFile(new URL("../artifacts/historical/payments-v2/sd-jwt-passkey-export.json",import.meta.url),"utf8"));
 const schemas=await paymentSchemas();
 const run=(bundle:any,key=fixture.acceptedOperatorKey,enrollment=fixture.trustedEnrollment)=>verifyPaymentExport(bundle,fixture.expectedOperator,key,fixture.approvalOperator,enrollment,schemas);
 test("historical SD-JWT export authenticates manifest, disclosures and WebAuthn payment approval",async()=>{

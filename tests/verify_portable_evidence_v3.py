@@ -14,6 +14,7 @@ base=Path(__file__).resolve().parents[1]/'artifacts/portable-state-v3'
 def sha(s): return hashlib.sha3_512(s.encode()).hexdigest()
 def original(item,now):
     a=item['authority']; g=a['authorization']
+    assert g['payload']['purpose'] in ('credential-issuance','sitla-online-registration')
     document=a.get('document') or {**root(a['descriptor']), 'licenses':['CC0-1.0'], 'history':dict(profile='sitla-did-history/4',coverage='subset',rootDescriptor=a['descriptor'],rootTransitions=[],keyHistories=[dict(rootDescriptor=a['descriptor'],series=g['payload']['authorization_series_id'],records=[g],headDigest=digest(g))])}
     verify_history(document,document['id'])
     h=decode(item['secured'].split('.')[0]); g=a['authorization']
@@ -56,6 +57,7 @@ k=next(k for k in a['authorization']['payload']['keys'] if k['id']==header['kid'
 from verify_complete_vc_pqc import b64
 from dilithium_py.ml_dsa import ML_DSA_65
 assert ML_DSA_65.verify(b64(k['public_key']),(h+'.'+p).encode(),b64(s))
+assert b['manifest']['subjectDid'].startswith('did:') and 'account' not in b['manifest']
 assert decode(p)==b['manifest'] and b['manifest']['operator']==a['did']
 for r in b['records']:
     original(dict(secured=r['secured'],authority=a),f['now'])

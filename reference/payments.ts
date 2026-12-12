@@ -12,9 +12,9 @@ export const paymentSchemaNames = ["collection-authorization", "conditional-inst
 export async function paymentSchemas() {
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   const result = new Map();
-  for (const name of paymentSchemaNames) result.set(name, ajv.compile(JSON.parse(await readFile(new URL(`../artifacts/payments-v1/schemas/${name}.schema.json`, import.meta.url), "utf8"))));
-  result.set("collection-authorization-v2", ajv.compile(JSON.parse(await readFile(new URL("../artifacts/payments-v2/schemas/collection-authorization.schema.json", import.meta.url), "utf8"))));
-  for (const name of ["approved-action", "passkey-approved-action", "operational-key-authorization", "request-evidence"]) result.set(name, ajv.compile(JSON.parse(await readFile(new URL(`../artifacts/wire-v1/schemas/${name}.schema.json`, import.meta.url), "utf8"))));
+  for (const name of paymentSchemaNames) result.set(name, ajv.compile(JSON.parse(await readFile(new URL(`../artifacts/historical/payments-v1/schemas/${name}.schema.json`, import.meta.url), "utf8"))));
+  result.set("collection-authorization-v2", ajv.compile(JSON.parse(await readFile(new URL("../artifacts/historical/payments-v2/schemas/collection-authorization.schema.json", import.meta.url), "utf8"))));
+  for (const name of ["approved-action", "passkey-approved-action", "operational-key-authorization", "request-evidence"]) result.set(name, ajv.compile(JSON.parse(await readFile(new URL(`../artifacts/historical/wire-v1/schemas/${name}.schema.json`, import.meta.url), "utf8"))));
   return result;
 }
 export const paymentDigest = (value: unknown) => sha256(canonical(value));

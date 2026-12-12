@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { verifySDJWT } from "../reference/sd-jwt.ts";
-const fixtures = ["vectors.json", "supplemental-vectors.json"].map(name => JSON.parse(readFileSync(new URL("../artifacts/circulation-v1/" + name, import.meta.url), "utf8")));
+const fixtures = ["vectors.json", "supplemental-vectors.json"].map(name => JSON.parse(readFileSync(new URL("../artifacts/historical/circulation-v1/" + name, import.meta.url), "utf8")));
 test("circulation subset reproduces original issuer signatures and selective claim values",async()=>{
  for (const vectors of fixtures) {
  for (const item of vectors.positive) {

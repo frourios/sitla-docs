@@ -80,7 +80,7 @@ def verify_complete_vc(secured, key, now=None):
     return p
 
 def verify_vectors():
-    f = json.loads((Path(__file__).parent.parent/'artifacts/circulation-v2/credentials.json').read_text())
+    f = json.loads((Path(__file__).parent.parent/'artifacts/historical/circulation-v2/credentials.json').read_text())
     for item in f['positive']:
         verify_complete_vc(item['secured'], f['publicKey'], f['now'])
     for item in f['negative']:

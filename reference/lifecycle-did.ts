@@ -8,9 +8,9 @@ const sha3Digest = (v: string | Uint8Array) => createHash("sha3-512").update(v).
 export interface LifecycleRequest {
   protocol: "sitla-wire/2";
   profile: "sitla-identity-lifecycle/3";
-  operation: "logout" | "logout-all" | "revoke-mandate" | "delete-account";
+  operation: "logout" | "logout-all" | "revoke-mandate" | "delete-registration";
   operator_id: string; subject_did: string; request_id: string; audience: string;
-  purpose: "account-lifecycle"; challenge: string; issued_at: string; expires_at: string;
+  purpose: "registration-lifecycle"; challenge: string; issued_at: string; expires_at: string;
   policy_digest: string; session_epoch: number; recovery_epoch: number;
   idempotency_key: string; mandate_id: string | null;
 }
@@ -21,7 +21,7 @@ export interface LifecycleReceipt {
   state: "accepted" | "processing" | "completed" | "rejected";
   recorded_at: string; effective_at: string | null; completed_at: string | null;
   session_epoch: number; session_scope: string; mandate_scope: string;
-  account_state: string; credential_scope: string; status_ref: string | null;
+  registration_state: string; credential_scope: string; status_ref: string | null;
   retained_records: { category: string; purpose: string; basis: string; retention_until: string | null; retention_criteria: string | null }[];
   error: string | null;
 }
@@ -59,7 +59,7 @@ export function validateLifecycleReceipt(request: LifecycleRequest, receipt: Lif
     if (receipt.completed_at !== null && (parseTime(receipt.completed_at) < cutoff || parseTime(receipt.completed_at) > recorded)) throw new Error("lifecycle_receipt_time_invalid");
   }
   if (receipt.state !== "rejected") {
-    if (["logout-all", "delete-account"].includes(request.operation)) {
+    if (["logout-all", "delete-registration"].includes(request.operation)) {
       if (receipt.session_epoch <= request.session_epoch) throw new Error("lifecycle_epoch_not_advanced");
     } else if (receipt.session_epoch !== request.session_epoch) throw new Error("lifecycle_unrelated_epoch_change");
   }

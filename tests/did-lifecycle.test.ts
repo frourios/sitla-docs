@@ -19,6 +19,14 @@ test('DID lifecycle/3 authenticates real signed receipts and exact subject bindi
   assert.ok(lifecycleSignatureValid(r.receipt,k.kid,createPublicKey({key:k,format:'jwk'})));
   assert.equal(r.request.profile,'sitla-identity-lifecycle/3');assert.match(r.request.subject_did,/^did:sitla:v3:/);
   assert.equal(Object.hasOwn(r.request,'account_id'),false);
+  assert.equal(r.request.purpose,'registration-lifecycle');
+  assert.equal(Object.hasOwn(r.receipt.payload,'account_state'),false);
+  assert.equal(typeof r.receipt.payload.registration_state,'string');
+  assert.equal(request({...r.request,purpose:'account-lifecycle'}),false);
+  if(r.request.operation==='delete-registration')assert.equal(request({...r.request,operation:'delete-account'}),false);
+  const oldState=structuredClone(r.receipt);oldState.payload.account_state=oldState.payload.registration_state;delete oldState.payload.registration_state;
+  assert.equal(signed(oldState),false);
+
   const alias={...r.request,subject_did:'https://operator.example/accounts/'+'A'.repeat(22)};
   assert.equal(request(alias),false);
   assert.throws(()=>validateLifecycleReceipt({...r.request,subject_did:'did:sitla:v3:'+'A'.repeat(86)},r.receipt.payload));

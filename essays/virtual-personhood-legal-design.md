@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Legal Design Notes for Virtual Personhood
 
-**Documentation v0.24 — comparative institutional design, December 12, 2026. Legislative proposals and legal analogies, not current law for AI or a legal opinion on a particular arrangement.**
+**Documentation v0.25 — comparative institutional design, December 12, 2026. Legislative proposals and legal analogies, not current law for AI or a legal opinion on a particular arrangement.**
 
 Existing property registers, company law and laws concerning natural persons offer different building blocks for the [virtual-person vision](virtual-personhood-vision.md). Combining them requires explicit legislation or other lawful institutional arrangements. A DID, VC, private registry or community's acceptance does not itself establish statutory personality, ownership, nationality or authority for a public body.
 

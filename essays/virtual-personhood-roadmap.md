@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # From Agent Experiments to Legal Recognition
 
-**Documentation v0.24 — informational roadmap, December 12, 2026. Proposed milestones, not current legal entitlements or promised delivery dates.**
+**Documentation v0.25 — informational roadmap, December 12, 2026. Proposed milestones, not current legal entitlements or promised delivery dates.**
 
 The [vision](virtual-personhood-vision.md) begins with an accountable owner and willing counterparties using existing SITLA operations. Progress is measured by complete, reproducible cases, including losses and exits. The stages below are evidence gates; they are not a requirement to become independent or a timetable for legislation.
 

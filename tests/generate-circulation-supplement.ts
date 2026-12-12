@@ -34,7 +34,7 @@ const negative = [
   { id: "unsupported-critical-header", secured: secured({ ...header, crit: ["fixture"] }) },
   { id: "unsupported-disclosure-algorithm", secured: secured(header, { ...payload, _sd_alg: "sha-512" }) },
 ];
-await writeFile(new URL("../artifacts/circulation-v1/supplemental-vectors.json", import.meta.url), JSON.stringify({
+await writeFile(new URL("../artifacts/historical/circulation-v1/supplemental-vectors.json", import.meta.url), JSON.stringify({
   profile: "SITLA-sd-jwt/1", scope: "Nonpersonal supplemental parser and issuer metadata validation; historical original vectors unchanged.",
   publicKey: key,
   positive: [{ id: "trust-reference-array", secured: valid, claims: { links: ["https://example.com/portfolio"] } }],

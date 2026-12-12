@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Frozen Payment Schema Contracts
 
-**Specification revision: 0.24. Profiles: `sitla-payment-schema-lock/2`, `sitla-payment-validation/2`, `sitla-payment-schema-recovery/1`. Draft.**
+**Specification revision: 0.25. Profiles: `sitla-payment-schema-lock/2`, `sitla-payment-validation/2`, `sitla-payment-schema-recovery/1`. Draft.**
 
 ## 1. Freeze before accepting the procedure
 
@@ -26,7 +26,7 @@ Money, parties, result licensing, result/performance digests, hold deadlines and
 
 ## 2. Retain the actual validators and schema originals
 
-Dedicated transaction pins retain every referenced schema independently of ordinary user/dependency pins and current operator catalog entries. The operator or a participant closing an account does not release these pins. They remain associated with the financial evidence retention lifecycle, including completed contracts; this is not a deletion of legitimately held evidence or a promise that legal removal cannot apply.
+Dedicated transaction pins retain every referenced schema independently of ordinary user/dependency pins and current operator catalog entries. The operator or a participant closing a registration does not release these pins. They remain associated with the financial evidence retention lifecycle, including completed contracts; this is not a deletion of legitimately held evidence or a promise that legal removal cannot apply.
 
 The reference Worker retains the bounded Draft 2020-12 validator in `schema-definition-v2.ts`, separately from the current-admission facade, with 16 KiB definitions, depth 16, 128 schema nodes and a 1,000,000-access work budget. The [bounded semantics](protocol-schema-semantics.md) is normative; no JavaScript package version is contractual. WorkResult/2 structural rules are retained separately in `work-result-v2.ts`, including the v1 JPY floor and bindings. New incompatible validators/state rules require new profiles and retained dispatch handlers, not changes to the interpretation of these identifiers. An unavailable/unsupported profile pauses execution; it is never treated as the newest supported profile.
 
@@ -93,4 +93,4 @@ Reissuing a work declaration, revoking an already-adopted WorkResult or deleting
 
 ## System-schema suppression boundary
 
-Only privileged legal-order suppression can stop operator-generated system schemas. Ordinary issuer-request, account revocation and catalog updates cannot trigger this recovery path. The portable definition tombstone prevents another wrapper or a regenerated catalog entry from bypassing the stop. This zero-user `/2` cutover does not reinterpret persisted `/1` snapshots; unsupported snapshots pause pending explicit offline reconciliation.
+Only privileged legal-order suppression can stop operator-generated system schemas. Ordinary issuer-request, registration revocation and catalog updates cannot trigger this recovery path. The portable definition tombstone prevents another wrapper or a regenerated catalog entry from bypassing the stop. This zero-user `/2` cutover does not reinterpret persisted `/1` snapshots; unsupported snapshots pause pending explicit offline reconciliation.

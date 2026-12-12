@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Versioned Work Results and Purchase Evidence
 
-**Specification revision: 0.24. Reference application behavior. Draft.**
+**Specification revision: 0.25. Reference application behavior. Draft.**
 
 ## 1. Separate work versions from purchase decisions
 
@@ -24,7 +24,7 @@ Before opening Checkout, commit `workResultSelection` into the purchase original
 - The original schema reference (including its SRI pin), validation profile and the purchase's immutable schema-lock digest. Engine/state profiles and actual schema originals remain in that fixed schema contract.
 - Role, work/purchase identifiers, admission operation and evidence origin.
 
-Retries and financial reconciliation use these purchase bindings, never mutable work heads. If interruption occurs between reservation and materialization, recover only the purchase's committed `workResultSelection`. A missing selection is not reconstructed from today's work heads. Updating a work VC, closing an account or removing an ordinary custody copy does not change adopted purchase evidence. Vault collection treats version history and purchase bindings as independent retention roots.
+Retries and financial reconciliation use these purchase bindings, never mutable work heads. If interruption occurs between reservation and materialization, recover only the purchase's committed `workResultSelection`. A missing selection is not reconstructed from today's work heads. Updating a work VC, closing a registration or removing an ordinary custody copy does not change adopted purchase evidence. Vault collection treats version history and purchase bindings as independent retention roots.
 
 ## 3. Authorization-first purchases
 

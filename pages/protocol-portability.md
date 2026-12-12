@@ -1,6 +1,6 @@
 # Portability and Disaster Profile
 
-*SITLA Protocol v0.24 — Optional Design Profile*\
+*SITLA Protocol v0.25 — Optional Design Profile*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 
@@ -60,7 +60,7 @@ The staffed verifier validates the issuer signature and policy on its device. A 
 
 **OFF-8.** Store minimal encrypted event receipts at holder and verifier: random receipt ID, event domain, presentation digest, actor/authority scope, observations and decision. Local consumption is atomic. On reconnection, authorized authorities recheck available status, exchange only permitted records, flag duplicates/conflicts and append reconciliation outcomes without rewriting historical observations. No automatic recovery of physical goods or publication of private beneficiary/location histories follows.
 
-**DEDUP-1 — experimental, not baseline.** An authority may later introduce an event-scoped tag from an issuer-certified stable holder secret and the authority-selected canonical event domain. Its audited proof must bind the tag, eligible subject, stable lineage and expected domain; rotation or self-created accounts cannot create new entitlement lineages. Accepted authorities/issuers and cross-office event naming are part of that profile. No concrete PRF/circuit is approved here.
+**DEDUP-1 — experimental, not baseline.** An authority may later introduce an event-scoped tag from an issuer-certified stable holder secret and the authority-selected canonical event domain. Its audited proof must bind the tag, eligible subject, stable lineage and expected domain; rotation or self-created registrations cannot create new entitlement lineages. Accepted authorities/issuers and cross-office event naming are part of that profile. No concrete PRF/circuit is approved here.
 
 Hashing a public presentation key with an event is not an anonymous-person guarantee: new keys evade deduplication and public keys can enable correlation. A valid event tag intentionally links records **within that event**, not across unrelated events. Proof and leakage analysis, storage/access policy and issuer enrollment assumptions are prerequisites. Tags can accelerate authorized reconciliation but do not prevent partition-time duplicate acceptance, unequal issuer records or colluding issuers. Do not advertise this capability before implementation and review.
 
@@ -81,3 +81,5 @@ Hashing a public presentation key with an event is not an anonymous-person guara
 | DRILL-1 | Run staffed outage drill with old caches and device failure | Recorded operational outcome, not only a cryptographic test result |
 
 This profile is proposed. It depends on the [Core](protocol.md), actual securing-format support and, for proofs, the [Proof Package Profile](protocol-packages.md). It offers no offline financial settlement. The same public-world limits as Core Section 2 apply.
+
+Optional external confidential computation (MPC) may complement peer transport and proofs; see [Core confidentiality boundaries](protocol.md#41-optional-confidential-computation) for assumptions and possible future secret-ballot use. It adds no SITLA computation, tallying or output-verification capability and does not relax current complete-VC admission requirements.

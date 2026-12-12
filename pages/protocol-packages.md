@@ -1,6 +1,6 @@
 # External Proof Package Notes
 
-*SITLA Protocol v0.24 — Non-normative external implementation notes*\
+*SITLA Protocol v0.25 — Non-normative external implementation notes*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 
@@ -50,7 +50,7 @@ No automatic package-controlled builds/plugins/witness generators get vault, hos
 
 *Bind the requested predicates to one subject and one context. Verify against the buyer's pinned keys.*
 
-**ZK-1.** Requests fix package/circuit/key digests, parameters, audience, purpose, challenge, expiry, accepted anchors, subject/account commitment and status policy. Multiple proofs share a session-scoped subject commitment or audited composition relation; separate people's claims cannot be combined. Identify whether account mapping depends on the named custodian or an independent issuer.
+**ZK-1.** Requests fix package/circuit/key digests, parameters, audience, purpose, challenge, expiry, accepted anchors, subject/registration commitment and status policy. Multiple proofs share a session-scoped subject commitment or audited composition relation; separate people's claims cannot be combined. Identify whether registration mapping depends on the named custodian or an independent issuer.
 
 **ZK-2.** Return request digest, package references, proofs, verified public outputs and per-issuer status observations. Derive display values from verified inputs. A substituted weaker circuit or different dependency/key fails, even if signed by a known author. Hosted-only verification reports its actual operator. Consent, scope, entitlement and query/work quotas precede proving; unrestricted threshold/predicate oracles and unsalted low-entropy commitments are excluded.
 
@@ -66,3 +66,5 @@ No automatic package-controlled builds/plugins/witness generators get vault, hos
 | ZK-1–2 | Mix subjects/context, swap keys or weaken a predicate | Required relation fails; acceptance does not relabel invalid proof |
 
 Any catalog, resolver/proxy, verifier, circuit audit or device prover discussed here belongs to an independent external implementation; none is a SITLA roadmap commitment or service capability. Record download sizes, compile/prove/verify percentiles, memory, failures and cold starts with hardware/versions. [Disaster deployment](protocol-portability.md) additionally needs cached prover assets when device proving is required.
+
+Optional external confidential computation (MPC) may complement peer transport and proofs; see [Core confidentiality boundaries](protocol.md#41-optional-confidential-computation) for assumptions and possible future secret-ballot use. It adds no SITLA computation, tallying or output-verification capability and does not relax current complete-VC admission requirements.

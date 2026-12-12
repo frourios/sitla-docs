@@ -20,7 +20,7 @@ test("reference parser enforces byte/nesting budgets and strict calendar dates",
 });
 
 test("DID representation is JSON-only and editorial revisions preserve old root IDs", async () => {
-  const legacy = JSON.parse(await readFile(new URL("../artifacts/v0.2/vectors/core.json", import.meta.url), "utf8"));
+  const legacy = JSON.parse(await readFile(new URL("../artifacts/historical/v0.2/vectors/core.json", import.meta.url), "utf8"));
   const descriptor = legacy.descriptor;
   assert.equal(didDocument(descriptor).id, legacy.positive.find(item => item.expected_did).expected_did);
   assert.throws(() => didDocument(descriptor, "application/did+ld+json"), /representation_not_supported/);
@@ -29,7 +29,7 @@ test("DID representation is JSON-only and editorial revisions preserve old root 
 });
 
 test("synced passkeys accept BE/BS with zero counters and reject signed malformed ceremonies", async () => {
-  const vectors = JSON.parse(await readFile(new URL("../artifacts/wire-v1/vectors/passkey-synced.json", import.meta.url), "utf8"));
+  const vectors = JSON.parse(await readFile(new URL("../artifacts/historical/wire-v1/vectors/passkey-synced.json", import.meta.url), "utf8"));
   const positive = vectors.positive.find(item => item.id === "passkey-synced-zero-counter").value;
   const credential = vectors.webauthn_credentials[positive.proof.credential_id];
   const authenticator = Buffer.from(positive.proof.authenticator_data, "base64url");

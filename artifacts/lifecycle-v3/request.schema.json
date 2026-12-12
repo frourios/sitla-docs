@@ -15,7 +15,7 @@
         "logout",
         "logout-all",
         "revoke-mandate",
-        "delete-account"
+        "delete-registration"
       ]
     },
     "operator_id": {
@@ -37,7 +37,7 @@
       "maxLength": 2048
     },
     "purpose": {
-      "const": "account-lifecycle"
+      "const": "registration-lifecycle"
     },
     "challenge": {
       "type": "string",
