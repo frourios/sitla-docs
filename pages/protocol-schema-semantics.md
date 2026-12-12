@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Bounded JSON Schema Semantics
 
-**Revision 0.23. Profiles: `sitla-upload-schema/2`, `sitla-json-schema/2`. Draft.**
+**Revision 0.24. Profiles: `sitla-upload-schema/2`, `sitla-json-schema/2`. Draft.**
 
 ## 1. Meaning and admission
 

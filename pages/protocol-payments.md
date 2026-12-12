@@ -1,6 +1,6 @@
 # Portable Payment Records
 
-*SITLA Protocol v0.23 — Required for Operator-Mediated Marketplace Payments*\
+*SITLA Protocol v0.24 — Required for Operator-Mediated Marketplace Payments*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 The [Collection Agency](protocol-collection-agency.md) profile covers seller-authorized receipt, capture-time price debt discharge and prospective withdrawal across supported payment paths.
@@ -102,12 +102,12 @@ These are provider-neutral duties. The optional [Public Payment Wire Artifacts](
 
 *An authorized counterparty can inspect limited retained signals without receiving old identities or private case files.*
 
-**PAY-HISTORY-1.** The optional online tool `get_counterparty_payment_history` implements the Core REC-6 recommendation with [public TypeScript definitions](../reference/counterparty-history.ts). It requires a normal authenticated sender-bound session; presentation/read mandates do not authorize it. The request contains exactly:
+**PAY-HISTORY-1.** The optional online tool `get_counterparty_payment_history` implements the Core REC-6 recommendation with [public TypeScript definitions](../reference/counterparty-did.ts). It requires a normal authenticated sender-bound session; presentation/read mandates do not authorize it. The request contains exactly:
 
 ```json
 {
   "context": { "kind": "work", "id": "019a8050-0000-7000-8000-000000000001" },
-  "counterpartyAccountUri": "https://operator.example/accounts/SSSSSSSSSSSSSSSSSSSSSS"
+  "counterpartyDid": "did:sitla:v3:SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
 }
 ```
 
@@ -126,13 +126,13 @@ These are provider-neutral duties. The optional [Public Payment Wire Artifacts](
 | `lastRecordedAt` | Latest retained observation across these cases, or null; not a promise that every case was refreshed then |
 | `coverage.completeness` | Always `partial`; zero observed cases is never a clean-history certificate |
 
-Only these flags/aggregate counts and scope/freshness/limitations are disclosed. Do not expose old account URIs/DIDs, provider/binding/case/payment IDs, amounts, allegations, correspondence or individual case dates. A case involving several recipient destinations can be linked to each destination while disputed allocation/responsibility remains unknown. Do not present these aggregates as individual seller fault, identity continuity, a universal reputation or Sybil protection. Shared business accounts and new provider accounts limit their meaning.
+Only these flags/aggregate counts and scope/freshness/limitations are disclosed. Do not expose old DIDs, provider/binding/case/payment IDs, amounts, allegations, correspondence or individual case dates. A case involving several recipient destinations can be linked to each destination while disputed allocation/responsibility remains unknown. Do not present these aggregates as individual seller fault, identity continuity, a universal reputation or Sybil protection. Shared business accounts and new provider accounts limit their meaning.
 
 **PAY-HISTORY-3.** The Stripe adapter records authenticated `charge.dispute.*` notifications by retrieving the latest dispute, payment and captured charge from the platform API under the purchase coordinator. Check mode, purchase/payment/charge linkage, amount and currency before recording. Count once per provider/mode/dispute, not per webhook, case status or recipient copy. A late notification retrieves current API state instead of trusting its stale embedded status. Unsupported/mismatched observations do not enter the summary. Retry recording failures; do not acknowledge a lost update as completed. Recorded provider observations necessary for financial history survive deletion/rebinding, subject to the stated retention policy. Unverified complaints do not overwrite those facts; requests for correction use the published operator route and authenticated reconciliation.
 
 The current tool does not make live Stripe API calls during a read. Coverage begins with observations actually collected/retained by this deployment; earlier activity, missed notifications, retention gaps, other providers/operators and unreported cases are unknown. No historical backfill or complete coverage start time is asserted. Include these limitations even when all counts are zero, and let the requester choose whether to accept the uncertainty.
 
-**PAY-HISTORY-4.** Return `{record: {payload, signature}}`, with payload type `CounterpartyPaymentHistory`, profile `sitla-counterparty-payment-history/1`, expected operator, requester/counterparty account URIs, exact context, mode, observation time, five-minute expiry, availability, binding scope, aggregates and limitations. Mark `evidenceLevel: service-signed` and `verifiedBy` as the operator. Sign the restricted-canonical UTF-8 payload bytes with the operator's accepted Ed25519 key; `signature` contains `suite: Ed25519`, `key_id` and canonical base64url `value`. This supplemental record is not a VC, a wire/1 ServiceAssertion, fresh holder approval or a provider signature. Verifiers independently select the operator key, check signature, expected parties/context, freshness and their own policy. No new payment or account access is authorized.
+**PAY-HISTORY-4.** Return `{record: {payload, signature}}`, with payload type `CounterpartyPaymentHistory`, profile `sitla-counterparty-payment-history/2`, expected operator, requester/counterparty DIDs, exact context, mode, observation time, five-minute expiry, availability, binding scope, aggregates and limitations. Mark `evidenceLevel: service-signed` and `verifiedBy` as the operator. Sign the restricted-canonical UTF-8 payload bytes with the operator's accepted ML-DSA-65 assertion key; `signature` contains `suite: ML-DSA-65`, `key_id` and canonical base64url `value`. This supplemental record is not a VC, a wire/1 ServiceAssertion, fresh holder approval or a provider signature. Verifiers independently select the operator key, check signature, expected parties/context, freshness and their own policy. No new payment or account access is authorized.
 
 Log requester/context/counterparty and read time without duplicating private case data. The authorized recipient may retain the signed assertion for its transaction; access is not blanket permission to publish it. Publish purpose-limited disclosure, retention and correction/contest procedures. Normal access logs are removed on account erasure; necessary financial observations follow the separate financial retention rules.
 

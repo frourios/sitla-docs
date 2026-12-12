@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Schema Credentials and Upload Validation
 
-**Specification revision: 0.23. Application profile: `sitla-upload-schema/2`. Draft.**
+**Specification revision: 0.24. Application profile: `sitla-upload-schema/2`. Draft.**
 
 *Authors publish signed schema credentials. SITLA checks them when admitting an explicit upload; recipients remain responsible for validation and acceptance when using a credential.*
 

@@ -1,6 +1,6 @@
 # Portable DID Document History
 
-*SITLA Protocol v0.23 — `sitla-did-history/4`*\
+*SITLA Protocol v0.24 — `sitla-did-history/4`*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 

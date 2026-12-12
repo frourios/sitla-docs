@@ -16,13 +16,13 @@ Current cryptographic admission is defined by [Post-Quantum Cryptographic Bounda
 | Public signing keys | `/.well-known/jwks.json` |
 | Stripe ownership authorization | Standard Connect OAuth; `/stripe/connect/oauth/callback` |
 | Terms / privacy / commercial disclosure | `/terms`, `/privacy`, `/commercial` |
-| Stable account address | `/accounts/<opaque-22-character-id>` |
+| External party identity | Holder-controlled DID; no public account address |
 | Documentation | `https://github.com/frourios/sitla-docs` |
 | Pinned raw documents | `https://raw.githubusercontent.com/frourios/sitla-docs/<commit>/pages/<file>.md` |
 
 ## Online capability target
 
-The application implements the [Online MCP Adapter](protocol-online.md): email/consent enrollment followed by user-held root binding, DID challenges, WebAuthn, OAuth/DPoP, signed mutations, account-binding VCs, credential custody/export, read-only scoped mandates, lifecycle barriers, external-reference profiles, bilateral work terms, Stripe payments and portable payment observations. Runtime discovery is authoritative. Users retain all root/operational private keys.
+The application implements the [Online MCP Adapter](protocol-online.md): email/consent enrollment followed by user-held root binding, DID challenges, WebAuthn, OAuth/DPoP, signed mutations, credential custody/export, read-only scoped mandates, lifecycle barriers, external-reference profiles, bilateral work terms, Stripe payments and portable payment observations. Runtime discovery is authoritative. Users retain all root/operational private keys.
 
 **No lost-key account recovery is offered.** There is no recovery reviewer registry, operator recovery approval, waiting/restriction workflow, recovery transparency endpoint or operator-issued identity-continuity VC. The same verified notification email can create independent accounts; it does not authorize access to an earlier account. Old custody, sessions, mandates and reputation are not transferred. Back up keys and exported originals independently. Arbitrary issuers may attest DID continuity; external verifiers decide whether to accept it for their own purposes.
 
@@ -68,7 +68,7 @@ The [Collection Agency](protocol-collection-agency.md) profile covers direct/car
 
 ## Connected seller payments
 
-All new payment paths require seller Stripe connection before collection. Discovery, negotiations and work acceptance remain available before connection. [Stripe Japan](protocol-stripe-jp.md) is the canonical source for payment entry. No special pre-connection-collection legal approval gate remains. Historical collected obligations and payment records remain serviceable. Third-party Rust/Go reproduction remains unimplemented.
+All new payment paths require seller Stripe connection before collection. Discovery, negotiations and work acceptance remain available before connection. [Stripe Japan](protocol-stripe-jp.md) is the canonical source for payment entry. No special pre-connection-collection legal approval gate remains. Historical collected obligations and payment records remain serviceable. See [Verification Status and Scope](protocol-verification.md) for the application, public-vector and model checks.
 
 The Core REC-6 summary is implemented by authenticated `get_counterparty_payment_history` for accepted work and seller-authorized purchases. It returns signed flags and aggregate recipient-provider dispute statuses with partial/unknown coverage; old identities, Stripe IDs, amounts and case files are excluded. Current work bindings and frozen purchase destinations have distinct scopes. No public reputation registry, historical backfill or read-mandate access is offered. See [the request, access rules and response meanings](protocol-payments.md).
 
@@ -90,7 +90,7 @@ The provider adapter defines connection eligibility and the next steps before pa
 
 ## Public request specification status
 
-The v0.23 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
+The v0.24 [public job-request requirements](protocol-marketplace.md) specify publication, summary-only search, R2 original retrieval and ordinary DM contact. They also require explicit JPY/0 units in all newly supported money-bearing work VCs, with future currency support declared separately. The reference operator implements publication/retrieval and DM operations and explicit units for the supported money-bearing issuance paths. Implementation and local verification do not claim deployment. Detailed request text, eligibility and arbitrary extensions belong in R2 originals, never the D1 search projection. Participants independently verify full originals and choose trust; cached discovery and advertised terms are not current availability, a contract or a payment instruction.
 
 
 ## Cloudflare storage mapping for public requests
@@ -110,7 +110,7 @@ The reference operator uses private R2 originals and a D1 `job_requests` project
 
 Current money-bearing conditional instructions and collection-authority VCs explicitly contain `currency: JPY` and `currencyExponent: 0`. Their updated public subject schemas are in `artifacts/circulation-v3/schemas/`; frozen older schemas/fixtures remain component history, not current issuance contracts. Work and conditional-payment entry arguments also require the explicit exponent.
 
-This empty-service cutover uses a new operator signing-object namespace (`operator-signing-history-v2`), so the operator bootstraps a new root rather than advertising old document snapshots as the new format. Consumers must independently pin the new operator DID. No production state is changed by editing or testing this repository. Account DID changes use a durable intent resumed before account access; conditional D1 updates advance binding/session epochs once and recover the matching DO identity and account credential after an interruption. Final account deletion removes the new request/application index rows under the existing deletion transaction; it introduces no extra retention period.
+This empty-service cutover uses a new operator signing-object namespace (`operator-signing-history-v2`), so the operator bootstraps a new root rather than advertising old document snapshots as the new format. Consumers must independently pin the new operator DID. No production state is changed by editing or testing this repository. Account DID changes use a durable intent resumed before account access; conditional D1 updates advance binding/session epochs once and recover the matching DO identity and private registration state after an interruption. Final account deletion removes the new request/application index rows under the existing deletion transaction; it introduces no extra retention period.
 
 ## Reviewed history and admission profiles
 

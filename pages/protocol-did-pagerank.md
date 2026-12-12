@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # DID PageRank Reference Calculation
 
-**Documentation revision: 0.23. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
+**Documentation revision: 0.24. Candidate calculation profile: `sitla-did-pagerank-reference/1`. Experimental reference specification, December 2, 2026.**
 
 *A verifier computes a score for a particular proposition under an explicit policy. SITLA does not assign a universal score to a person or DID.*
 
@@ -50,7 +50,7 @@ The [contest and input-adapter guide](protocol-did-pagerank-events.md) defines c
 
 Reasons and evidence references MAY accompany an assertion. This reference does not interpret free text, infer sentiment, judge cultural identity or add points for the quality of a reason. A policy that uses those contents introduces a separate evaluation method. Arbitrary third-party assertions cannot authorize a penalty merely by naming themselves penalty records.
 
-Construct a finite vertex set `V` containing all admitted issuers, targets, anchors and explicitly included candidates. Treat exact root DIDs as distinct vertices. Do not infer a shared natural person from a key, account URI, Stripe connection or SNS URL. A root change does not silently merge scores or rewrite old subjects; any identity-continuity adapter belongs in the policy and changes the input projection. Historical authority evidence remains available for signature verification.
+Construct a finite vertex set `V` containing all admitted issuers, targets, anchors and explicitly included candidates. Treat exact root DIDs as distinct vertices. Do not infer a shared natural person from a key, service registration, Stripe connection or SNS URL. A root change does not silently merge scores or rewrite old subjects; any identity-continuity adapter belongs in the policy and changes the input projection. Historical authority evidence remains available for signature verification.
 
 **RANK-3.** Remove self-reference and self-evaluation edges. A distinct issuer/target pair contributes at most one evaluator-reference edge and at most one proposition evaluation for the calculation. Multiple copies, upload IDs, delivery receipts or reissued equivalent assertions MUST NOT multiply weight.
 

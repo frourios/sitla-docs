@@ -1,11 +1,11 @@
 # Public Payment Wire Artifacts
 
-**SITLA Protocol v0.23 — optional online binding `sitla-payments-online/1`**\
+**SITLA Protocol v0.24 — optional online binding `sitla-payments-online/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 **Compatibility boundary:** the `payments-v1` securing vectors below are a frozen legacy direct-JWS fixture profile. Current online issuance uses [SITLA-vc-jwt/2](protocol-online.md), operator DID issuers and complete payment subject claims. Business subject fields/meaning remain applicable, but the legacy securing wrapper and export-envelope assertions are not the runtime complete-VC encoding. Do not relabel or regenerate historical signatures. See the whole-VC circulation profile for the current securing layer; frozen payment fixtures independently test legacy semantics.
 
-Current online cryptographic admission follows [SITLA-pqc/1](protocol-pqc.md). Historical signed corpora below preserve their original bytes and profiles; they are not the new admission formats. The current SHA3-512 subject schemas are in [`payments-pqc-v1`](../artifacts/payments-pqc-v1/schemas/).
+Current online cryptographic admission follows [SITLA-pqc/1](protocol-pqc.md). Historical signed corpora below preserve their original bytes and profiles; they are not the new admission formats. The current SHA3-512 subject schemas are in [`payments-pqc-v1`](../artifacts/payments-pqc-v2/schemas/).
 
 ## 1. Scope
 
@@ -49,7 +49,7 @@ For historical profile grants, check the reviewed offer against profile revision
 
 The bundle verifier checks manifest signature and listed byte integrity. It does not automatically trust status observations, approve attachment schemas, verify every attachment's holder signature, establish cross-page completeness, contact Stripe or prove that funds moved. Call the credential/holder/history helpers and the verifier's own policy as appropriate. Operator time is not an independent trusted timestamp. Ed25519 evidence in these historical fixtures is classical; it is not the current operator signing profile. Current signatures and explicit external/classical exceptions follow SITLA-pqc/1. No HSM protection is claimed.
 
-## 4. Public conformance and remaining work
+## 4. Public verification
 
 *Both languages check synthetic historical assertions; neither executes a payment.*
 
@@ -57,7 +57,7 @@ The bundle verifier checks manifest signature and listed byte integrity. It does
 
 Run `npm test` and the existing `npm run test:python` after installing locked dependencies. [Node reference](../reference/payments.ts) and [Python verifier](../tests/verify_payments.py) use separate cryptographic/validation implementations; Python imports no TypeScript or private application. CI runs both. [Fixture generation](../tests/generate-payments.ts) uses fresh throwaway signing keys and is manual; private material is never written. Vectors are stable repository data, not regenerated during CI.
 
-These are repository-maintained independent implementations, not third-party Rust/Go reproduction, an audit, a legal assessment, a live-provider test, an archival/status service or assurance that every runtime output matches the profile. Application tests must additionally validate emitted records against these schemas. Live custody, disputed payments, account-binding histories and provider retries need separate application/integration testing. Statutory admissibility and evidential weight are not guaranteed.
+The [verification inventory](protocol-verification.md) separates public fixture checks from Worker integration and optional live-provider tests. Application tests validate emitted records against the supported schemas and exercise custody, disputed payments and provider retries. Statutory admissibility and evidential weight remain matters for the relying parties and applicable law.
 
 
 The [historical SD-JWT WebAuthn export vectors](../artifacts/payments-v2/sd-jwt-passkey-export.json) add one positive export and five negative exports: invalid manifest signature, missing approval attachment, altered disclosure, substituted VC copy and an issuer-signed amount mismatch against the original passkey approval. The [reference verifier](../reference/payment-export.ts) checks manifest member digests, original SD-JWT issuer/disclosures, root-authorized issuer key, payment scope and the WebAuthn approval against independently accepted RP enrollment. Node and Python verify the same bytes independently. Keys embedded in an export alone establish no trust. This covers synthetic historical SD-JWT export verification; live provider execution, enrollment-history availability, status freshness and omitted pages still require deployment checks.

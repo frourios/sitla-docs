@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Conditional Payment Instructions
 
-**SITLA Protocol v0.23 — optional profile `sitla-conditional-payment/3`**
+**SITLA Protocol v0.24 — optional profile `sitla-conditional-payment/3`**
 
 ## 1. Purpose and scope
 
@@ -9,7 +9,7 @@
 
 A buyer and seller may negotiate by any means and use market-defined negotiation credentials. This profile neither requires submission of that negotiation nor asks an operator to decide whether work is good, delivered or legally complete. It standardizes a payment reference, an opaque agreement digest, holder-authorized instructions and portable operator observations. Core assurance limits and the [Portable Payment Records](protocol-payments.md) duties apply. “Conditional payment” is the technical term; this profile does not claim a legally protected escrow account.
 
-**HOLD-1.** Before collecting money, publish the actual mechanism, provider/mode, supported country/currency, fee/net allocation, chosen holding duration, capture-based refund deadline and unsupported cases. The immutable transaction binds the buyer and seller account URIs and observed controller DIDs, the exact provider destination, amount, currency and agreement digest. The agreement digest refers to the exact bytes agreed by the parties; the operator does not need the agreement content. For structured agreements, parties must identify their serialization before hashing. No account/provider reassociation rewrites an existing transaction's destination or parties.
+**HOLD-1.** Before collecting money, publish the actual mechanism, provider/mode, supported country/currency, fee/net allocation, chosen holding duration, capture-based refund deadline and unsupported cases. The immutable transaction binds the buyer and seller DIDs, the exact provider destination, amount, currency and agreement digest. The agreement digest refers to the exact bytes agreed by the parties; the operator does not need the agreement content. For structured agreements, parties must identify their serialization before hashing. No account/provider reassociation rewrites an existing transaction's destination or parties.
 
 The [common Collection Agency profile](protocol-collection-agency.md) applies the same receipt/debt rules to direct/card-authorization work payments. Their standing/work-specific authorization and withdrawal are distinct from this transaction-specific conditional flow.
 
@@ -62,7 +62,7 @@ The [public schemas, signed vectors and independent verifiers](protocol-payment-
 
 **HOLD-VC-1.** The online adapter secures a `ConditionalPaymentInstruction` as [`SITLA-vc-jwt/2`](protocol-online.md) in current circulation; frozen `payments-v1` direct-JWS vectors retain their explicitly legacy securing adapter. Its subject profile is `sitla-conditional-payment-instruction/3`. `action` identifies four instruction types: `collection-authorize` (CollectionAuthorization), `deliver` (seller WorkResult handoff), `refund` (RefundInstruction), or `settle` (SettlementInstruction). It contains:
 
-- `transactionId`, buyer/seller account URI and observed DID, `assertingAccount`;
+- `transactionId`, buyer/seller DIDs, `assertingAccount`;
 - agreed `jobRequestIds`, gross `amountMinor`, `currency`, `currencyExponent`, `termsDigest`, `holdSeconds`, nullable `fundedAt` and `refundAt`;
 - `instruction`: the exact fields below;
 - `approval.operationId` and `approval.evidenceDigest` binding the original holder approval.
@@ -144,7 +144,7 @@ Historical `payments-v1` and `circulation-v1`–`circulation-v3` artifacts prese
 
 **RESULT-1 — Exact author evidence before release.** A payment setup fixes `resultPolicies.buyer` and `.seller`, the root DIDs of both parties, opaque `termsDigest`, amount/unit and optional `jobRequestIds` (default `[]`, at most 20 distinct previously published originals). IDs are archive lookup keys, never instructions to fetch an arbitrary external URL. The list accepts an original VC ID or its publication UUID, preserves the exact order/identifiers and cannot be substituted later. Hidden, expired or revoked originals remain referenceable; their status is not a current offer. Neither the operator nor a counterparty may relabel the other author's VC license. Both parties separately review the setup/collection authority. Original work text is obtained from the published job or privately agreed; no negotiation transcript is required.
 
-**RESULT-2 — Current VC shape.** Each author issues a complete `SITLA-vc-jwt/2` with type `urn:sitla:credential:WorkResult:2`, current issuer root authority, `validFrom`, signed `licenses`/`didAllowList` matching that author's frozen policy, and no `validUntil`. The subject is the counterparty's **root DID**, not a hosted account URI. Its subject profile `sitla-work-result/2` has `paymentContext: {kind: "escrow" | "work", id}`, `role: "seller" | "buyer"`, `assertion: "delivered" | "accepted"`, `buyerDid`, `sellerDid`, `termsDigest`, the exact `jobRequestIds`, `performanceDigest`, gross agreed `amountMinor`, `currency` and `currencyExponent`. Optional `summary` and opaque `extensions` are author-controlled data. Both role declarations bind the same performance digest. The buyer asserts acceptance; the seller asserts delivery. Arbitrary occupational claims or operator observations are not silently substituted for either statement.
+**RESULT-2 — Current VC shape.** Each author issues a complete `SITLA-vc-jwt/2` with type `urn:sitla:credential:WorkResult:2`, current issuer root authority, `validFrom`, signed `licenses`/`didAllowList` matching that author's frozen policy, and no `validUntil`. The subject is the counterparty's **root DID**. Its subject profile `sitla-work-result/2` has `paymentContext: {kind: "escrow" | "work", id}`, `role: "seller" | "buyer"`, `assertion: "delivered" | "accepted"`, `buyerDid`, `sellerDid`, `termsDigest`, the exact `jobRequestIds`, `performanceDigest`, gross agreed `amountMinor`, `currency` and `currencyExponent`. Optional `summary` and opaque `extensions` are author-controlled data. Both role declarations bind the same performance digest. The buyer asserts acceptance; the seller asserts delivery. Arbitrary occupational claims or operator observations are not silently substituted for either statement.
 
 [The public schema and examples](../artifacts/work-results-v1/schemas/work-result.schema.json) define current shape/limits. Node/Python [semantic examples](../artifacts/work-results-v1/vectors.json) check actor, policy, currency and original-ID bindings independently; they are unsigned examples, not a new signature-interoperability claim. Runtime tests exercise actual root-authorized complete-JWS signatures and tampering separately.
 

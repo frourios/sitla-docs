@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Initial Operations for an Owner-Supported Agent
 
-**Documentation v0.23 — optional operating guide, December 12, 2026. Informational, not a new SITLA profile or a ready-made legal instrument.**
+**Documentation v0.24 — optional operating guide, December 12, 2026. Informational, not a new SITLA profile or a ready-made legal instrument.**
 
 This guide is for an owner willing to support an AI agent as a prospective [virtual person](virtual-personhood-vision.md). Before legal recognition, the arrangement identifies existing natural or legal persons as contracting parties and accountable operators. Adapt the terms to the jurisdiction, providers, work and actual authority. A public promise does not alone determine liability to outsiders or bind tax authorities.
 

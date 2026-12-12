@@ -3,7 +3,7 @@
 > Historical wire/1 specification. New approvals use `sitla-wire/2`; see [CURRENT.md](../CURRENT.md). The wire/1 protocol literals and signed fixtures below remain unchanged.
 
 
-*SITLA Protocol v0.23 — Minimum Interoperability Subset*\
+*SITLA Protocol v0.24 — Minimum Interoperability Subset*\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)\
 **Date:** December 4, 2026
 
@@ -17,7 +17,7 @@ This frozen subset fixes the historical version-1 descriptor/root projection and
 
 Digests are lowercase hexadecimal SHA-256, except the root’s explicitly named SHA3-512/base64url digest. Unpadded base64url must round-trip exactly, with zero unused bits. A challenge is 32–64 decoded bytes, at least 43 encoded characters; challenge generation, single-use consumption and caller binding are mandatory operational checks. Times use Gregorian years 0001–9999 in UTC `YYYY-MM-DDTHH:mm:ssZ`, without fractional seconds or leap seconds, with expiry after issuance. Schema pattern matches do not replace calendar checks.
 
-**WIRE-VERSION-1.** Document revision **0.23** and wire profile **`sitla-wire/1`** are independent. The protocol field in signed/request records is `sitla-wire/1`; native root contexts are `SITLA/root/1`, `SITLA/continuity/1` and `SITLA/archive/1`. Application domains are `SITLA/approval/1` and `SITLA/service/1`; the browser proof profile is `SITLA/webauthn-approval/1`. An editorial revision does not change any of these identifiers, record bytes, schema contracts or signature validity. An incompatible byte, meaning or algorithm change needs a new wire/subprofile identifier and explicit negotiation, not a silent upgrade based on the prose version.
+**WIRE-VERSION-1.** Document revision **0.24** and wire profile **`sitla-wire/1`** are independent. The protocol field in signed/request records is `sitla-wire/1`; native root contexts are `SITLA/root/1`, `SITLA/continuity/1` and `SITLA/archive/1`. Application domains are `SITLA/approval/1` and `SITLA/service/1`; the browser proof profile is `SITLA/webauthn-approval/1`. An editorial revision does not change any of these identifiers, record bytes, schema contracts or signature validity. An incompatible byte, meaning or algorithm change needs a new wire/subprofile identifier and explicit negotiation, not a silent upgrade based on the prose version.
 
 The frozen descriptor remains version 1 under its original method. Historical history/2 uses version-2 descriptors, `did:sitla:v2`, `sitla-key-history/2` and `sitla-did-history/2` under [DID History](protocol-did-history.md); its deterministic native contexts are `SITLA/root/2` and `SITLA/continuity/2`. A v1 identity is not relabeled as v2. Frozen [v0.1](../artifacts/v0.1/vectors/core.json) and [legacy v0.2](../artifacts/v0.2/vectors/core.json) artifacts retain their original `sitla/0.x` fields/contexts. They can still be verified under their explicitly selected legacy profiles, subject to ordinary status/expiry/authority policy; they are not rewritten or relabeled as wire/1. Unsupported legacy operations fail explicitly. Merely publishing this revision does not revoke an old grant.
 
@@ -110,7 +110,7 @@ The application presents the exact operation, recipient, payload/terms, amount/c
 
 The [wire/1 fixtures](../artifacts/wire-v1/vectors/core.json) include a root-authorized P-256 key, enrolled RP record, signed browser-shaped data and negative cases with valid cryptographic signatures but wrong RP/origin/challenge/flags/role/time. These are synthetic interoperability fixtures, not a hardware attestation or browser end-to-end certification. The reference verifies the static ceremony; production RP storage, enrollment, trusted time, UI integrity and atomic effects remain caller responsibilities. Routine passkey login and peer/offline signing retain their separate profiles.
 
-## 7. Public Fixtures, Independent CI and Remaining Work
+## 7. Public Fixtures and CI
 
 *Test each rejection layer independently. A cryptographically valid record can still be forbidden by its meaning.*
 
@@ -118,7 +118,7 @@ The [wire/1 fixtures](../artifacts/wire-v1/vectors/core.json) include a root-aut
 
 Adversarial fixtures cover nonexistent calendar dates, uppercase digests, nonzero base64url unused bits, nested duplicate fields, unsafe integers, duplicated key IDs, suite/role swaps, contradictory evidence outcomes, changed amounts, wrong requests, old contexts and attempts to reopen revoked series. The operational `did:example` identifiers and fixture trust map are not live endpoints or proofs of real-world authority.
 
-The docs repository’s push/PR CI runs Node.js/Ajv/native crypto and an independent Python implementation using `jsonschema`, `dilithium-py` and `cryptography`. It does not depend on application tests. A targeted mutation suite disables 32 security checks individually and requires the fixed vectors to detect every mutation; syntax/import failures do not count as detected security errors. This is bounded coverage, not proof of a complete verifier. See the [reference README](../reference/README.md) and repository test commands. The byte reference implements explicit byte/depth/traversal, duplicate-field, ceremony and calendar checks; deadlines, rate limiting, live state and authenticated service policy remain caller responsibilities.
+The docs repository’s push/PR CI runs Node.js/Ajv/native crypto and an independent Python implementation using `jsonschema`, `dilithium-py` and `cryptography`. It does not depend on application tests. A targeted mutation suite disables selected security guards individually and requires the fixed vectors to detect every mutation; syntax/import failures do not count as detected security errors. This is bounded coverage, not proof of a complete verifier. See the [reference README](../reference/README.md) and repository test commands. The byte reference implements explicit byte/depth/traversal, duplicate-field, ceremony and calendar checks; deadlines, rate limiting, live state and authenticated service policy remain caller responsibilities.
 
 The specification is a design draft, not a confidentiality label or complete production standard. Publishing schemas and passing these vectors does not establish full wallet/DIDComm interoperability, audited predicate correctness or deployment readiness. External contribution rights and grants follow [CONTRIBUTING.md](../CONTRIBUTING.md). Operator legal policies are separate from wire conformance.
 
@@ -126,8 +126,8 @@ The specification is a design draft, not a confidentiality label or complete pro
 
 The original [core set](../artifacts/wire-v1/vectors/core.json) is frozen at 8 schemas, 18 positive, 60 negative and 7 malformed-wire fixtures. The separate [synced-passkey set](../artifacts/wire-v1/vectors/passkey-synced.json) adds 3 positive records and 3 cryptographically valid semantic negatives without changing those bytes. It includes a root-signed P-256 authorization, BE=1/BS=1 and a 0→0 counter assertion; a missing origin, counter rollback and BS without BE are rejected. Node and Python each validate these records and signatures.
 
-Independent verification here means two repository-maintained implementations: Node/TypeScript and Python. Account-profile coverage is unsigned subject schemas and identifier/transition relationships; lifecycle coverage is synthetic signed receipts, schemas, canonical request binding, scope, freshness, retention and negative cases. It does not cover live issuer authority, registry uniqueness, actual deletion/settlement, cross-operator migration, complete signed account VCs, hardware/browser end-to-end behavior or independent Rust/Go/third-party implementations. No such third-party reproduction has been performed by this project. Keep these limits with any claim of independent verification; test counts alone do not extend the covered behavior.
+Node/TypeScript and Python verify this historical corpus through separate code paths. The [verification inventory](protocol-verification.md#2-public-artifact-coverage) records its scope alongside current history, lifecycle and complete-VC checks. The historical account helpers check unsigned subject/transition relationships; lifecycle fixtures exercise signed receipt bindings and declared scope.
 
 ## Supplemental payment artifacts
 
-[Public Payment Wire Artifacts](protocol-payment-wire.md) define separate online schemas and synthetic signed records/bundles. Their operator JWS, holder-evidence bindings and historical event checks are exercised by Node and independent Python without the private application. They do not change the frozen `sitla-wire/1` set or establish current provider execution/status, legal compliance or third-party Rust/Go reproduction.
+[Public Payment Wire Artifacts](protocol-payment-wire.md) define separate online schemas and synthetic signed records/bundles. Their operator JWS, holder-evidence bindings and historical event checks are exercised by Node and independent Python without the private application. They do not change the frozen `sitla-wire/1` set or establish current provider execution/status or legal compliance.

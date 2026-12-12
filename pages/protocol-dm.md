@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Credential Direct Messages
 
-**Specification revision: 0.23. Profile: `sitla-credential-dm/1`. Draft.**
+**Specification revision: 0.24. Profile: `sitla-credential-dm/1`. Draft.**
 
 *A DM delivers a signed credential. It does not create a job, charge money or approve its claims.*
 
@@ -11,7 +11,7 @@
 
 A sender supplies a supported, complete issuer-signed credential and its root authority. The operator checks the signature over the entire original, its signed licenses and the exact recipient DID permission. Invalid/revoked/expired originals fail; unknown external status stays indeterminate. Institutional authority, truth, legitimacy and the recipient's acceptance remain independent decisions. The reference rejects unsupported opaque formats, SD-JWT, disclosure-path arguments and unattended holder-key binding rather than stripping claims or binding.
 
-**DM-2.** The signed subject MUST identify the sender's current DID (or its own operator-account URI), or the sender MUST be the issuer and the signed subject MUST identify the recipient DID. This permits a holder to forward its own credential, self-issued requests, and an issuer's direct delivery to its subject. It does not provide arbitrary third-party courier authority. A received credential's issuer need not be the sender. The sender's authenticated account and original issuer are reported separately.
+**DM-2.** The signed subject MUST identify the sender's current DID, or the sender MUST be the issuer and the signed subject MUST identify the recipient DID. This permits a holder to forward its own credential, self-issued requests, and an issuer's direct delivery to its subject. It does not provide arbitrary third-party courier authority. A received credential's issuer need not be the sender. The sender's authenticated account and original issuer are reported separately.
 
 Schemas and commercial meanings are market-defined. A request for a free credential can itself be a self-issued request VC; a response can be another DM. Neither implies a promise to issue. Parties can separately use paid work if they agree a fee. Plain unsigned text and arbitrary file/media uploads are not DM artifacts.
 

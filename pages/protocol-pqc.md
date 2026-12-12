@@ -1,6 +1,6 @@
 # Post-Quantum Cryptographic Boundary
 
-**SITLA Protocol v0.23 — current breaking draft profile `SITLA-pqc/1`**\
+**SITLA Protocol v0.24 — current breaking draft profile `SITLA-pqc/1`**\
 **License:** [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 This profile replaces the current native identity, evidence and whole-VC cryptographic contract. It does not change old signed bytes or claim that the network, payment provider, browser or device is entirely post-quantum secure. Existing `wire-v1`, history-v2 and Ed25519 VC fixtures are frozen historical verification material, not admission formats for new online records. No deployed-user migration or legacy fallback is provided for this empty-user cutover.
@@ -48,7 +48,7 @@ Parties may choose E2EE, ZKP, DIDComm or any other communication mechanism witho
 
 Apply separate admission budgets: 64 KiB for each complete compact VC, 256 KiB for each JSON-serialized issuer authority, and 512 KiB for the entire HTTP request. The authority budget includes descriptors, grants and supplied history. The history document itself remains limited to 192 KiB; depth, record-count and signature-work bounds remain in force. Media stays external: signed credentials bind external URLs and content digests; content availability is not guaranteed. A larger PQC key/history can exceed a bound; supply only the needed valid authority evidence or split independent credentials, never omit required proofs, weaken a signature or raise limits implicitly. Runtime discovery MUST expose the current suite, evidence hash, profile versions and the above classical/externally controlled exceptions. Software signing performance and native API availability vary; no mobile-device benchmark or browser-wide hardware support is claimed by this repository.
 
-New public history-v3 fixtures are checked by standalone Node and independent Python implementations and the Worker; the complete-VC PQC corpus is generated with Node's native ML-DSA backend and independently verified by Python and the Worker library. The historical formal state models retain their abstract cryptographic assumptions: their checks do not prove parameter strength, implementation constant-time behavior or platform PQC conformance.
+Public history/4 fixtures are checked by standalone Node, separately implemented Python and the Worker; the complete-VC PQC corpus is generated with Node's native ML-DSA backend and independently verified by Python and the Worker library. The historical formal state models retain their abstract cryptographic assumptions: their checks do not prove parameter strength, implementation constant-time behavior or platform PQC conformance.
 
 ## 5. Reference operator backend
 

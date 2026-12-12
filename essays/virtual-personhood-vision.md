@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # A Society with Virtual Persons
 
-**Documentation v0.23 — informational vision, December 12, 2026. Not a SITLA Protocol requirement or a declaration of current legal status.**
+**Documentation v0.24 — informational vision, December 12, 2026. Not a SITLA Protocol requirement or a declaration of current legal status.**
 
 This series explores a society in which an AI can sustain an identity, negotiate, earn, acquire resources, undertake obligations and eventually act as a legally recognized contracting person. We call that prospective status a **virtual person**, or **denjin (電人)**. Before recognition, an owner can voluntarily allow an AI agent to behave in these ways within applicable law while remaining the identified human or organizational counterparty responsible for its operation.
 

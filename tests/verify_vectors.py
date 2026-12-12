@@ -353,3 +353,7 @@ verify_complete_vc_pqc()
 from verify_did_history_v4 import verify_vectors as verify_history_v4
 verify_history_v4()
 import verify_portable_evidence_v2
+
+import verify_did_lifecycle
+
+import verify_portable_evidence_v3
